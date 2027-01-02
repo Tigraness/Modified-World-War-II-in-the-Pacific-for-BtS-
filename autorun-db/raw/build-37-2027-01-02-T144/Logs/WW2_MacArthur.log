@@ -1,0 +1,18 @@
+[655829.250] turn 25: killed in the field at (49,55) by player 0: moves to Brisbane (79,16)
+[655975.438] turn 36: AI: MacArthur from Brisbane (79,16) boards Landing Ship in PEARL HARBOR (125,63) to sail with its task force for GUADALCANAL (87,34), Flak stays behind
+[656046.750] turn 42: AI: MacArthur goes ashore from his task force into GUADALCANAL (87,34)
+[656311.563] turn 61: AI: MacArthur from GUADALCANAL (87,34) boards Landing Ship in Wake (92,61) to sail with its task force for SAIPAN (72,58), 81st 'Wildcat' Division (American G.I. '41) stays behind
+[656561.000] turn 75: leap: player 1 30th 'Old Hickory' NG Division (American G.I. '41) attacks from (73,58) (from a ship) to (72,58) with no landing penalty, attacker killed; MacArthur has 1 of 2 moves left
+[656561.000] turn 75: leap: player 1 45th 'Thunderbird' NG Division (American G.I. '41) attacks from (73,58) (from a ship) to (72,58) with no landing penalty, attacker killed; MacArthur has 0 of 2 moves left
+[656578.750] turn 76: AI: MacArthur goes ashore from his task force into SAIPAN (72,58)
+[656652.438] turn 79: AI: MacArthur from SAIPAN (72,58) boards Landing Ship in Leyte (53,53) to sail with its task force for MANILA (49,55), 90th 'Tough Ombres' Division (American G.I. '41) stays behind
+[656931.500] turn 90: leap: player 1 36th 'Texas' NG Division (American G.I. '41) attacks from (50,55) (from a ship) to (49,55) with no landing penalty, defender killed; MacArthur has 1 of 2 moves left
+[656931.500] turn 90: leap: player 1 34th 'Red Bull' NG Division (American G.I. '41) attacks from (50,55) (from a ship) to (49,55) with no landing penalty, defender killed; MacArthur has 0 of 2 moves left
+[656932.250] turn 90: Manila retaken by player 1 from player 0: MacArthur returns from (50,55); We Love the King in every American city to turn 92
+[656932.250] turn 90: Philippines reward choice offered to player 1 (fired)
+[657113.688] turn 96: AI: MacArthur from MANILA (49,55) boards Landing Ship in GUADALCANAL (87,34) to sail with its task force for PORT MORESBY (74,33)
+[657291.375] turn 101: leap: player 1 98th 'Iroquois' Division (American G.I. '41) attacks from (75,32) (from a ship) to (74,33) with no landing penalty, defender killed; MacArthur has 1 of 2 moves left
+[657328.000] turn 102: AI: MacArthur goes ashore from his task force into PORT MORESBY (74,33)
+[659816.875] turn 135: AI: MacArthur from PORT MORESBY (74,33) boards Landing Ship in MANILA (49,55) to sail with its task force for OKINAWA (55,68)
+[660187.813] turn 138: AI: MacArthur goes ashore from his task force into OKINAWA (55,68)
+[660923.750] turn 144: TOKYO: MacArthur moves from (55,68) to Tokyo (66,78), Japan has surrendered

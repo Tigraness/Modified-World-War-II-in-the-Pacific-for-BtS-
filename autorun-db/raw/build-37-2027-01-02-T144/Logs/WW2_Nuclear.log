@@ -1,0 +1,98 @@
+[656113.188] turn 48: San Diego (America) starts the Atomic Research Complex
+[656156.000] turn 50: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=100000 researching TECH_AMPHIBIOUS_OPERATIONS | complex 0 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[656183.688] turn 52: America research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[656186.938] turn 52: Commonwealth research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[656305.688] turn 60: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=100000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[656438.375] turn 68: Portland (America) starts the Nuclear Reactor
+[656442.313] turn 68: Commonwealth research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_MECHANICAL_BOMBSIGHTS
+[656454.438] turn 69: America research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_MECHANICAL_BOMBSIGHTS
+[656476.563] turn 70: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=110000 researching TECH_MECHANICAL_BOMBSIGHTS | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 1 fuel 0 | uranium tile owner 1 mine 1
+[656681.625] turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[656869.125] turn 88: Portland (America) starts the Manhattan Project
+[656875.375] turn 88: Commonwealth research goes straight for TECH_STRATEGIC_BOMBING, now TECH_ASSAULT_RIFLES
+[656915.250] turn 89: America research goes straight for TECH_STRATEGIC_BOMBING, now TECH_REINFORCED_CARRIER_DECKS
+[656919.938] turn 89: Netherlands research goes straight for TECH_STRATEGIC_BOMBING, now TECH_REINFORCED_CARRIER_DECKS
+[656951.688] turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111100 researching TECH_SUPERCHARGED_ENGINES | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[657275.250] turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_STRATEGIC_BOMBING | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[657336.125] turn 102: America research goes straight for TECH_WW2_AERIAL_MINING, now TECH_NAVAL_ARTILLERY_RADAR
+[657336.250] turn 102: San Diego (America) starts a nuclear bomber
+[657494.625] turn 106: San Diego (America) starts a nuclear bomber
+[657529.750] turn 107: atomic bomb 5865874 at 164,74: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[657529.750] turn 107: atomic bomb 5865874 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[657568.813] turn 108: atomic bomb 5865874 at 164,74: held for the home islands (turn 3, one of the first bombs, no time limit): no home-island city in range here
+[657568.813] turn 108: atomic bomb 5865874 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[657611.375] turn 109: atomic bomb 5865874 at 164,74: held for the home islands (turn 4, one of the first bombs, no time limit): no home-island city in range here
+[657611.375] turn 109: atomic bomb 5865874 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[657705.750] turn 110: atomic bomb 5865874 at 164,74: held for the home islands (turn 5, one of the first bombs, no time limit): no home-island city in range here
+[657705.750] turn 110: atomic bomb 5865874 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[657738.375] turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_ADVANCED_HULL_CONSTRUCTION | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[657751.188] turn 111: atomic bomb 5865874 at 164,74: held for the home islands (turn 6, one of the first bombs, no time limit): no home-island city in range here
+[657751.188] turn 111: atomic bomb 5865874 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[657805.063] turn 112: atomic bomb 5865874 at 164,74: held for the home islands (turn 7, one of the first bombs, no time limit): no home-island city in range here
+[657805.063] turn 112: atomic bomb 5865874 at 164,74 rebases to Leyte (53,53), score 438 (here 0)
+[657805.063] turn 112: atomic bomb 6046069 at 164,74: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[657805.063] turn 112: atomic bomb 6046069 at 164,74 rebases to Leyte (53,53), score 438 (here 0)
+[657863.750] turn 113: atomic bomb 5865874 at 53,53 goes for the home islands: Hiroshima (59,77), size 14, big ships count 0
+[657863.750] turn 113: player 1 atomic bomb 5865874 from 53,53 at Hiroshima (59,77) owner 0: met by fighters, no drop
+[657864.813] turn 113: atomic bomb 6046069 at 53,53 goes for the home islands: Hiroshima (59,77), size 14, big ships count 0
+[657864.813] turn 113: player 1 atomic bomb 6046069 from 53,53 at Hiroshima (59,77) owner 0: met by fighters, no drop
+[657873.500] turn 113: San Diego (America) starts a nuclear bomber
+[658244.000] turn 118: San Diego (America) starts a nuclear bomber
+[658314.688] turn 119: atomic bomb 6422960 at 164,74: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[658314.688] turn 119: atomic bomb 6422960 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[658324.625] turn 119: San Diego (America) starts a nuclear bomber
+[658393.500] turn 120: atomic bomb 6422960 at 164,74: held for the home islands (turn 3, one of the first bombs, no time limit): no home-island city in range here
+[658393.500] turn 120: atomic bomb 6422960 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[658430.938] turn 120: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_WW2_AERIAL_MINING | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[658458.125] turn 121: atomic bomb 6422960 at 164,74: held for the home islands (turn 4, one of the first bombs, no time limit): no home-island city in range here
+[658458.125] turn 121: atomic bomb 6422960 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[658567.188] turn 122: atomic bomb 6422960 at 164,74: held for the home islands (turn 5, one of the first bombs, no time limit): no home-island city in range here
+[658567.188] turn 122: atomic bomb 6422960 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[658669.750] turn 123: atomic bomb 6422960 at 164,74: held for the home islands (turn 6, one of the first bombs, no time limit): no home-island city in range here
+[658669.750] turn 123: atomic bomb 6422960 at 164,74 rebases to Leyte (53,53), score 582 (here 0)
+[658768.938] turn 124: atomic bomb 6422960 at 53,53 goes for the home islands: Hiroshima (59,77), size 16, big ships count 0
+[658768.938] turn 124: player 1 atomic bomb 6422960 from 53,53 at Hiroshima (59,77) owner 0: dropped
+[658768.938] turn 124: bombs on the home islands: 1, American or British on a city there: 1
+[658768.938] turn 124 radiation: fallout on Hiroshima at 59,77, 1 bomb(s) so far
+[658768.938] turn 124 emergency: Japan drops TECH_MECHANIZED_WAVE for TECH_FISSION, now TECH_ATOMIC_RESEARCH_INITIATIVE
+[658780.438] turn 124: San Diego (America) starts a nuclear bomber
+[658845.688] turn 125: atomic bomb 6553859 at 164,74: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[658845.688] turn 125: atomic bomb 6553859 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[658900.875] turn 126: atomic bomb 6553859 at 164,74: held for the home islands (turn 3, one of the first bombs, no time limit): no home-island city in range here
+[658900.875] turn 126: atomic bomb 6553859 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[658979.375] turn 127: atomic bomb 6553859 at 164,74: held for the home islands (turn 4, one of the first bombs, no time limit): no home-island city in range here
+[658979.375] turn 127: atomic bomb 6553859 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[659074.313] turn 128: atomic bomb 6553859 at 164,74: held for the home islands (turn 5, one of the first bombs, no time limit): no home-island city in range here
+[659074.313] turn 128: atomic bomb 6553859 at 164,74 rebases to SAIPAN (72,58), score 1025 (here 0)
+[659182.750] turn 129: atomic bomb 6553859 at 72,58 goes for the home islands: Osaka (63,76), size 21, big ships count 0
+[659182.750] turn 129: player 1 atomic bomb 6553859 from 72,58 at Osaka (63,76) owner 0: met by fighters, no drop
+[659188.688] turn 129: San Diego (America) starts a nuclear bomber
+[659273.125] turn 130: atomic bomb 6709688 at 164,74: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[659273.125] turn 130: atomic bomb 6709688 at 164,74 rebases to MANILA (49,55), score 198 (here 0)
+[659353.563] turn 130: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching none | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[659374.750] turn 131: atomic bomb 6709688 at 49,55 goes for the home islands: Nagasaki (57,75), size 13, big ships count 0
+[659374.750] turn 131: player 1 atomic bomb 6709688 from 49,55 at Nagasaki (57,75) owner 0: dropped
+[659374.750] turn 131: bombs on the home islands: 2, American or British on a city there: 2
+[659374.750] turn 131 radiation: fallout on Nagasaki at 57,75, 1 bomb(s) so far
+[659381.750] turn 131: San Diego (America) starts a nuclear bomber
+[659717.438] turn 134: San Diego (America) starts a nuclear bomber
+[659817.313] turn 135: atomic bomb 6824287 at 164,74: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[659817.313] turn 135: atomic bomb 6824287 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[659933.250] turn 136: atomic bomb 6824287 at 164,74: held for the home islands (turn 3, one of the first bombs, no time limit): no home-island city in range here
+[659933.250] turn 136: atomic bomb 6824287 at 164,74: waits here, no base reaches the home islands yet (closest Wake, 34 tiles, range 27)
+[660044.125] turn 137: atomic bomb 6824287 at 164,74: held for the home islands (turn 4, one of the first bombs, no time limit): no home-island city in range here
+[660044.125] turn 137: atomic bomb 6824287 at 164,74 rebases to Marcus (80,66), score 1153 (here 0)
+[660173.875] turn 138: atomic bomb 6824287 at 80,66 goes for the home islands: Osaka (63,76), size 21, big ships count 0
+[660173.875] turn 138: player 1 atomic bomb 6824287 from 80,66 at Osaka (63,76) owner 0: dropped
+[660173.875] turn 138: bombs on the home islands: 3, American or British on a city there: 3
+[660173.875] turn 138 radiation: fallout on Osaka at 63,76, 1 bomb(s) so far
+[660320.000] turn 139: San Diego (America) starts a nuclear bomber
+[660421.688] turn 140: atomic bomb 6955325 at 164,74: held for the home islands (turn 2 of 15): no home-island city in range here
+[660421.688] turn 140: atomic bomb 6955325 at 164,74 rebases to OKINAWA (55,68), score 918 (here 0)
+[660504.125] turn 140: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_JET_ENGINES | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[660547.438] turn 141: atomic bomb 6955325 at 55,68 goes for the home islands: Sendai (68,82), size 19, big ships count 0
+[660547.438] turn 141: player 1 atomic bomb 6955325 from 55,68 at Sendai (68,82) owner 0: dropped
+[660547.438] turn 141: bombs on the home islands: 4, American or British on a city there: 4
+[660547.438] turn 141 radiation: fallout on Sendai at 68,82, 1 bomb(s) so far
+[660833.750] turn 143: San Diego (America) starts a nuclear bomber
+[660924.438] turn 144: atomic bomb 7135683 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves

@@ -89,3 +89,10 @@ Two normal new games: before and after the new bank and Rice rules. One game eac
 - TOKYO was sick on 7 turns. T104 made six cities sick for one turn. Mandalay and Myitkyina were sick longer.
 - The famine ran T90 to T105. Hanoi fell from size 15 to 9.
 - No Python errors. Not in either game: silver for the bank and the Gold for Rice swap (9f2cf97a).
+
+## Game 17 (2 Jan 2027, run 0031)
+A normal new game on 3bb60942, the last rules of build 36: silver for the bank and the Gold for Rice swap are in.
+- Japan surrendered T127, victory cities 14 : 6. Two bombs went off (Hiroshima T125, TOKYO T126) and four more were met by fighters.
+- America held MIDWAY all game. MANILA came back only on T116, so Japan won the Philippines quest on T95.
+- France swapped one Rice for one Gold with the USSR on T22, T42, T62 and T82. Japan made no such swap.
+- No Python errors.

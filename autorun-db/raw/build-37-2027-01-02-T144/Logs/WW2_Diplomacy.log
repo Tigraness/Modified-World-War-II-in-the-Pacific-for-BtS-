@@ -1,0 +1,907 @@
+[655731.750] turn 22 (Early Dec 1941) [Stalin] MEET team 0 Japan (0) [human] meets team 5 USSR (5)
+[655731.750] turn 22 (Early Dec 1941) [Stalin] MEET team 0 Japan (0) [human] meets team 7 Communist China (7)
+[655731.750] turn 22 (Early Dec 1941) WAR team 0 Japan (0) [human] declares war on team 1 (America (1), Commonwealth (2), Netherlands (4)) | war plan none | why: Python script (scenario event)
+[655731.750] turn 22 (Early Dec 1941) WAR team 0 Japan (0) [human] declares war on team 2 () | war plan none | why: Python script (scenario event)
+[655731.750] turn 22 (Early Dec 1941) WAR team 0 Japan (0) [human] declares war on team 3 Nationalist China (3) | war plan none | why: Python script (scenario event)
+[655731.750] turn 22 (Early Dec 1941) WAR team 0 Japan (0) [human] declares war on team 4 () | war plan none | why: Python script (scenario event)
+[655731.750] turn 22 (Early Dec 1941) [Stalin] WAR team 0 Japan (0) [human] declares war on team 7 Communist China (7) | war plan none | why: Python script (scenario event)
+[655731.813] turn 22 (Early Dec 1941) [Stalin] MEET team 1 (America (1), Commonwealth (2), Netherlands (4)) meets team 5 USSR (5)
+[655731.813] turn 22 (Early Dec 1941) [Stalin] MEET team 1 (America (1), Commonwealth (2), Netherlands (4)) meets team 7 Communist China (7)
+[655731.813] turn 22 (Early Dec 1941) WAR team 1 (America (1), Commonwealth (2), Netherlands (4)) declares war on team 8 Thailand (8) | war plan none | why: Python script (scenario event)
+[655731.813] turn 22 (Early Dec 1941) WAR team 1 (America (1), Commonwealth (2), Netherlands (4)) declares war on team 9 Vichy France (9) | war plan none | why: Python script (scenario event)
+[655731.813] turn 22 (Early Dec 1941) DEAL America (1) with Nationalist China (3) | America (1) gives: open borders | Nationalist China (3) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) DEAL America (1) with Nationalist China (3) | America (1) gives: open borders | Nationalist China (3) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) DEAL Commonwealth (2) with Nationalist China (3) | Commonwealth (2) gives: open borders | Nationalist China (3) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: open borders | Nationalist China (3) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: open borders | America (1) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: open borders | Commonwealth (2) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) DEAL Nationalist China (3) with Netherlands (4) | Nationalist China (3) gives: open borders | Netherlands (4) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: open borders | USSR (5) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: open borders | USSR (5) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) [Stalin] DEAL Commonwealth (2) with USSR (5) | Commonwealth (2) gives: open borders | USSR (5) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) [Stalin] DEAL Netherlands (4) with USSR (5) | Netherlands (4) gives: open borders | USSR (5) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) [Stalin] DEAL USSR (5) with America (1) | USSR (5) gives: open borders | America (1) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) [Stalin] DEAL USSR (5) with Commonwealth (2) | USSR (5) gives: open borders | Commonwealth (2) gives: open borders
+[655731.813] turn 22 (Early Dec 1941) [Stalin] DEAL USSR (5) with Netherlands (4) | USSR (5) gives: open borders | Netherlands (4) gives: open borders
+[655731.875] turn 22 (Early Dec 1941) [Stalin] MEET team 3 Nationalist China (3) meets team 5 USSR (5)
+[655731.875] turn 22 (Early Dec 1941) [Stalin] MEET team 3 Nationalist China (3) meets team 7 Communist China (7)
+[655731.875] turn 22 (Early Dec 1941) [Stalin] WAR team 3 Nationalist China (3) declares war on team 7 Communist China (7) | war plan none | why: Python script (scenario event)
+[655731.875] turn 22 (Early Dec 1941) WAR team 3 Nationalist China (3) declares war on team 8 Thailand (8) | war plan none | why: Python script (scenario event)
+[655731.875] turn 22 (Early Dec 1941) WAR team 3 Nationalist China (3) declares war on team 9 Vichy France (9) | war plan none | why: Python script (scenario event)
+[655732.000] turn 22 (Early Dec 1941) [Stalin] MEET team 5 USSR (5) meets team 6 India (6)
+[655732.000] turn 22 (Early Dec 1941) [Stalin] MEET team 5 USSR (5) meets team 7 Communist China (7)
+[655732.000] turn 22 (Early Dec 1941) [Stalin] MEET team 5 USSR (5) meets team 8 Thailand (8)
+[655732.000] turn 22 (Early Dec 1941) [Stalin] MEET team 5 USSR (5) meets team 9 Vichy France (9)
+[655732.000] turn 22 (Early Dec 1941) [Stalin] MEET team 5 USSR (5) meets team 10 ()
+[655732.000] turn 22 (Early Dec 1941) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: open borders | Communist China (7) gives: open borders
+[655732.000] turn 22 (Early Dec 1941) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: open borders | Communist China (7) gives: open borders
+[655732.000] turn 22 (Early Dec 1941) [Stalin] DEAL Communist China (7) with USSR (5) | Communist China (7) gives: open borders | USSR (5) gives: open borders
+[655732.063] turn 22 (Early Dec 1941) [Stalin] MEET team 7 Communist China (7) meets team 8 Thailand (8)
+[655732.063] turn 22 (Early Dec 1941) [Stalin] MEET team 7 Communist China (7) meets team 9 Vichy France (9)
+[655732.063] turn 22 (Early Dec 1941) [Stalin] WAR team 7 Communist China (7) declares war on team 8 Thailand (8) | war plan none | why: Python script (scenario event)
+[655732.063] turn 22 (Early Dec 1941) [Stalin] WAR team 7 Communist China (7) declares war on team 9 Vichy France (9) | war plan none | why: Python script (scenario event)
+[655732.125] turn 22 (Early Dec 1941) VASSAL team 8 Thailand (8) becomes the vassal of team 0 Japan (0) [human] (capitulated)
+[655732.125] turn 22 (Early Dec 1941) DEAL Japan (0) [human] with Thailand (8) | Japan (0) [human] gives: nothing | Thailand (8) gives: capitulation
+[655732.188] turn 22 (Early Dec 1941) VASSAL team 9 Vichy France (9) becomes the vassal of team 0 Japan (0) [human] (capitulated)
+[655732.188] turn 22 (Early Dec 1941) DEAL Japan (0) [human] with Vichy France (9) | Japan (0) [human] gives: nothing | Vichy France (9) gives: capitulation
+[655755.000] turn 22 (Early Dec 1941) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_RUBBER
+[655755.000] turn 22 (Early Dec 1941) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_DYE
+[655761.188] turn 22 (Early Dec 1941) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_STONE | Commonwealth (2) gives: nothing
+[655761.250] turn 22 (Early Dec 1941) DEAL America (1) with Nationalist China (3) | America (1) gives: BONUS_MOVIES | Nationalist China (3) gives: BONUS_SILK
+[655761.250] turn 22 (Early Dec 1941) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_WINE | Netherlands (4) gives: nothing
+[655761.250] turn 22 (Early Dec 1941) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: BONUS_MOVIES | USSR (5) gives: BONUS_DEER
+[655761.250] turn 22 (Early Dec 1941) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_CORN | Commonwealth (2) gives: nothing
+[655764.188] turn 22 (Early Dec 1941) DEAL ENDS Japan (0) with Thailand (8) after 0 turns | Japan (0) gave: nothing | Thailand (8) gave: BONUS_RUBBER | why: a traded resource is gone, obsolete or cut off
+[655764.313] turn 22 (Early Dec 1941) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_INCENSE | America (1) gives: nothing
+[655764.313] turn 22 (Early Dec 1941) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_MARBLE | Netherlands (4) gives: nothing
+[655764.313] turn 22 (Early Dec 1941) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_ALUMINUM, BONUS_COAL, BONUS_IRON, BONUS_OIL, BONUS_RICE, BONUS_WHEAT | America (1) gives: nothing
+[655766.375] turn 22 (Early Dec 1941) DEAL Nationalist China (3) with Netherlands (4) | Nationalist China (3) gives: BONUS_RICE | Netherlands (4) gives: BONUS_SPICES
+[655766.375] turn 22 (Early Dec 1941) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: BONUS_RICE | USSR (5) gives: BONUS_SHEEP
+[655766.938] turn 22 (Early Dec 1941) DEAL Netherlands (4) with America (1) | Netherlands (4) gives: BONUS_SPICES | America (1) gives: nothing
+[655766.938] turn 22 (Early Dec 1941) DEAL Netherlands (4) with Commonwealth (2) | Netherlands (4) gives: BONUS_RUBBER | Commonwealth (2) gives: nothing
+[655766.938] turn 22 (Early Dec 1941) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: BONUS_FISH | Nationalist China (3) gives: BONUS_WHEAT
+[655766.938] turn 22 (Early Dec 1941) DEAL Netherlands (4) with America (1) | Netherlands (4) gives: BONUS_OIL, BONUS_DYE, BONUS_SPICES, BONUS_RUBBER | America (1) gives: nothing
+[655767.500] turn 22 (Early Dec 1941) [Stalin] DEAL USSR (5) with Commonwealth (2) | USSR (5) gives: BONUS_GOLD | Commonwealth (2) gives: BONUS_PEARL
+[655767.563] turn 22 (Early Dec 1941) DEAL India (6) with Vichy France (9) | India (6) gives: open borders | Vichy France (9) gives: open borders
+[655767.563] turn 22 (Early Dec 1941) DEAL India (6) with Vichy France (9) | India (6) gives: open borders | Vichy France (9) gives: open borders
+[655767.563] turn 22 (Early Dec 1941) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: open borders | India (6) gives: open borders
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -24 (first reading) | leader, rank and personality -2, rival's vassal -2, events -20
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE Japan (0) toward USSR (5): ANNOYED -7 (first reading) | leader, rank and personality +4, close borders -1, events -10
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -7 (first reading) | leader, rank and personality -8, events +1
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +16 (first reading) | leader, rank and personality +1, events +15
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): CAUTIOUS -1 (first reading) | leader, rank and personality -2, events +1
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +12 (first reading) | leader, rank and personality +1, favorite civic +1, events +10
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): PLEASED +4 (first reading) | leader, rank and personality +4, close borders -1, events +1
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +10 (first reading) | leader, rank and personality +6, close borders -1, events +5
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward Netherlands (4): CAUTIOUS +2 (first reading) | leader, rank and personality +2
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): PLEASED +4 (first reading) | leader, rank and personality +4
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward India (6): ANNOYED -3 (first reading) | leader, rank and personality -3
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE India (6) toward USSR (5): CAUTIOUS -1 (first reading) | leader, rank and personality -1
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +14 (first reading) | leader, rank and personality +4, favorite civic +1, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +15 (first reading) | leader, rank and personality +4, favorite civic +1, events +10
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -11 (first reading) | leader, rank and personality +4, events -15
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE Thailand (8) toward USSR (5): FURIOUS -11 (first reading) | leader, rank and personality +4, events -15
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE USSR (5) toward Vichy France (9): CAUTIOUS +1 (first reading) | leader, rank and personality +1
+[655770.063] turn 22 (Early Dec 1941) [Stalin] ATTITUDE Vichy France (9) toward USSR (5): CAUTIOUS +2 (first reading) | leader, rank and personality +2
+[655781.688] turn 23 (Late Dec 1941) DEAL ENDS Nationalist China (3) with Netherlands (4) after 1 turns | Nationalist China (3) gave: BONUS_RICE | Netherlands (4) gave: BONUS_SPICES | why: a traded resource is gone, obsolete or cut off
+[655788.938] turn 23 (Late Dec 1941) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_GOLD | Commonwealth (2) gives: nothing
+[655788.938] turn 23 (Late Dec 1941) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_HORSE | Netherlands (4) gives: nothing
+[655791.875] turn 23 (Late Dec 1941) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_OIL | America (1) gives: nothing
+[655791.875] turn 23 (Late Dec 1941) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_PIG | Netherlands (4) gives: nothing
+[655791.875] turn 23 (Late Dec 1941) [Stalin] DEAL Commonwealth (2) with USSR (5) | Commonwealth (2) gives: BONUS_IVORY | USSR (5) gives: BONUS_GOLD
+[655791.875] turn 23 (Late Dec 1941) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_ALUMINUM, BONUS_COAL, BONUS_IRON, BONUS_OIL, BONUS_RICE, BONUS_WHEAT | America (1) gives: nothing
+[655793.188] turn 23 (Late Dec 1941) DEAL Netherlands (4) with America (1) | Netherlands (4) gives: BONUS_OIL | America (1) gives: nothing
+[655793.188] turn 23 (Late Dec 1941) DEAL Netherlands (4) with Commonwealth (2) | Netherlands (4) gives: BONUS_OIL | Commonwealth (2) gives: nothing
+[655793.188] turn 23 (Late Dec 1941) DEAL Netherlands (4) with America (1) | Netherlands (4) gives: BONUS_RUBBER | America (1) gives: nothing
+[655796.125] turn 23 (Late Dec 1941) DEAL ENDS Netherlands (4) with America (1) after 1 turns | Netherlands (4) gave: BONUS_SPICES | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[655796.125] turn 23 (Late Dec 1941) DEAL ENDS Netherlands (4) with Commonwealth (2) after 1 turns | Netherlands (4) gave: BONUS_RUBBER | Commonwealth (2) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[655796.125] turn 23 (Late Dec 1941) DEAL ENDS Netherlands (4) with America (1) after 1 turns | Netherlands (4) gave: BONUS_OIL, BONUS_DYE, BONUS_SPICES, BONUS_RUBBER | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[655819.563] turn 24 (Early Jan 1942) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_MOVIES | Commonwealth (2) gives: nothing
+[655819.563] turn 24 (Early Jan 1942) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_MOVIES | Netherlands (4) gives: nothing
+[655821.375] turn 24 (Early Jan 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_OIL | America (1) gives: nothing
+[655821.375] turn 24 (Early Jan 1942) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_SHEEP | Netherlands (4) gives: nothing
+[655821.375] turn 24 (Early Jan 1942) [Stalin] DEAL Commonwealth (2) with USSR (5) | Commonwealth (2) gives: BONUS_WHALE | USSR (5) gives: BONUS_GOLD
+[655821.375] turn 24 (Early Jan 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_COAL, BONUS_IRON, BONUS_RICE, BONUS_WHEAT | America (1) gives: nothing
+[655821.938] turn 24 (Early Jan 1942) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[655822.500] turn 24 (Early Jan 1942) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: world map | India (6) gives: world map
+[655822.500] turn 24 (Early Jan 1942) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: BONUS_RICE | Japan (0) gives: BONUS_GOLD
+[655824.313] turn 24 (Early Jan 1942) [Stalin] ATTITUDE India (6) toward USSR (5): CAUTIOUS -2 (was CAUTIOUS -1) | leader, rank and personality -1, trades with rivals -1
+[655824.375] turn 24 (Early Jan 1942) DEAL ENDS America (1) with Nationalist China (3) after 2 turns | America (1) gave: BONUS_MOVIES | Nationalist China (3) gave: BONUS_SILK | why: a traded resource is gone, obsolete or cut off
+[655824.375] turn 24 (Early Jan 1942) DEAL ENDS Netherlands (4) with Nationalist China (3) after 2 turns | Netherlands (4) gave: BONUS_FISH | Nationalist China (3) gave: BONUS_WHEAT | why: a traded resource is gone, obsolete or cut off
+[655835.000] turn 25 (Late Jan 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_IVORY
+[655835.000] turn 25 (Late Jan 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_RICE
+[655838.000] turn 25 (Late Jan 1942) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_MUSIC | Commonwealth (2) gives: nothing
+[655838.000] turn 25 (Late Jan 1942) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_IRON | Netherlands (4) gives: nothing
+[655841.250] turn 25 (Late Jan 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_RUBBER | America (1) gives: nothing
+[655841.250] turn 25 (Late Jan 1942) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_COAL | Netherlands (4) gives: nothing
+[655841.313] turn 25 (Late Jan 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_COAL, BONUS_IRON, BONUS_WHEAT | America (1) gives: nothing
+[655842.375] turn 25 (Late Jan 1942) [Stalin] DEAL USSR (5) with Commonwealth (2) | USSR (5) gives: BONUS_COPPER | Commonwealth (2) gives: BONUS_RUBBER
+[655842.750] turn 25 (Late Jan 1942) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -8 (was ANNOYED -7) | leader, rank and personality -8, events +1, memory REFUSED_HELP -1 (count 1)
+[655842.750] turn 25 (Late Jan 1942) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +13 (was FRIENDLY +12) | leader, rank and personality +1, trade +2, events +10
+[655855.500] turn 26 (Early Feb 1942) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_GOLD | Commonwealth (2) gives: nothing
+[655855.500] turn 26 (Early Feb 1942) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_COW | Netherlands (4) gives: nothing
+[655856.875] turn 26 (Early Feb 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_PEARL | America (1) gives: nothing
+[655856.875] turn 26 (Early Feb 1942) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_SILVER | Netherlands (4) gives: nothing
+[655856.938] turn 26 (Early Feb 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON, BONUS_WHEAT | America (1) gives: nothing
+[655858.188] turn 26 (Early Feb 1942) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: world map | Commonwealth (2) gives: world map
+[655858.250] turn 26 (Early Feb 1942) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: BONUS_SILK | USSR (5) gives: BONUS_DEER
+[655858.938] turn 26 (Early Feb 1942) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +12 (was FRIENDLY +13) | leader, rank and personality +1, trade +1, events +10
+[655858.938] turn 26 (Early Feb 1942) [Stalin] ATTITUDE India (6) toward USSR (5): ANNOYED -3 (was CAUTIOUS -2) | leader, rank and personality -1, trades with rivals -2
+[655868.563] turn 27 (Late Feb 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: open borders | Thailand (8) gives: open borders
+[655868.563] turn 27 (Late Feb 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: open borders | Thailand (8) gives: open borders
+[655868.563] turn 27 (Late Feb 1942) DEAL Thailand (8) with Japan (0) | Thailand (8) gives: open borders | Japan (0) gives: open borders
+[655872.813] turn 27 (Late Feb 1942) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_FISH | Netherlands (4) gives: nothing
+[655873.188] turn 27 (Late Feb 1942) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_WHEAT | Netherlands (4) gives: nothing
+[655873.250] turn 27 (Late Feb 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON, BONUS_WHEAT | America (1) gives: nothing
+[655875.063] turn 27 (Late Feb 1942) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[655876.000] turn 27 (Late Feb 1942) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +11 (was FRIENDLY +12) | leader, rank and personality +1, events +10
+[655876.000] turn 27 (Late Feb 1942) DEAL ENDS Netherlands (4) with America (1) after 4 turns | Netherlands (4) gave: BONUS_OIL | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[655880.063] turn 28 (Early Mar 1942) [Stalin] DEAL ENDS Commonwealth (2) with USSR (5) after 4 turns | Commonwealth (2) gave: BONUS_WHALE | USSR (5) gave: BONUS_GOLD | why: a traded resource is gone, obsolete or cut off
+[655884.375] turn 28 (Early Mar 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_SILK
+[655884.375] turn 28 (Early Mar 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_RICE
+[655888.563] turn 28 (Early Mar 1942) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_CRAB | Netherlands (4) gives: nothing
+[655889.563] turn 28 (Early Mar 1942) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_DEER | Netherlands (4) gives: nothing
+[655889.563] turn 28 (Early Mar 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON, BONUS_WHEAT | America (1) gives: nothing
+[655893.500] turn 28 (Early Mar 1942) DEAL ENDS Netherlands (4) with Commonwealth (2) after 5 turns | Netherlands (4) gave: BONUS_OIL | Commonwealth (2) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[655893.500] turn 28 (Early Mar 1942) DEAL ENDS Netherlands (4) with America (1) after 5 turns | Netherlands (4) gave: BONUS_RUBBER | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[655900.688] turn 29 (Late Mar 1942) DEAL ENDS Commonwealth (2) with America (1) after 7 turns | Commonwealth (2) gave: BONUS_ALUMINUM, BONUS_COAL, BONUS_IRON, BONUS_OIL, BONUS_RICE, BONUS_WHEAT | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[655900.875] turn 29 (Late Mar 1942) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_OIL | Commonwealth (2) gives: nothing
+[655900.875] turn 29 (Late Mar 1942) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_CORN | Netherlands (4) gives: nothing
+[655900.875] turn 29 (Late Mar 1942) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: 50 gold | USSR (5) gives: nothing
+[655900.938] turn 29 (Late Mar 1942) [Stalin] BRIBE America (1) gives USSR (5) 50 gold | GIVE_HELP memory 0 -> 1 | attitude -8 -> -5
+[655902.938] turn 29 (Late Mar 1942) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_RICE | Netherlands (4) gives: nothing
+[655903.000] turn 29 (Late Mar 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_ALUMINUM, BONUS_COAL, BONUS_IRON, BONUS_WHEAT | America (1) gives: nothing
+[655906.063] turn 29 (Late Mar 1942) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: BONUS_PIG | USSR (5) gives: BONUS_IRON
+[655906.438] turn 29 (Late Mar 1942) [Stalin] DEAL Communist China (7) with Netherlands (4) | Communist China (7) gives: open borders | Netherlands (4) gives: open borders
+[655906.438] turn 29 (Late Mar 1942) [Stalin] DEAL Communist China (7) with America (1) | Communist China (7) gives: open borders | America (1) gives: open borders
+[655906.438] turn 29 (Late Mar 1942) [Stalin] DEAL Communist China (7) with Commonwealth (2) | Communist China (7) gives: open borders | Commonwealth (2) gives: open borders
+[655906.438] turn 29 (Late Mar 1942) [Stalin] DEAL Communist China (7) with Netherlands (4) | Communist China (7) gives: open borders | Netherlands (4) gives: open borders
+[655906.438] turn 29 (Late Mar 1942) [Stalin] DEAL America (1) with Communist China (7) | America (1) gives: open borders | Communist China (7) gives: open borders
+[655906.438] turn 29 (Late Mar 1942) [Stalin] DEAL Commonwealth (2) with Communist China (7) | Commonwealth (2) gives: open borders | Communist China (7) gives: open borders
+[655906.438] turn 29 (Late Mar 1942) [Stalin] DEAL Netherlands (4) with Communist China (7) | Netherlands (4) gives: open borders | Communist China (7) gives: open borders
+[655906.500] turn 29 (Late Mar 1942) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: open borders | Japan (0) gives: open borders
+[655906.500] turn 29 (Late Mar 1942) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: open borders | Japan (0) gives: open borders
+[655906.500] turn 29 (Late Mar 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: open borders | Vichy France (9) gives: open borders
+[655906.625] turn 29 (Late Mar 1942) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -5 (was ANNOYED -8) | leader, rank and personality -8, trade +2, events +1, memory GIVE_HELP +1 (count 1), memory REFUSED_HELP -1 (count 1)
+[655906.625] turn 29 (Late Mar 1942) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): CAUTIOUS +0 (was CAUTIOUS -1) | leader, rank and personality -2, trade +1, events +1
+[655906.625] turn 29 (Late Mar 1942) [Stalin] ATTITUDE India (6) toward USSR (5): ANNOYED -4 (was ANNOYED -3) | leader, rank and personality -1, trades with rivals -3
+[655906.625] turn 29 (Late Mar 1942) [Stalin] ATTITUDE USSR (5) toward Vichy France (9): CAUTIOUS +0 (was CAUTIOUS +1) | leader, rank and personality +1, trades with rivals -1
+[655913.000] turn 30 (Early Apr 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_BANANA | Thailand (8) gives: nothing
+[655913.000] turn 30 (Early Apr 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_RICE
+[655913.063] turn 30 (Early Apr 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_HORSE | Vichy France (9) gives: nothing
+[655913.063] turn 30 (Early Apr 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_RICE
+[655914.313] turn 30 (Early Apr 1942) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_WHALE | Commonwealth (2) gives: nothing
+[655914.313] turn 30 (Early Apr 1942) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_OIL | Netherlands (4) gives: nothing
+[655917.500] turn 30 (Early Apr 1942) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_GOLD | Netherlands (4) gives: nothing
+[655917.500] turn 30 (Early Apr 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON, BONUS_WHEAT | America (1) gives: nothing
+[655918.125] turn 30 (Early Apr 1942) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[655918.563] turn 30 (Early Apr 1942) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[655918.688] turn 30 (Early Apr 1942) DEAL Thailand (8) with Japan (0) | Thailand (8) gives: BONUS_SPICES | Japan (0) gives: BONUS_WHEAT
+[655918.750] turn 30 (Early Apr 1942) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: BONUS_RICE | Japan (0) gives: BONUS_CRAB
+[655923.375] turn 31 (Late Apr 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_PEARL | Thailand (8) gives: nothing
+[655923.375] turn 31 (Late Apr 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_RICE
+[655923.438] turn 31 (Late Apr 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_FISH | Vichy France (9) gives: nothing
+[655923.438] turn 31 (Late Apr 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_RICE
+[655925.563] turn 31 (Late Apr 1942) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_GOLD | Commonwealth (2) gives: nothing
+[655926.938] turn 31 (Late Apr 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[655928.625] turn 31 (Late Apr 1942) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[655928.688] turn 31 (Late Apr 1942) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[655929.563] turn 31 (Late Apr 1942) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): CAUTIOUS +1 (was CAUTIOUS +0) | leader, rank and personality -2, trade +2, events +1
+[655929.563] turn 31 (Late Apr 1942) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +15 (was FRIENDLY +14) | leader, rank and personality +4, favorite civic +2, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[655929.563] turn 31 (Late Apr 1942) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +16 (was FRIENDLY +15) | leader, rank and personality +4, favorite civic +2, events +10
+[655929.563] turn 31 (Late Apr 1942) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -12 (was FURIOUS -11) | leader, rank and personality +4, trades with rivals -1, events -15
+[655929.563] turn 31 (Late Apr 1942) [Stalin] ATTITUDE USSR (5) toward Vichy France (9): CAUTIOUS -1 (was CAUTIOUS +0) | leader, rank and personality +1, trades with rivals -2
+[655933.875] turn 32 (Early May 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CRAB | Thailand (8) gives: nothing
+[655933.875] turn 32 (Early May 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_CLAM | Vichy France (9) gives: nothing
+[655933.875] turn 32 (Early May 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_RICE
+[655933.875] turn 32 (Early May 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_DYE | Vichy France (9) gives: BONUS_RUBBER
+[655938.188] turn 32 (Early May 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[655939.188] turn 32 (Early May 1942) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: world map | Commonwealth (2) gives: world map
+[655940.250] turn 32 (Early May 1942) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: BONUS_RICE | Japan (0) gives: BONUS_STONE
+[655940.438] turn 32 (Early May 1942) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -6 (was ANNOYED -5) | leader, rank and personality -8, trade +1, events +1, memory GIVE_HELP +1 (count 1), memory REFUSED_HELP -1 (count 1)
+[655943.000] turn 33 (Late May 1942) [Stalin] DEAL ENDS USSR (5) with Commonwealth (2) after 11 turns | USSR (5) gave: BONUS_GOLD | Commonwealth (2) gave: BONUS_PEARL | why: a traded resource is gone, obsolete or cut off
+[655943.250] turn 33 (Late May 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_DYE | Thailand (8) gives: nothing
+[655943.250] turn 33 (Late May 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_WHEAT | Vichy France (9) gives: nothing
+[655943.250] turn 33 (Late May 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_RICE
+[655945.875] turn 33 (Late May 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[655948.313] turn 33 (Late May 1942) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): CAUTIOUS +2 (was CAUTIOUS +1) | leader, rank and personality -2, trade +3, events +1
+[655952.875] turn 34 (Early Jun 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_STONE | Thailand (8) gives: nothing
+[655952.875] turn 34 (Early Jun 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_CARRIER_WARFARE | Thailand (8) gives: nothing
+[655952.875] turn 34 (Early Jun 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_COW | Vichy France (9) gives: nothing
+[655952.875] turn 34 (Early Jun 1942) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: TECH_CARRIER_WARFARE | Vichy France (9) gives: nothing
+[655958.063] turn 34 (Early Jun 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[655961.063] turn 34 (Early Jun 1942) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[655961.625] turn 34 (Early Jun 1942) [Stalin] ATTITUDE USSR (5) toward Vichy France (9): CAUTIOUS -2 (was CAUTIOUS -1) | leader, rank and personality +1, trades with rivals -3
+[655961.625] turn 34 (Early Jun 1942) [Stalin] ATTITUDE Vichy France (9) toward USSR (5): CAUTIOUS +1 (was CAUTIOUS +2) | leader, rank and personality +2, trades with rivals -1
+[655965.250] turn 35 (Late Jun 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_COW | Thailand (8) gives: nothing
+[655967.438] turn 35 (Late Jun 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON, BONUS_WHEAT | America (1) gives: nothing
+[655977.500] turn 36 (Early Jul 1942) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_CLAM | Netherlands (4) gives: nothing
+[655978.688] turn 36 (Early Jul 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON, BONUS_WHEAT | America (1) gives: nothing
+[655979.313] turn 36 (Early Jul 1942) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[655979.875] turn 36 (Early Jul 1942) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[655980.688] turn 36 (Early Jul 1942) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +3 (was CAUTIOUS +2) | leader, rank and personality -2, trade +4, events +1
+[655984.438] turn 37 (Late Jul 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_FISH | Thailand (8) gives: nothing
+[655987.625] turn 37 (Late Jul 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[655989.375] turn 37 (Late Jul 1942) DEAL Nationalist China (3) with Netherlands (4) | Nationalist China (3) gives: world map | Netherlands (4) gives: world map
+[655998.688] turn 38 (Early Aug 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[656002.375] turn 38 (Early Aug 1942) [Stalin] ATTITUDE USSR (5) toward Vichy France (9): ANNOYED -3 (was CAUTIOUS -2) | leader, rank and personality +1, trades with rivals -4
+[656005.500] turn 39 (Late Aug 1942) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: 50 gold | USSR (5) gives: nothing
+[656005.500] turn 39 (Late Aug 1942) [Stalin] BRIBE America (1) gives USSR (5) 50 gold | GIVE_HELP memory 2 -> 3 | attitude -5 -> -3
+[656006.938] turn 39 (Late Aug 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[656009.000] turn 39 (Late Aug 1942) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[656010.188] turn 39 (Late Aug 1942) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -3 (was ANNOYED -6) | leader, rank and personality -8, trade +2, events +1, memory GIVE_HELP +3 (count 3), memory REFUSED_HELP -1 (count 1)
+[656010.188] turn 39 (Late Aug 1942) [Stalin] ATTITUDE India (6) toward USSR (5): ANNOYED -3 (was ANNOYED -4) | leader, rank and personality -1, trades with rivals -2
+[656018.125] turn 40 (Early Sep 1942) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_ALUMINUM | Commonwealth (2) gives: nothing
+[656020.313] turn 40 (Early Sep 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[656022.938] turn 40 (Early Sep 1942) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[656028.688] turn 41 (Late Sep 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHALE | Thailand (8) gives: nothing
+[656032.125] turn 41 (Late Sep 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_FUR | America (1) gives: nothing
+[656032.188] turn 41 (Late Sep 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[656036.938] turn 41 (Late Sep 1942) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: world map | Japan (0) gives: world map
+[656037.125] turn 41 (Late Sep 1942) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +16 (was FRIENDLY +15) | leader, rank and personality +4, favorite civic +3, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[656037.125] turn 41 (Late Sep 1942) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +17 (was FRIENDLY +16) | leader, rank and personality +4, favorite civic +3, events +10
+[656047.125] turn 42 (Early Oct 1942) [Stalin] DEAL KEPT America (1) with USSR (5): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[656048.688] turn 42 (Early Oct 1942) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[656049.500] turn 42 (Early Oct 1942) [Stalin] DEAL ENDS Nationalist China (3) with USSR (5) after 20 turns | Nationalist China (3) gave: BONUS_RICE | USSR (5) gave: BONUS_SHEEP | why: the AI cancels it, no longer worth it
+[656049.875] turn 42 (Early Oct 1942) [Stalin] DEAL KEPT America (1) with USSR (5): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[656049.875] turn 42 (Early Oct 1942) [Stalin] DEAL KEPT America (1) with USSR (5): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[656049.875] turn 42 (Early Oct 1942) [Stalin] DEAL KEPT Commonwealth (2) with USSR (5): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[656049.875] turn 42 (Early Oct 1942) [Stalin] DEAL USSR (5) with Nationalist China (3) | USSR (5) gives: BONUS_FISH | Nationalist China (3) gives: BONUS_RICE
+[656049.875] turn 42 (Early Oct 1942) [Stalin] DEAL KEPT Netherlands (4) with USSR (5): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[656049.875] turn 42 (Early Oct 1942) [Stalin] DEAL ENDS USSR (5) with Communist China (7) after 20 turns | USSR (5) gave: open borders | Communist China (7) gave: open borders | why: the AI cancels it, no longer worth it
+[656050.688] turn 42 (Early Oct 1942) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -4 (was ANNOYED -3) | leader, rank and personality -8, trade +1, events +1, memory GIVE_HELP +3 (count 3), memory REFUSED_HELP -1 (count 1)
+[656050.688] turn 42 (Early Oct 1942) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +4 (was PLEASED +3) | leader, rank and personality -2, resource trade +1, trade +4, events +1
+[656050.688] turn 42 (Early Oct 1942) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): PLEASED +5 (was PLEASED +4) | leader, rank and personality +4, close borders -1, resource trade +1, events +1
+[656056.063] turn 43 (Late Oct 1942) DEAL ENDS Commonwealth (2) with America (1) after 18 turns | Commonwealth (2) gave: BONUS_RUBBER | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[656059.938] turn 43 (Late Oct 1942) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_ALUMINUM | Netherlands (4) gives: nothing
+[656059.938] turn 43 (Late Oct 1942) [Stalin] DEAL KEPT Commonwealth (2) with USSR (5): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[656060.375] turn 43 (Late Oct 1942) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: world map | Commonwealth (2) gives: world map
+[656060.438] turn 43 (Late Oct 1942) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[656061.500] turn 43 (Late Oct 1942) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +12 (was FRIENDLY +11) | leader, rank and personality +1, resource trade +1, events +10
+[656061.500] turn 43 (Late Oct 1942) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +11 (was FRIENDLY +10) | leader, rank and personality +6, close borders -1, resource trade +1, events +5
+[656070.688] turn 44 (Early Nov 1942) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[656071.250] turn 44 (Early Nov 1942) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -13 (was FURIOUS -12) | leader, rank and personality +4, trades with rivals -2, events -15
+[656076.313] turn 45 (Late Nov 1942) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_INCENSE | Thailand (8) gives: nothing
+[656078.625] turn 45 (Late Nov 1942) [Stalin] DEAL KEPT USSR (5) with Commonwealth (2): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[656092.563] turn 46 (Early Dec 1942) [Stalin] DEAL ENDS Nationalist China (3) with USSR (5) after 20 turns | Nationalist China (3) gave: BONUS_SILK | USSR (5) gave: BONUS_DEER | why: the AI cancels it, no longer worth it
+[656098.438] turn 47 (Late Dec 1942) [Stalin] DEAL ENDS Nationalist China (3) with USSR (5) after 18 turns | Nationalist China (3) gave: BONUS_PIG | USSR (5) gave: BONUS_IRON | why: a traded resource is gone, obsolete or cut off
+[656104.500] turn 47 (Late Dec 1942) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: BONUS_SILK | USSR (5) gives: BONUS_DEER
+[656105.250] turn 47 (Late Dec 1942) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: world map | India (6) gives: world map
+[656105.438] turn 47 (Late Dec 1942) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -3 (was ANNOYED -4) | leader, rank and personality -8, open borders +1, trade +1, events +1, memory GIVE_HELP +3 (count 3), memory REFUSED_HELP -1 (count 1)
+[656105.438] turn 47 (Late Dec 1942) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +17 (was FRIENDLY +16) | leader, rank and personality +1, open borders +1, events +15
+[656105.438] turn 47 (Late Dec 1942) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +5 (was PLEASED +4) | leader, rank and personality -2, resource trade +1, open borders +1, trade +4, events +1
+[656105.438] turn 47 (Late Dec 1942) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +13 (was FRIENDLY +12) | leader, rank and personality +1, resource trade +1, open borders +1, events +10
+[656105.438] turn 47 (Late Dec 1942) [Stalin] ATTITUDE USSR (5) toward Netherlands (4): PLEASED +3 (was CAUTIOUS +2) | leader, rank and personality +2, open borders +1
+[656105.438] turn 47 (Late Dec 1942) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): PLEASED +5 (was PLEASED +4) | leader, rank and personality +4, open borders +1
+[656111.438] turn 48 (Early Jan 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CLAM | Thailand (8) gives: nothing
+[656119.688] turn 48 (Early Jan 1943) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[656119.813] turn 48 (Early Jan 1943) DEAL ENDS Japan (0) with Thailand (8) after 7 turns | Japan (0) gave: BONUS_WHALE | Thailand (8) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[656120.375] turn 48 (Early Jan 1943) [Stalin] DEAL Communist China (7) with USSR (5) | Communist China (7) gives: world map | USSR (5) gives: world map
+[656120.938] turn 48 (Early Jan 1943) DEAL Thailand (8) with Japan (0) | Thailand (8) gives: world map | Japan (0) gives: world map
+[656125.500] turn 49 (Late Jan 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_BASIC_COMPUTERS | Thailand (8) gives: nothing
+[656125.500] turn 49 (Late Jan 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: TECH_BASIC_COMPUTERS | Vichy France (9) gives: nothing
+[656127.938] turn 49 (Late Jan 1943) DEAL America (1) with Netherlands (4) | America (1) gives: BONUS_FUR | Netherlands (4) gives: nothing
+[656133.625] turn 49 (Late Jan 1943) DEAL Commonwealth (2) with Nationalist China (3) | Commonwealth (2) gives: world map | Nationalist China (3) gives: world map
+[656142.250] turn 50 (Early Feb 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_BANANA | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656142.313] turn 50 (Early Feb 1943) DEAL ENDS Thailand (8) with Japan (0) after 20 turns | Thailand (8) gave: BONUS_SPICES | Japan (0) gave: BONUS_WHEAT | why: the AI cancels it, no longer worth it
+[656142.313] turn 50 (Early Feb 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHEAT | Thailand (8) gives: nothing
+[656142.313] turn 50 (Early Feb 1943) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_HORSE | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656142.313] turn 50 (Early Feb 1943) DEAL ENDS Vichy France (9) with Japan (0) after 20 turns | Vichy France (9) gave: BONUS_RICE | Japan (0) gave: BONUS_CRAB | why: the AI cancels it, no longer worth it
+[656142.313] turn 50 (Early Feb 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_CRAB | Vichy France (9) gives: nothing
+[656142.375] turn 50 (Early Feb 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_RICE
+[656161.063] turn 51 (Late Feb 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_PEARL | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656161.063] turn 51 (Late Feb 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_PEARL | Thailand (8) gives: nothing
+[656161.063] turn 51 (Late Feb 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_HORSE | Thailand (8) gives: BONUS_SPICES
+[656161.125] turn 51 (Late Feb 1943) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_FISH | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656161.125] turn 51 (Late Feb 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_FISH | Vichy France (9) gives: nothing
+[656167.938] turn 51 (Late Feb 1943) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_COAL | America (1) gives: nothing
+[656172.188] turn 51 (Late Feb 1943) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: world map | India (6) gives: world map
+[656172.375] turn 51 (Late Feb 1943) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +17 (was FRIENDLY +16) | leader, rank and personality +4, favorite civic +4, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[656172.375] turn 51 (Late Feb 1943) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +18 (was FRIENDLY +17) | leader, rank and personality +4, favorite civic +4, events +10
+[656180.688] turn 52 (Early Mar 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_CRAB | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656180.688] turn 52 (Early Mar 1943) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_CLAM | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656180.688] turn 52 (Early Mar 1943) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_DYE | Vichy France (9) gave: BONUS_RUBBER | why: the AI cancels it, no longer worth it
+[656180.750] turn 52 (Early Mar 1943) DEAL ENDS Vichy France (9) with Japan (0) after 20 turns | Vichy France (9) gave: BONUS_RICE | Japan (0) gave: BONUS_STONE | why: the AI cancels it, no longer worth it
+[656180.750] turn 52 (Early Mar 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_DYE | Vichy France (9) gives: nothing
+[656180.750] turn 52 (Early Mar 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_RICE
+[656180.750] turn 52 (Early Mar 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_STONE | Vichy France (9) gives: BONUS_RUBBER
+[656198.375] turn 53 (Late Mar 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_DYE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656198.375] turn 53 (Late Mar 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_DYE | Thailand (8) gives: nothing
+[656198.375] turn 53 (Late Mar 1943) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_WHEAT | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656198.375] turn 53 (Late Mar 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_CLAM | Vichy France (9) gives: nothing
+[656206.375] turn 53 (Late Mar 1943) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[656206.438] turn 53 (Late Mar 1943) DEAL India (6) with America (1) | India (6) gives: open borders | America (1) gives: open borders
+[656206.438] turn 53 (Late Mar 1943) DEAL India (6) with America (1) | India (6) gives: open borders | America (1) gives: open borders
+[656206.438] turn 53 (Late Mar 1943) DEAL India (6) with Commonwealth (2) | India (6) gives: open borders | Commonwealth (2) gives: open borders
+[656206.438] turn 53 (Late Mar 1943) DEAL India (6) with Netherlands (4) | India (6) gives: open borders | Netherlands (4) gives: open borders
+[656206.438] turn 53 (Late Mar 1943) DEAL America (1) with India (6) | America (1) gives: open borders | India (6) gives: open borders
+[656206.438] turn 53 (Late Mar 1943) DEAL Commonwealth (2) with India (6) | Commonwealth (2) gives: open borders | India (6) gives: open borders
+[656206.438] turn 53 (Late Mar 1943) DEAL Netherlands (4) with India (6) | Netherlands (4) gives: open borders | India (6) gives: open borders
+[656215.625] turn 54 (Early Apr 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_STONE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656215.625] turn 54 (Early Apr 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_STONE | Thailand (8) gives: nothing
+[656215.625] turn 54 (Early Apr 1943) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_COW | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656215.625] turn 54 (Early Apr 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_COW | Vichy France (9) gives: nothing
+[656222.563] turn 54 (Early Apr 1943) DEAL Thailand (8) with Japan (0) | Thailand (8) gives: BONUS_FISH | Japan (0) gives: BONUS_CRAB
+[656228.813] turn 55 (Late Apr 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_COW | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656228.875] turn 55 (Late Apr 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_COW | Thailand (8) gives: nothing
+[656228.875] turn 55 (Late Apr 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_AIR_DROP_TANKS | Thailand (8) gives: nothing
+[656228.875] turn 55 (Late Apr 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: world map | Thailand (8) gives: world map
+[656228.875] turn 55 (Late Apr 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_WHEAT | Vichy France (9) gives: nothing
+[656228.938] turn 55 (Late Apr 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: TECH_AIR_DROP_TANKS | Vichy France (9) gives: nothing
+[656233.688] turn 55 (Late Apr 1943) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[656236.313] turn 55 (Late Apr 1943) DEAL India (6) with Vichy France (9) | India (6) gives: world map | Vichy France (9) gives: world map
+[656248.000] turn 56 (Early May 1943) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[656250.375] turn 56 (Early May 1943) [Stalin] ATTITUDE Vichy France (9) toward USSR (5): CAUTIOUS +0 (was CAUTIOUS +1) | leader, rank and personality +2, trades with rivals -2
+[656254.750] turn 57 (Late May 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_FISH | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656263.000] turn 57 (Late May 1943) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -4 (was ANNOYED -3) | leader, rank and personality -8, open borders +1, trade +1, events +1, memory GIVE_HELP +3 (count 3), memory REFUSED_HELP -2 (count 2)
+[656275.625] turn 58 (Early Jun 1943) [Stalin] DEAL Communist China (7) with America (1) | Communist China (7) gives: world map | America (1) gives: world map
+[656286.875] turn 59 (Late Jun 1943) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: 17 gold | USSR (5) gives: nothing
+[656286.875] turn 59 (Late Jun 1943) [Stalin] BRIBE America (1) gives USSR (5) 17 gold | GIVE_HELP memory 3 -> 4 | attitude -4 -> -3
+[656291.375] turn 59 (Late Jun 1943) [Stalin] DEAL Netherlands (4) with Communist China (7) | Netherlands (4) gives: world map | Communist China (7) gives: world map
+[656293.625] turn 59 (Late Jun 1943) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -3 (was ANNOYED -4) | leader, rank and personality -8, open borders +1, trade +1, events +1, memory GIVE_HELP +4 (count 4), memory REFUSED_HELP -2 (count 2)
+[656299.688] turn 60 (Early Jul 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_FISH | Thailand (8) gives: nothing
+[656300.688] turn 60 (Early Jul 1943) DEAL ENDS Thailand (8) with Japan (0) after 6 turns | Thailand (8) gave: BONUS_FISH | Japan (0) gave: BONUS_CRAB | why: a traded resource is gone, obsolete or cut off
+[656300.813] turn 60 (Early Jul 1943) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_IRON | Commonwealth (2) gives: nothing
+[656304.938] turn 60 (Early Jul 1943) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[656311.563] turn 61 (Late Jul 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CRAB | Thailand (8) gives: nothing
+[656311.563] turn 61 (Late Jul 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_AMPHIBIOUS_OPERATIONS | Thailand (8) gives: nothing
+[656311.563] turn 61 (Late Jul 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: TECH_AMPHIBIOUS_OPERATIONS | Vichy France (9) gives: nothing
+[656327.625] turn 61 (Late Jul 1943) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +18 (was FRIENDLY +17) | leader, rank and personality +4, favorite civic +5, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[656327.625] turn 61 (Late Jul 1943) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +19 (was FRIENDLY +18) | leader, rank and personality +4, favorite civic +5, events +10
+[656333.500] turn 62 (Early Aug 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_REINFORCED_TANK_ARMOR | Thailand (8) gives: nothing
+[656333.563] turn 62 (Early Aug 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_CRAB
+[656338.750] turn 62 (Early Aug 1943) [Stalin] DEAL ENDS USSR (5) with Nationalist China (3) after 20 turns | USSR (5) gave: BONUS_FISH | Nationalist China (3) gave: BONUS_RICE | why: the AI cancels it, no longer worth it
+[656339.313] turn 62 (Early Aug 1943) [Stalin] DEAL USSR (5) with Nationalist China (3) | USSR (5) gives: BONUS_FISH | Nationalist China (3) gives: BONUS_RICE
+[656343.688] turn 63 (Late Aug 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_MECHANICAL_BOMBSIGHTS | Thailand (8) gives: nothing
+[656355.125] turn 63 (Late Aug 1943) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[656356.063] turn 63 (Late Aug 1943) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: world map | India (6) gives: world map
+[656368.188] turn 64 (Early Sep 1943) DEAL Commonwealth (2) with India (6) | Commonwealth (2) gives: world map | India (6) gives: world map
+[656369.688] turn 64 (Early Sep 1943) DEAL Netherlands (4) with India (6) | Netherlands (4) gives: world map | India (6) gives: world map
+[656375.563] turn 65 (Late Sep 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_INCENSE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656375.625] turn 65 (Late Sep 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_INCENSE | Thailand (8) gives: nothing
+[656382.938] turn 65 (Late Sep 1943) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_OIL | America (1) gives: nothing
+[656385.875] turn 65 (Late Sep 1943) DEAL ENDS Japan (0) with Thailand (8) after 14 turns | Japan (0) gave: BONUS_PEARL | Thailand (8) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[656396.438] turn 66 (Early Oct 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_ASSAULT_RIFLES | Thailand (8) gives: nothing
+[656396.438] turn 66 (Early Oct 1943) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: TECH_ASSAULT_RIFLES | Vichy France (9) gives: nothing
+[656401.875] turn 66 (Early Oct 1943) DEAL ENDS Japan (0) with Vichy France (9) after 4 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_CRAB | why: a traded resource is gone, obsolete or cut off
+[656405.188] turn 66 (Early Oct 1943) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): PLEASED +6 (was PLEASED +5) | leader, rank and personality +4, close borders -1, resource trade +2, events +1
+[656405.188] turn 66 (Early Oct 1943) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +12 (was FRIENDLY +11) | leader, rank and personality +6, close borders -1, resource trade +2, events +5
+[656412.188] turn 67 (Late Oct 1943) [Stalin] DEAL ENDS USSR (5) with Commonwealth (2) after 42 turns | USSR (5) gave: BONUS_COPPER | Commonwealth (2) gave: BONUS_RUBBER | why: a traded resource is gone, obsolete or cut off
+[656412.438] turn 67 (Late Oct 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHALE | Thailand (8) gives: nothing
+[656412.438] turn 67 (Late Oct 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: world map | Thailand (8) gives: world map
+[656425.438] turn 67 (Late Oct 1943) [Stalin] DEAL ENDS Nationalist China (3) with USSR (5) after 20 turns | Nationalist China (3) gave: BONUS_SILK | USSR (5) gave: BONUS_DEER | why: the AI cancels it, no longer worth it
+[656427.438] turn 67 (Late Oct 1943) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +6 (was PLEASED +5) | leader, rank and personality -2, resource trade +2, open borders +1, trade +4, events +1
+[656427.438] turn 67 (Late Oct 1943) [Stalin] ATTITUDE India (6) toward USSR (5): CAUTIOUS -2 (was ANNOYED -3) | leader, rank and personality -1, trades with rivals -1
+[656433.875] turn 68 (Early Nov 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_CLAM | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656438.438] turn 68 (Early Nov 1943) [Stalin] DEAL America (1) with Communist China (7) | America (1) gives: world map | Communist China (7) gives: world map
+[656442.438] turn 68 (Early Nov 1943) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON | America (1) gives: nothing
+[656443.375] turn 68 (Early Nov 1943) [Stalin] DEAL USSR (5) with Nationalist China (3) | USSR (5) gives: BONUS_SHEEP | Nationalist China (3) gives: BONUS_SILK
+[656443.438] turn 68 (Early Nov 1943) [Stalin] DEAL Communist China (7) with Netherlands (4) | Communist China (7) gives: world map | Netherlands (4) gives: world map
+[656445.188] turn 68 (Early Nov 1943) [Stalin] ATTITUDE USSR (5) toward America (1): ANNOYED -4 (was ANNOYED -3) | leader, rank and personality -8, open borders +1, events +1, memory GIVE_HELP +4 (count 4), memory REFUSED_HELP -2 (count 2)
+[656451.688] turn 69 (Late Nov 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: world map | Thailand (8) gives: world map
+[656454.500] turn 69 (Late Nov 1943) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: 26 gold | USSR (5) gives: nothing
+[656454.500] turn 69 (Late Nov 1943) [Stalin] BRIBE America (1) gives USSR (5) 26 gold | GIVE_HELP memory 4 -> 5 | attitude -4 -> -2
+[656460.438] turn 69 (Late Nov 1943) [Stalin] ATTITUDE USSR (5) toward America (1): CAUTIOUS -2 (was ANNOYED -4) | leader, rank and personality -8, open borders +1, trade +1, events +1, memory GIVE_HELP +5 (count 5), memory REFUSED_HELP -2 (count 2)
+[656460.438] turn 69 (Late Nov 1943) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +14 (was FRIENDLY +13) | leader, rank and personality +1, resource trade +2, open borders +1, events +10
+[656466.500] turn 70 (Early Dec 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_WHEAT | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656466.500] turn 70 (Early Dec 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHEAT | Thailand (8) gives: nothing
+[656466.563] turn 70 (Early Dec 1943) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_CRAB | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656472.188] turn 70 (Early Dec 1943) DEAL Commonwealth (2) with Nationalist China (3) | Commonwealth (2) gives: world map | Nationalist China (3) gives: world map
+[656474.688] turn 70 (Early Dec 1943) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[656481.125] turn 71 (Late Dec 1943) DEAL ENDS Commonwealth (2) with America (1) after 48 turns | Commonwealth (2) gave: BONUS_ALUMINUM, BONUS_COAL, BONUS_IRON, BONUS_OIL, BONUS_RICE, BONUS_WHEAT | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[656481.750] turn 71 (Late Dec 1943) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_HORSE | Thailand (8) gave: BONUS_SPICES | why: the AI cancels it, no longer worth it
+[656481.750] turn 71 (Late Dec 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_HORSE | Thailand (8) gives: nothing
+[656481.750] turn 71 (Late Dec 1943) DEAL Japan (0) with Thailand (8) | Japan (0) gives: world map | Thailand (8) gives: world map
+[656481.813] turn 71 (Late Dec 1943) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_FISH | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656493.313] turn 71 (Late Dec 1943) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_OIL | America (1) gives: nothing
+[656493.313] turn 71 (Late Dec 1943) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_ALUMINUM, BONUS_COAL, BONUS_RICE, BONUS_WHEAT | America (1) gives: nothing
+[656494.000] turn 71 (Late Dec 1943) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[656496.250] turn 71 (Late Dec 1943) [Stalin] ATTITUDE USSR (5) toward America (1): CAUTIOUS -1 (was CAUTIOUS -2) | leader, rank and personality -8, resource trade +1, open borders +1, trade +1, events +1, memory GIVE_HELP +5 (count 5), memory REFUSED_HELP -2 (count 2)
+[656496.250] turn 71 (Late Dec 1943) [Stalin] ATTITUDE India (6) toward USSR (5): ANNOYED -3 (was CAUTIOUS -2) | leader, rank and personality -1, trades with rivals -2
+[656496.250] turn 71 (Late Dec 1943) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +19 (was FRIENDLY +18) | leader, rank and personality +4, favorite civic +6, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[656496.250] turn 71 (Late Dec 1943) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +20 (was FRIENDLY +19) | leader, rank and personality +4, favorite civic +6, events +10
+[656503.188] turn 72 (Early Jan 1944) DEAL ENDS Commonwealth (2) with America (1) after 48 turns | Commonwealth (2) gave: BONUS_COAL, BONUS_IRON, BONUS_RICE, BONUS_WHEAT | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[656503.500] turn 72 (Early Jan 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_STONE | Vichy France (9) gave: BONUS_RUBBER | why: the AI cancels it, no longer worth it
+[656503.500] turn 72 (Early Jan 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_DYE | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656503.500] turn 72 (Early Jan 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_STONE | Vichy France (9) gives: nothing
+[656512.813] turn 72 (Early Jan 1944) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_COAL, BONUS_RICE, BONUS_WHEAT | America (1) gives: nothing
+[656514.063] turn 72 (Early Jan 1944) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[656515.563] turn 72 (Early Jan 1944) [Stalin] ATTITUDE USSR (5) toward America (1): CAUTIOUS +0 (was CAUTIOUS -1) | leader, rank and personality -8, resource trade +1, open borders +2, trade +1, events +1, memory GIVE_HELP +5 (count 5), memory REFUSED_HELP -2 (count 2)
+[656515.563] turn 72 (Early Jan 1944) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +19 (was FRIENDLY +17) | leader, rank and personality +1, resource trade +1, open borders +2, events +15
+[656515.563] turn 72 (Early Jan 1944) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +7 (was PLEASED +6) | leader, rank and personality -2, resource trade +2, open borders +2, trade +4, events +1
+[656515.563] turn 72 (Early Jan 1944) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +15 (was FRIENDLY +14) | leader, rank and personality +1, resource trade +2, open borders +2, events +10
+[656515.563] turn 72 (Early Jan 1944) [Stalin] ATTITUDE USSR (5) toward Netherlands (4): PLEASED +4 (was PLEASED +3) | leader, rank and personality +2, open borders +2
+[656515.563] turn 72 (Early Jan 1944) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): PLEASED +6 (was PLEASED +5) | leader, rank and personality +4, open borders +2
+[656515.563] turn 72 (Early Jan 1944) [Stalin] ATTITUDE India (6) toward USSR (5): CAUTIOUS -2 (was ANNOYED -3) | leader, rank and personality -1, trades with rivals -1
+[656521.625] turn 73 (Late Jan 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_DYE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656521.625] turn 73 (Late Jan 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_DYE | Thailand (8) gives: nothing
+[656521.625] turn 73 (Late Jan 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_CLAM | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656521.625] turn 73 (Late Jan 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_CLAM | Vichy France (9) gives: nothing
+[656521.625] turn 73 (Late Jan 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_DYE | Vichy France (9) gives: BONUS_RUBBER
+[656542.438] turn 74 (Early Feb 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_STONE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656542.500] turn 74 (Early Feb 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_STONE | Thailand (8) gives: nothing
+[656542.500] turn 74 (Early Feb 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_GOLD | Thailand (8) gives: BONUS_SPICES
+[656542.500] turn 74 (Early Feb 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_COW | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656542.500] turn 74 (Early Feb 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_COW | Vichy France (9) gives: nothing
+[656553.188] turn 74 (Early Feb 1944) DEAL Commonwealth (2) with India (6) | Commonwealth (2) gives: world map | India (6) gives: world map
+[656555.125] turn 74 (Early Feb 1944) [Stalin] DEAL Communist China (7) with Netherlands (4) | Communist China (7) gives: world map | Netherlands (4) gives: world map
+[656560.813] turn 75 (Late Feb 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_COW | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656560.813] turn 75 (Late Feb 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_COW | Thailand (8) gives: nothing
+[656560.813] turn 75 (Late Feb 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_REINFORCED_CARRIER_DECKS | Thailand (8) gives: nothing
+[656560.813] turn 75 (Late Feb 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_WHEAT | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656560.813] turn 75 (Late Feb 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_CRAB | Vichy France (9) gives: nothing
+[656560.875] turn 75 (Late Feb 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: TECH_MECHANICAL_BOMBSIGHTS | Vichy France (9) gives: nothing
+[656569.375] turn 75 (Late Feb 1944) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: BONUS_SILK | Commonwealth (2) gives: BONUS_WHEAT
+[656578.688] turn 76 (Early Mar 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_FISH | Vichy France (9) gives: nothing
+[656589.438] turn 76 (Early Mar 1944) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[656589.875] turn 76 (Early Mar 1944) DEAL India (6) with Netherlands (4) | India (6) gives: world map | Netherlands (4) gives: world map
+[656591.188] turn 76 (Early Mar 1944) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: world map | Japan (0) gives: world map
+[656591.250] turn 76 (Early Mar 1944) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: world map | India (6) gives: world map
+[656604.750] turn 77 (Late Mar 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_PEARL | Thailand (8) gives: nothing
+[656604.750] turn 77 (Late Mar 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_WHEAT | Vichy France (9) gives: nothing
+[656618.313] turn 77 (Late Mar 1944) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON | America (1) gives: nothing
+[656631.938] turn 78 (Early Apr 1944) [Stalin] DEAL America (1) with Communist China (7) | America (1) gives: world map | Communist China (7) gives: world map
+[656640.063] turn 78 (Early Apr 1944) DEAL Thailand (8) with Japan (0) | Thailand (8) gives: world map | Japan (0) gives: world map
+[656640.125] turn 78 (Early Apr 1944) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: world map | Japan (0) gives: world map
+[656655.188] turn 79 (Late Apr 1944) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: 48 gold | USSR (5) gives: nothing
+[656655.188] turn 79 (Late Apr 1944) [Stalin] BRIBE America (1) gives USSR (5) 48 gold | GIVE_HELP memory 5 -> 6 | attitude -1 -> 1
+[656660.563] turn 79 (Late Apr 1944) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IRON | America (1) gives: nothing
+[656661.250] turn 79 (Late Apr 1944) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[656662.063] turn 79 (Late Apr 1944) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: world map | Japan (0) gives: world map
+[656662.563] turn 79 (Late Apr 1944) [Stalin] ATTITUDE USSR (5) toward America (1): CAUTIOUS +1 (was CAUTIOUS +0) | leader, rank and personality -8, resource trade +1, open borders +2, trade +1, events +1, memory GIVE_HELP +6 (count 6), memory REFUSED_HELP -2 (count 2)
+[656667.500] turn 80 (Early May 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_FISH | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656667.500] turn 80 (Early May 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_FISH | Thailand (8) gives: nothing
+[656687.188] turn 81 (Late May 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_CRAB | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656687.250] turn 81 (Late May 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CRAB | Thailand (8) gives: nothing
+[656702.125] turn 81 (Late May 1944) [Stalin] DEAL Communist China (7) with Netherlands (4) | Communist China (7) gives: world map | Netherlands (4) gives: world map
+[656702.188] turn 81 (Late May 1944) [Stalin] DEAL Communist China (7) with USSR (5) | Communist China (7) gives: world map | USSR (5) gives: world map
+[656703.250] turn 81 (Late May 1944) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +20 (was FRIENDLY +19) | leader, rank and personality +4, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[656703.250] turn 81 (Late May 1944) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +21 (was FRIENDLY +20) | leader, rank and personality +4, favorite civic +7, events +10
+[656719.875] turn 82 (Early Jun 1944) DEAL Nationalist China (3) with Netherlands (4) | Nationalist China (3) gives: world map | Netherlands (4) gives: world map
+[656719.938] turn 82 (Early Jun 1944) [Stalin] DEAL ENDS USSR (5) with Nationalist China (3) after 20 turns | USSR (5) gave: BONUS_FISH | Nationalist China (3) gave: BONUS_RICE | why: the AI cancels it, no longer worth it
+[656720.188] turn 82 (Early Jun 1944) [Stalin] DEAL USSR (5) with Commonwealth (2) | USSR (5) gives: BONUS_COPPER | Commonwealth (2) gives: BONUS_RICE
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -23 (was FURIOUS -24) | leader, rank and personality -2, years of peace +1, rival's vassal -2, events -20
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE Japan (0) toward USSR (5): ANNOYED -6 (was ANNOYED -7) | leader, rank and personality +4, close borders -1, years of peace +1, events -10
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward America (1): CAUTIOUS +2 (was CAUTIOUS +1) | leader, rank and personality -8, years of peace +1, resource trade +1, open borders +2, trade +1, events +1, memory GIVE_HELP +6 (count 6), memory REFUSED_HELP -2 (count 2)
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +20 (was FRIENDLY +19) | leader, rank and personality +1, years of peace +1, resource trade +1, open borders +2, events +15
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +8 (was PLEASED +7) | leader, rank and personality -2, years of peace +1, resource trade +2, open borders +2, trade +4, events +1
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +16 (was FRIENDLY +15) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, events +10
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): PLEASED +7 (was PLEASED +6) | leader, rank and personality +4, close borders -1, years of peace +1, resource trade +2, events +1
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +13 (was FRIENDLY +12) | leader, rank and personality +6, close borders -1, years of peace +1, resource trade +2, events +5
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward Netherlands (4): PLEASED +5 (was PLEASED +4) | leader, rank and personality +2, years of peace +1, open borders +2
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): PLEASED +7 (was PLEASED +6) | leader, rank and personality +4, years of peace +1, open borders +2
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward India (6): CAUTIOUS -2 (was ANNOYED -3) | leader, rank and personality -3, years of peace +1
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE India (6) toward USSR (5): CAUTIOUS -1 (was CAUTIOUS -2) | leader, rank and personality -1, years of peace +1, trades with rivals -1
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +21 (was FRIENDLY +20) | leader, rank and personality +4, years of peace +1, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +22 (was FRIENDLY +21) | leader, rank and personality +4, years of peace +1, favorite civic +7, events +10
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -12 (was FURIOUS -13) | leader, rank and personality +4, years of peace +1, trades with rivals -2, events -15
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE Thailand (8) toward USSR (5): FURIOUS -10 (was FURIOUS -11) | leader, rank and personality +4, years of peace +1, events -15
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE USSR (5) toward Vichy France (9): CAUTIOUS -2 (was ANNOYED -3) | leader, rank and personality +1, years of peace +1, trades with rivals -4
+[656721.000] turn 82 (Early Jun 1944) [Stalin] ATTITUDE Vichy France (9) toward USSR (5): CAUTIOUS +1 (was CAUTIOUS +0) | leader, rank and personality +2, years of peace +1, trades with rivals -2
+[656725.313] turn 83 (Late Jun 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_SUPERCHARGED_ENGINES | Thailand (8) gives: nothing
+[656743.875] turn 83 (Late Jun 1944) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: world map | Commonwealth (2) gives: world map
+[656743.938] turn 83 (Late Jun 1944) [Stalin] DEAL Netherlands (4) with Communist China (7) | Netherlands (4) gives: world map | Communist China (7) gives: world map
+[656744.375] turn 83 (Late Jun 1944) [Stalin] DEAL USSR (5) with Commonwealth (2) | USSR (5) gives: BONUS_COPPER | Commonwealth (2) gives: BONUS_CLAM
+[656744.500] turn 83 (Late Jun 1944) DEAL India (6) with America (1) | India (6) gives: world map | America (1) gives: world map
+[656764.500] turn 84 (Early Jul 1944) DEAL ENDS Japan (0) with Vichy France (9) after 9 turns | Japan (0) gave: BONUS_CRAB | Vichy France (9) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[656764.625] turn 84 (Early Jul 1944) DEAL Commonwealth (2) with Nationalist China (3) | Commonwealth (2) gives: world map | Nationalist China (3) gives: world map
+[656768.125] turn 84 (Early Jul 1944) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: world map | India (6) gives: world map
+[656776.688] turn 85 (Late Jul 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_INCENSE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656776.688] turn 85 (Late Jul 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_INCENSE | Thailand (8) gives: nothing
+[656776.688] turn 85 (Late Jul 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: nothing | Vichy France (9) gives: BONUS_CRAB
+[656779.563] turn 85 (Late Jul 1944) DEAL ENDS Japan (0) with Thailand (8) after 8 turns | Japan (0) gave: BONUS_PEARL | Thailand (8) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[656813.250] turn 86 (Early Aug 1944) [Stalin] DEAL ENDS USSR (5) with Nationalist China (3) after 18 turns | USSR (5) gave: BONUS_SHEEP | Nationalist China (3) gave: BONUS_SILK | why: a traded resource is gone, obsolete or cut off
+[656813.250] turn 86 (Early Aug 1944) DEAL ENDS Nationalist China (3) with Commonwealth (2) after 11 turns | Nationalist China (3) gave: BONUS_SILK | Commonwealth (2) gave: BONUS_WHEAT | why: a traded resource is gone, obsolete or cut off
+[656820.938] turn 86 (Early Aug 1944) DEAL India (6) with Commonwealth (2) | India (6) gives: world map | Commonwealth (2) gives: world map
+[656822.063] turn 86 (Early Aug 1944) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): PLEASED +8 (was PLEASED +7) | leader, rank and personality +4, years of peace +1, resource trade +2, events +1
+[656822.063] turn 86 (Early Aug 1944) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +11 (was FRIENDLY +13) | leader, rank and personality +6, close borders -3, years of peace +1, resource trade +2, events +5
+[656822.063] turn 86 (Early Aug 1944) DEAL America (1) with Nationalist China (3) | America (1) gives: BONUS_OIL | Nationalist China (3) gives: nothing
+[656822.125] turn 86: player 1 gives Nationalist China (player 3) 1 Oil, China had none
+[656835.250] turn 87 (Late Aug 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_WHALE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656835.250] turn 87 (Late Aug 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHALE | Thailand (8) gives: nothing
+[656849.688] turn 87 (Late Aug 1944) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[656849.813] turn 87 (Late Aug 1944) DEAL India (6) with Japan (0) | India (6) gives: open borders | Japan (0) gives: open borders
+[656849.813] turn 87 (Late Aug 1944) DEAL India (6) with Japan (0) | India (6) gives: open borders | Japan (0) gives: open borders
+[656849.813] turn 87 (Late Aug 1944) DEAL Japan (0) with India (6) | Japan (0) gives: open borders | India (6) gives: open borders
+[656850.438] turn 87 (Late Aug 1944) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: world map | India (6) gives: world map
+[656862.625] turn 88 (Early Sep 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_PEARL | Thailand (8) gives: nothing
+[656862.625] turn 88 (Early Sep 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: world map | Vichy France (9) gives: world map
+[656889.938] turn 88 (Early Sep 1944) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: BONUS_SILK | America (1) gives: BONUS_MARBLE
+[656889.938] turn 88 (Early Sep 1944) [Stalin] DEAL Netherlands (4) with USSR (5) | Netherlands (4) gives: TECH_AIR_DROP_TANKS, 60 gold | USSR (5) gives: TECH_ASSAULT_RIFLES
+[656889.938] turn 88 (Early Sep 1944) DEAL Netherlands (4) with India (6) | Netherlands (4) gives: world map | India (6) gives: world map
+[656890.250] turn 88 (Early Sep 1944) [Stalin] DEAL USSR (5) with America (1) | USSR (5) gives: TECH_SELF_PROPELLED_ARTILLERY | America (1) gives: TECH_FISSION, 10 gold
+[656890.250] turn 88 (Early Sep 1944) [Stalin] DEAL USSR (5) with Nationalist China (3) | USSR (5) gives: BONUS_IRON | Nationalist China (3) gives: BONUS_SILK
+[656890.313] turn 88 (Early Sep 1944) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[656892.500] turn 88 (Early Sep 1944) [Stalin] ATTITUDE USSR (5) toward America (1): CAUTIOUS +1 (was CAUTIOUS +2) | leader, rank and personality -8, years of peace +1, resource trade +1, open borders +2, trade +1, events +1, memory GIVE_HELP +6 (count 6), memory REFUSED_HELP -3 (count 3)
+[656892.500] turn 88 (Early Sep 1944) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +24 (was FRIENDLY +20) | leader, rank and personality +1, years of peace +1, resource trade +1, open borders +2, trade +4, events +15
+[656892.500] turn 88 (Early Sep 1944) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): PLEASED +7 (was PLEASED +8) | leader, rank and personality +4, close borders -1, years of peace +1, resource trade +2, events +1
+[656892.500] turn 88 (Early Sep 1944) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): FRIENDLY +11 (was PLEASED +7) | leader, rank and personality +4, years of peace +1, open borders +2, trade +4
+[656892.500] turn 88 (Early Sep 1944) [Stalin] ATTITUDE Vichy France (9) toward USSR (5): CAUTIOUS -1 (was CAUTIOUS +1) | leader, rank and personality +2, years of peace +1, trades with rivals -4
+[656903.375] turn 89 (Late Sep 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_CRAB | Vichy France (9) gives: nothing
+[656915.375] turn 89 (Late Sep 1944) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: 14 gold | USSR (5) gives: nothing
+[656915.375] turn 89 (Late Sep 1944) [Stalin] BRIBE America (1) gives USSR (5) 14 gold | GIVE_HELP memory 6 -> 7 | attitude 1 -> 2
+[656921.563] turn 89 (Late Sep 1944) [Stalin] ATTITUDE USSR (5) toward America (1): CAUTIOUS +2 (was CAUTIOUS +1) | leader, rank and personality -8, years of peace +1, resource trade +1, open borders +2, trade +1, events +1, memory GIVE_HELP +7 (count 7), memory REFUSED_HELP -3 (count 3)
+[656921.563] turn 89 (Late Sep 1944) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +13 (was FRIENDLY +11) | leader, rank and personality +6, close borders -1, years of peace +1, resource trade +2, events +5
+[656931.375] turn 90 (Early Oct 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_WHEAT | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656931.375] turn 90 (Early Oct 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHEAT | Thailand (8) gives: nothing
+[656931.375] turn 90 (Early Oct 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_SELF_PROPELLED_ARTILLERY | Thailand (8) gives: nothing
+[656940.438] turn 90 (Early Oct 1944) DEAL ENDS Japan (0) with Vichy France (9) after 5 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_CRAB | why: a traded resource is gone, obsolete or cut off
+[656946.313] turn 90 (Early Oct 1944) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_INCENSE | Netherlands (4) gives: nothing
+[656949.500] turn 90 (Early Oct 1944) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[656956.563] turn 91 (Late Oct 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_HORSE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[656956.563] turn 91 (Late Oct 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_HORSE | Thailand (8) gives: nothing
+[656956.563] turn 91 (Late Oct 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: TECH_REINFORCED_CARRIER_DECKS | Vichy France (9) gives: nothing
+[656971.188] turn 91 (Late Oct 1944) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[656971.625] turn 91 (Late Oct 1944) [Stalin] DEAL Communist China (7) with America (1) | Communist China (7) gives: world map | America (1) gives: world map
+[656971.688] turn 91 (Late Oct 1944) [Stalin] DEAL Communist China (7) with Commonwealth (2) | Communist China (7) gives: world map | Commonwealth (2) gives: world map
+[656974.125] turn 91 (Late Oct 1944) [Stalin] ATTITUDE USSR (5) toward America (1): PLEASED +3 (was CAUTIOUS +2) | leader, rank and personality -8, years of peace +1, resource trade +1, open borders +2, trade +1, events +1, memory GIVE_HELP +7 (count 7), memory REFUSED_HELP -2 (count 2)
+[656984.000] turn 92 (Early Nov 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_STONE | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[656984.000] turn 92 (Early Nov 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_STONE | Vichy France (9) gives: nothing
+[656992.438] turn 92 (Early Nov 1944) [Stalin] DEAL America (1) with USSR (5) | America (1) gives: BONUS_CORN | USSR (5) gives: BONUS_OIL
+[657000.813] turn 92 (Early Nov 1944) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[657020.313] turn 93 (Late Nov 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_DYE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657020.375] turn 93 (Late Nov 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_DYE | Thailand (8) gives: nothing
+[657020.375] turn 93 (Late Nov 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_DYE | Vichy France (9) gave: BONUS_RUBBER | why: the AI cancels it, no longer worth it
+[657020.375] turn 93 (Late Nov 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_CLAM | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[657020.375] turn 93 (Late Nov 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_CLAM | Vichy France (9) gives: nothing
+[657027.938] turn 93 (Late Nov 1944) [Stalin] DEAL Netherlands (4) with Communist China (7) | Netherlands (4) gives: world map | Communist China (7) gives: world map
+[657028.313] turn 93 (Late Nov 1944) DEAL India (6) with America (1) | India (6) gives: world map | America (1) gives: world map
+[657028.438] turn 93 (Late Nov 1944) [Stalin] DEAL Communist China (7) with Commonwealth (2) | Communist China (7) gives: world map | Commonwealth (2) gives: world map
+[657042.000] turn 94 (Early Dec 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_STONE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657042.000] turn 94 (Early Dec 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_STONE | Thailand (8) gives: nothing
+[657042.000] turn 94 (Early Dec 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_CRYPTOGRAPHY | Thailand (8) gives: nothing
+[657042.000] turn 94 (Early Dec 1944) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_COW | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[657042.000] turn 94 (Early Dec 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_DYE | Vichy France (9) gives: nothing
+[657052.625] turn 94 (Early Dec 1944) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_RICE | Commonwealth (2) gives: nothing
+[657086.813] turn 95 (Late Dec 1944) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_COW | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657086.813] turn 95 (Late Dec 1944) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CLAM | Thailand (8) gives: nothing
+[657086.813] turn 95 (Late Dec 1944) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_COW | Vichy France (9) gives: nothing
+[657093.375] turn 95 (Late Dec 1944) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_COAL | Commonwealth (2) gives: nothing
+[657103.125] turn 95 (Late Dec 1944) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: world map | Japan (0) gives: world map
+[657113.625] turn 96 (Early Jan 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_COW | Thailand (8) gives: nothing
+[657113.625] turn 96 (Early Jan 1945) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_FISH | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[657125.500] turn 96 (Early Jan 1945) DEAL America (1) with Commonwealth (2) | America (1) gives: BONUS_COAL | Commonwealth (2) gives: nothing
+[657125.500] turn 96 (Early Jan 1945) DEAL America (1) with India (6) | America (1) gives: world map | India (6) gives: world map
+[657131.875] turn 96 (Early Jan 1945) [Stalin] DEAL Communist China (7) with Commonwealth (2) | Communist China (7) gives: world map | Commonwealth (2) gives: world map
+[657131.938] turn 96 (Early Jan 1945) [Stalin] DEAL Communist China (7) with Netherlands (4) | Communist China (7) gives: world map | Netherlands (4) gives: world map
+[657143.250] turn 97 (Late Jan 1945) DEAL ENDS Japan (0) with Vichy France (9) after 20 turns | Japan (0) gave: BONUS_WHEAT | Vichy France (9) gave: nothing | why: the AI cancels it, no longer worth it
+[657143.250] turn 97 (Late Jan 1945) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: BONUS_WHEAT | Vichy France (9) gives: nothing
+[657143.250] turn 97 (Late Jan 1945) DEAL Japan (0) with Vichy France (9) | Japan (0) gives: TECH_SUPERCHARGED_ENGINES | Vichy France (9) gives: nothing
+[657169.000] turn 97 (Late Jan 1945) DEAL Thailand (8) with Japan (0) | Thailand (8) gives: world map | Japan (0) gives: world map
+[657169.813] turn 97 (Late Jan 1945) DEAL Vichy France (9) with India (6) | Vichy France (9) gives: world map | India (6) gives: world map
+[657203.750] turn 98 (Early Feb 1945) [Stalin] DEAL ENDS USSR (5) with Commonwealth (2) after 16 turns | USSR (5) gave: BONUS_COPPER | Commonwealth (2) gave: BONUS_RICE | why: a traded resource is gone, obsolete or cut off
+[657206.438] turn 98 (Early Feb 1945) DEAL India (6) with Thailand (8) | India (6) gives: open borders | Thailand (8) gives: open borders
+[657206.438] turn 98 (Early Feb 1945) DEAL India (6) with Thailand (8) | India (6) gives: open borders | Thailand (8) gives: open borders
+[657206.438] turn 98 (Early Feb 1945) DEAL Thailand (8) with India (6) | Thailand (8) gives: open borders | India (6) gives: open borders
+[657206.500] turn 98 (Early Feb 1945) [Stalin] DEAL Communist China (7) with Commonwealth (2) | Communist China (7) gives: world map | Commonwealth (2) gives: world map
+[657206.625] turn 98 (Early Feb 1945) [Stalin] DEAL Communist China (7) with USSR (5) | Communist China (7) gives: world map | USSR (5) gives: world map
+[657208.125] turn 98 (Early Feb 1945) DEAL Vichy France (9) with Japan (0) | Vichy France (9) gives: world map | Japan (0) gives: world map
+[657239.625] turn 99 (Late Feb 1945) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: BONUS_RICE | USSR (5) gives: BONUS_DEER
+[657241.938] turn 99 (Late Feb 1945) VASSAL team 9 Vichy France (9) is no longer the vassal of team 0 Japan (0)
+[657242.063] turn 99 (Late Feb 1945) PEACE team 9 Vichy France (9) makes peace with team 1 (America (1), Commonwealth (2), Netherlands (4)) | why: Python script (scenario event)
+[657242.188] turn 99 (Late Feb 1945) PEACE team 9 Vichy France (9) makes peace with team 3 Nationalist China (3) | why: Python script (scenario event)
+[657242.188] turn 99 (Late Feb 1945) [Stalin] PEACE team 9 Vichy France (9) makes peace with team 7 Communist China (7) | why: Python script (scenario event)
+[657242.250] turn 99 (Late Feb 1945) WAR team 0 Japan (0) declares war on team 9 Vichy France (9) | war plan total | why: Python script (scenario event)
+[657242.250] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 77 turns | Japan (0) gave: nothing | Vichy France (9) gave: capitulation | why: a war was declared
+[657242.250] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 77 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_DYE | why: a war was declared
+[657242.250] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 74 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_RICE | why: a war was declared
+[657242.250] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 71 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_RICE | why: a war was declared
+[657242.250] turn 99 (Late Feb 1945) DEAL ENDS Vichy France (9) with Japan (0) after 75 turns | Vichy France (9) gave: BONUS_RICE | Japan (0) gave: BONUS_GOLD | why: a war was declared
+[657242.313] turn 99 (Late Feb 1945) DEAL ENDS Vichy France (9) with Japan (0) after 70 turns | Vichy France (9) gave: open borders | Japan (0) gave: open borders | why: a war was declared
+[657242.313] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 49 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_RICE | why: a war was declared
+[657242.313] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 69 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_RICE | why: a war was declared
+[657242.313] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 68 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_RICE | why: a war was declared
+[657242.313] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 67 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_RICE | why: a war was declared
+[657242.313] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 47 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_RICE | why: a war was declared
+[657242.313] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 7 turns | Japan (0) gave: BONUS_STONE | Vichy France (9) gave: nothing | why: a war was declared
+[657242.375] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 6 turns | Japan (0) gave: BONUS_CLAM | Vichy France (9) gave: nothing | why: a war was declared
+[657242.375] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 66 turns | Japan (0) gave: nothing | Vichy France (9) gave: BONUS_RICE | why: a war was declared
+[657242.375] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 5 turns | Japan (0) gave: BONUS_DYE | Vichy France (9) gave: nothing | why: a war was declared
+[657242.375] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 2 turns | Japan (0) gave: BONUS_WHEAT | Vichy France (9) gave: nothing | why: a war was declared
+[657242.375] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 10 turns | Japan (0) gave: BONUS_CRAB | Vichy France (9) gave: nothing | why: a war was declared
+[657242.375] turn 99 (Late Feb 1945) DEAL ENDS Japan (0) with Vichy France (9) after 4 turns | Japan (0) gave: BONUS_COW | Vichy France (9) gave: nothing | why: a war was declared
+[657242.500] turn 99 (Late Feb 1945) WAR team 8 Thailand (8) declares war on team 9 Vichy France (9) | war plan dogpile | why: follows team 0 and team 9 (defensive pact or vassal)
+[657244.188] turn 99 (Late Feb 1945) DEAL Vichy France (9) with America (1) | Vichy France (9) gives: open borders | America (1) gives: open borders
+[657244.188] turn 99 (Late Feb 1945) DEAL Vichy France (9) with America (1) | Vichy France (9) gives: open borders | America (1) gives: open borders
+[657244.188] turn 99 (Late Feb 1945) DEAL Vichy France (9) with Commonwealth (2) | Vichy France (9) gives: open borders | Commonwealth (2) gives: open borders
+[657244.188] turn 99 (Late Feb 1945) DEAL Vichy France (9) with Netherlands (4) | Vichy France (9) gives: open borders | Netherlands (4) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) DEAL America (1) with Vichy France (9) | America (1) gives: open borders | Vichy France (9) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) DEAL Commonwealth (2) with Vichy France (9) | Commonwealth (2) gives: open borders | Vichy France (9) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) DEAL Netherlands (4) with Vichy France (9) | Netherlands (4) gives: open borders | Vichy France (9) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) DEAL Vichy France (9) with Nationalist China (3) | Vichy France (9) gives: open borders | Nationalist China (3) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) DEAL Vichy France (9) with Nationalist China (3) | Vichy France (9) gives: open borders | Nationalist China (3) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) DEAL Nationalist China (3) with Vichy France (9) | Nationalist China (3) gives: open borders | Vichy France (9) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) [Stalin] DEAL Vichy France (9) with USSR (5) | Vichy France (9) gives: open borders | USSR (5) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) [Stalin] DEAL Vichy France (9) with USSR (5) | Vichy France (9) gives: open borders | USSR (5) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) [Stalin] DEAL USSR (5) with Vichy France (9) | USSR (5) gives: open borders | Vichy France (9) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) [Stalin] DEAL Vichy France (9) with Communist China (7) | Vichy France (9) gives: open borders | Communist China (7) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) [Stalin] DEAL Vichy France (9) with Communist China (7) | Vichy France (9) gives: open borders | Communist China (7) gives: open borders
+[657244.250] turn 99 (Late Feb 1945) [Stalin] DEAL Communist China (7) with Vichy France (9) | Communist China (7) gives: open borders | Vichy France (9) gives: open borders
+[657245.313] turn 99 (Late Feb 1945) [Stalin] ATTITUDE USSR (5) toward Free France (9): CAUTIOUS +1 (was CAUTIOUS -2) | leader, rank and personality +1, years of peace +1, trades with rivals -4, events +3
+[657245.313] turn 99 (Late Feb 1945) [Stalin] ATTITUDE Free France (9) toward USSR (5): CAUTIOUS +1 (was CAUTIOUS -1) | leader, rank and personality +1, years of peace +1, trades with rivals -4, events +3
+[657245.375] turn 99 (Late Feb 1945) DEAL ENDS Commonwealth (2) with America (1) after 28 turns | Commonwealth (2) gave: BONUS_ALUMINUM, BONUS_COAL, BONUS_RICE, BONUS_WHEAT | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[657245.438] turn 99 (Late Feb 1945) DEAL ENDS Commonwealth (2) with Netherlands (4) after 70 turns | Commonwealth (2) gave: BONUS_RICE | Netherlands (4) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[657245.438] turn 99 (Late Feb 1945) DEAL ENDS Commonwealth (2) with America (1) after 73 turns | Commonwealth (2) gave: BONUS_PEARL | America (1) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[657257.375] turn 100 (Early Mar 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_FISH | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657268.188] turn 100 (Early Mar 1945) DEAL Commonwealth (2) with India (6) | Commonwealth (2) gives: world map | India (6) gives: world map
+[657268.250] turn 100 (Early Mar 1945) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_ALUMINUM, BONUS_COAL | America (1) gives: nothing
+[657291.000] turn 101 (Late Mar 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_CRAB | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657291.000] turn 101 (Late Mar 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CRAB | Thailand (8) gives: nothing
+[657291.000] turn 101 (Late Mar 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_ADVANCED_SONAR_TRACKING | Thailand (8) gives: nothing
+[657291.000] turn 101 (Late Mar 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_RICE
+[657310.875] turn 101 (Late Mar 1945) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_RUBBER | America (1) gives: nothing
+[657311.938] turn 101 (Late Mar 1945) DEAL Nationalist China (3) with Netherlands (4) | Nationalist China (3) gives: world map | Netherlands (4) gives: world map
+[657314.375] turn 101 (Late Mar 1945) DEAL Free France (9) with America (1) | Free France (9) gives: TECH_ADVANCED_SONAR_TRACKING | America (1) gives: TECH_STRATEGIC_BOMBING
+[657328.000] turn 102 (Early Apr 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_RICE | Thailand (8) gives: nothing
+[657336.250] turn 102 (Early Apr 1945) DEAL America (1) with Nationalist China (3) | America (1) gives: world map | Nationalist China (3) gives: world map
+[657350.250] turn 102 (Early Apr 1945) DEAL India (6) with Commonwealth (2) | India (6) gives: world map | Commonwealth (2) gives: world map
+[657350.313] turn 102 (Early Apr 1945) DEAL India (6) with Free France (9) | India (6) gives: world map | Free France (9) gives: world map
+[657383.313] turn 103 (Late Apr 1945) [Stalin] DEAL KEPT USSR (5) with Commonwealth (2): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[657383.313] turn 103 (Late Apr 1945) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_WHEAT | America (1) gives: nothing
+[657390.813] turn 103 (Late Apr 1945) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -22 (was FURIOUS -23) | leader, rank and personality -2, years of peace +1, rival's vassal -1, events -20
+[657402.875] turn 104 (Early May 1945) DEAL ENDS Japan (0) with Thailand (8) after 79 turns | Japan (0) gave: nothing | Thailand (8) gave: BONUS_IVORY | why: a traded resource is gone, obsolete or cut off
+[657404.063] turn 104 (Early May 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_IVORY | Thailand (8) gives: nothing
+[657411.500] turn 104 (Early May 1945) DEAL America (1) with Free France (9) | America (1) gives: world map | Free France (9) gives: world map
+[657429.500] turn 104 (Early May 1945) [Stalin] ATTITUDE USSR (5) toward America (1): CAUTIOUS +2 (was PLEASED +3) | leader, rank and personality -8, years of peace +1, resource trade +1, open borders +2, events +1, memory GIVE_HELP +7 (count 7), memory REFUSED_HELP -2 (count 2)
+[657442.313] turn 105 (Late May 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_INCENSE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657442.313] turn 105 (Late May 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_INCENSE | Thailand (8) gives: nothing
+[657442.375] turn 105 (Late May 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_NAVAL_ARTILLERY_RADAR | Thailand (8) gives: nothing
+[657442.375] turn 105 (Late May 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: world map | Thailand (8) gives: world map
+[657494.625] turn 106 (Early Jun 1945) DEAL ENDS America (1) with Nationalist China (3) after 20 turns | America (1) gave: BONUS_OIL | Nationalist China (3) gave: nothing | why: the AI cancels it, no longer worth it
+[657516.375] turn 106 (Early Jun 1945) [Stalin] ATTITUDE USSR (5) toward America (1): PLEASED +3 (was CAUTIOUS +2) | leader, rank and personality -8, years of peace +1, resource trade +2, open borders +2, events +1, memory GIVE_HELP +7 (count 7), memory REFUSED_HELP -2 (count 2)
+[657529.188] turn 107 (Late Jun 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_WHALE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657529.250] turn 107 (Late Jun 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHALE | Thailand (8) gives: nothing
+[657549.250] turn 107 (Late Jun 1945) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: world map | Commonwealth (2) gives: world map
+[657554.750] turn 107 (Late Jun 1945) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +25 (was FRIENDLY +24) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, trade +4, events +15
+[657567.000] turn 108 (Early Jul 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_PEARL | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657567.000] turn 108 (Early Jul 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_PEARL | Thailand (8) gives: nothing
+[657567.000] turn 108 (Early Jul 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_ADVANCED_HULL_CONSTRUCTION | Thailand (8) gives: nothing
+[657580.750] turn 108 (Early Jul 1945) DEAL ENDS Nationalist China (3) with America (1) after 20 turns | Nationalist China (3) gave: BONUS_SILK | America (1) gave: BONUS_MARBLE | why: the AI cancels it, no longer worth it
+[657593.125] turn 108 (Early Jul 1945) DEAL Nationalist China (3) with Netherlands (4) | Nationalist China (3) gives: world map | Netherlands (4) gives: world map
+[657593.188] turn 108 (Early Jul 1945) [Stalin] DEAL ENDS USSR (5) with Nationalist China (3) after 20 turns | USSR (5) gave: BONUS_IRON | Nationalist China (3) gave: BONUS_SILK | why: the AI cancels it, no longer worth it
+[657597.875] turn 108 (Early Jul 1945) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +7 (was PLEASED +8) | leader, rank and personality -2, years of peace +1, resource trade +2, open borders +2, trade +3, events +1
+[657610.625] turn 109 (Late Jul 1945) [Stalin] WAR team 5 USSR (5) declares war on team 0 Japan (0) | war plan total | why: EVENT_AUGUST_STORM
+[657610.750] turn 109 (Late Jul 1945) [Stalin] WAR team 5 USSR (5) declares war on team 8 Thailand (8) | war plan total | why: follows team 5 and team 0 (defensive pact or vassal)
+[657629.813] turn 109 (Late Jul 1945) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: BONUS_SILK | USSR (5) gives: BONUS_STONE
+[657689.938] turn 109 (Late Jul 1945) DEAL India (6) with America (1) | India (6) gives: world map | America (1) gives: world map
+[657693.000] turn 109 (Late Jul 1945) DEAL Free France (9) with Netherlands (4) | Free France (9) gives: world map | Netherlands (4) gives: world map
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -26 (was FURIOUS -22) | leader, rank and personality -2, war -3, rival's vassal -1, events -20
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE Japan (0) toward USSR (5): FURIOUS -15 (was ANNOYED -6) | leader, rank and personality +3, close borders -1, war -3, events -10, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE USSR (5) toward America (1): PLEASED +4 (was PLEASED +3) | leader, rank and personality -8, years of peace +1, resource trade +2, open borders +2, shared war +1, events +1, memory GIVE_HELP +7 (count 7), memory REFUSED_HELP -2 (count 2)
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +26 (was FRIENDLY +25) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +1, trade +4, events +15
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +8 (was PLEASED +7) | leader, rank and personality -2, years of peace +1, resource trade +2, open borders +2, shared war +1, trade +3, events +1
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +17 (was FRIENDLY +16) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +1, events +10
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): PLEASED +8 (was PLEASED +7) | leader, rank and personality +4, close borders -1, years of peace +1, resource trade +2, shared war +1, events +1
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +14 (was FRIENDLY +13) | leader, rank and personality +6, close borders -1, years of peace +1, resource trade +2, shared war +1, events +5
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE USSR (5) toward Netherlands (4): PLEASED +6 (was PLEASED +5) | leader, rank and personality +2, years of peace +1, open borders +2, shared war +1
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): FRIENDLY +12 (was FRIENDLY +11) | leader, rank and personality +4, years of peace +1, open borders +2, shared war +1, trade +4
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE India (6) toward USSR (5): ANNOYED -5 (was CAUTIOUS -1) | leader, rank and personality -1, years of peace +1, trades with rivals -1, memory DECLARED_WAR_ON_FRIEND -4 (count 2)
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +22 (was FRIENDLY +21) | leader, rank and personality +4, years of peace +1, shared war +1, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +23 (was FRIENDLY +22) | leader, rank and personality +4, years of peace +1, shared war +1, favorite civic +7, events +10
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -16 (was FURIOUS -12) | leader, rank and personality +4, war -3, trades with rivals -2, events -15
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE Thailand (8) toward USSR (5): FURIOUS -18 (was FURIOUS -10) | leader, rank and personality +4, war -3, events -15, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE USSR (5) toward Free France (9): CAUTIOUS +2 (was CAUTIOUS +1) | leader, rank and personality +1, years of peace +1, shared war +1, trades with rivals -4, events +3
+[657694.000] turn 109 (Late Jul 1945) [Stalin] ATTITUDE Free France (9) toward USSR (5): CAUTIOUS +2 (was CAUTIOUS +1) | leader, rank and personality +1, years of peace +1, shared war +1, trades with rivals -4, events +3
+[657702.813] turn 110 (Early Aug 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_WHEAT | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657702.875] turn 110 (Early Aug 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHEAT | Thailand (8) gives: nothing
+[657702.875] turn 110 (Early Aug 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: world map | Thailand (8) gives: world map
+[657714.563] turn 110 (Early Aug 1945) DEAL America (1) with Nationalist China (3) | America (1) gives: world map | Nationalist China (3) gives: world map
+[657735.813] turn 110 (Early Aug 1945) DEAL ENDS Japan (0) with Thailand (8) after 3 turns | Japan (0) gave: BONUS_WHALE | Thailand (8) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[657736.188] turn 110 (Early Aug 1945) [Stalin] DEAL Communist China (7) with Commonwealth (2) | Communist China (7) gives: world map | Commonwealth (2) gives: world map
+[657738.375] turn 110 (Early Aug 1945) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -28 (was FURIOUS -26) | leader, rank and personality -2, close borders -2, war -3, rival's vassal -1, events -20
+[657750.438] turn 111 (Late Aug 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_HORSE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657750.500] turn 111 (Late Aug 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_FISH | Thailand (8) gives: nothing
+[657784.125] turn 111 (Late Aug 1945) [Stalin] MEET team 7 Communist China (7) meets team 6 India (6)
+[657800.563] turn 112 (Early Sep 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: world map | Thailand (8) gives: world map
+[657820.563] turn 112 (Early Sep 1945) [Stalin] DEAL KEPT America (1) with USSR (5): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[657828.750] turn 112 (Early Sep 1945) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[657860.313] turn 113 (Late Sep 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_DYE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657860.313] turn 113 (Late Sep 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_DYE | Thailand (8) gives: nothing
+[657885.250] turn 113 (Late Sep 1945) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: world map | Commonwealth (2) gives: world map
+[657898.250] turn 113 (Late Sep 1945) [Stalin] DEAL Communist China (7) with America (1) | Communist China (7) gives: world map | America (1) gives: world map
+[657925.438] turn 114 (Early Oct 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_STONE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[657925.438] turn 114 (Early Oct 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_STONE | Thailand (8) gives: nothing
+[657925.438] turn 114 (Early Oct 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: TECH_STEAM_CATAPULTS | Thailand (8) gives: nothing
+[657982.813] turn 114 (Early Oct 1945) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -29 (was FURIOUS -28) | leader, rank and personality -2, close borders -2, war -4, rival's vassal -1, events -20
+[657982.813] turn 114 (Early Oct 1945) [Stalin] ATTITUDE Japan (0) toward USSR (5): FURIOUS -16 (was FURIOUS -15) | leader, rank and personality +3, close borders -1, war -4, events -10, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[657982.813] turn 114 (Early Oct 1945) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -17 (was FURIOUS -16) | leader, rank and personality +4, war -4, trades with rivals -2, events -15
+[657982.813] turn 114 (Early Oct 1945) [Stalin] ATTITUDE Thailand (8) toward USSR (5): FURIOUS -19 (was FURIOUS -18) | leader, rank and personality +4, war -4, events -15, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658002.813] turn 115 (Late Oct 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_CLAM | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[658002.875] turn 115 (Late Oct 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CLAM | Thailand (8) gives: nothing
+[658025.438] turn 115 (Late Oct 1945) DEAL ENDS America (1) with Commonwealth (2) after 21 turns | America (1) gave: BONUS_RICE | Commonwealth (2) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[658050.063] turn 115 (Late Oct 1945) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: world map | Commonwealth (2) gives: world map
+[658085.313] turn 116 (Early Nov 1945) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_COW | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[658085.313] turn 116 (Early Nov 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_COW | Thailand (8) gives: nothing
+[658135.313] turn 116 (Early Nov 1945) DEAL India (6) with Free France (9) | India (6) gives: world map | Free France (9) gives: world map
+[658192.313] turn 117 (Late Nov 1945) DEAL Commonwealth (2) with India (6) | Commonwealth (2) gives: world map | India (6) gives: world map
+[658210.750] turn 117 (Late Nov 1945) [Stalin] DEAL Communist China (7) with Free France (9) | Communist China (7) gives: world map | Free France (9) gives: world map
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE USSR (5) toward America (1): PLEASED +5 (was PLEASED +4) | leader, rank and personality -8, years of peace +1, resource trade +2, open borders +2, shared war +2, events +1, memory GIVE_HELP +7 (count 7), memory REFUSED_HELP -2 (count 2)
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +27 (was FRIENDLY +26) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +2, trade +4, events +15
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +9 (was PLEASED +8) | leader, rank and personality -2, years of peace +1, resource trade +2, open borders +2, shared war +2, trade +3, events +1
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +18 (was FRIENDLY +17) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +2, events +10
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): PLEASED +9 (was PLEASED +8) | leader, rank and personality +4, close borders -1, years of peace +1, resource trade +2, shared war +2, events +1
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +15 (was FRIENDLY +14) | leader, rank and personality +6, close borders -1, years of peace +1, resource trade +2, shared war +2, events +5
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE USSR (5) toward Netherlands (4): PLEASED +7 (was PLEASED +6) | leader, rank and personality +2, years of peace +1, open borders +2, shared war +2
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): FRIENDLY +13 (was FRIENDLY +12) | leader, rank and personality +4, years of peace +1, open borders +2, shared war +2, trade +4
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +23 (was FRIENDLY +22) | leader, rank and personality +4, years of peace +1, shared war +2, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +24 (was FRIENDLY +23) | leader, rank and personality +4, years of peace +1, shared war +2, favorite civic +7, events +10
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE USSR (5) toward Free France (9): PLEASED +3 (was CAUTIOUS +2) | leader, rank and personality +1, years of peace +1, shared war +2, trades with rivals -4, events +3
+[658215.875] turn 117 (Late Nov 1945) [Stalin] ATTITUDE Free France (9) toward USSR (5): PLEASED +3 (was CAUTIOUS +2) | leader, rank and personality +1, years of peace +1, shared war +2, trades with rivals -4, events +3
+[658238.188] turn 118 (Early Dec 1945) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_INCENSE
+[658266.875] turn 118 (Early Dec 1945) DEAL ENDS Japan (0) with Thailand (8) after 10 turns | Japan (0) gave: BONUS_PEARL | Thailand (8) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[658267.188] turn 118 (Early Dec 1945) [Stalin] DEAL Commonwealth (2) with Communist China (7) | Commonwealth (2) gives: world map | Communist China (7) gives: world map
+[658324.625] turn 119 (Late Dec 1945) [Stalin] DEAL ENDS America (1) with USSR (5) after 27 turns | America (1) gave: BONUS_CORN | USSR (5) gave: BONUS_OIL | why: the AI cancels it, no longer worth it
+[658349.813] turn 119 (Late Dec 1945) DEAL Nationalist China (3) with Commonwealth (2) | Nationalist China (3) gives: world map | Commonwealth (2) gives: world map
+[658349.875] turn 119 (Late Dec 1945) [Stalin] DEAL ENDS Nationalist China (3) with USSR (5) after 20 turns | Nationalist China (3) gave: BONUS_RICE | USSR (5) gave: BONUS_DEER | why: the AI cancels it, no longer worth it
+[658367.625] turn 119 (Late Dec 1945) [Stalin] DEAL USSR (5) with America (1) | USSR (5) gives: BONUS_OIL | America (1) gives: BONUS_CORN
+[658368.063] turn 119 (Late Dec 1945) DEAL India (6) with Free France (9) | India (6) gives: world map | Free France (9) gives: world map
+[658376.125] turn 119 (Late Dec 1945) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -30 (was FURIOUS -29) | leader, rank and personality -2, close borders -2, war -5, rival's vassal -1, events -20
+[658376.125] turn 119 (Late Dec 1945) [Stalin] ATTITUDE Japan (0) toward USSR (5): FURIOUS -17 (was FURIOUS -16) | leader, rank and personality +3, close borders -1, war -5, events -10, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658376.125] turn 119 (Late Dec 1945) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -18 (was FURIOUS -17) | leader, rank and personality +4, war -5, trades with rivals -2, events -15
+[658376.125] turn 119 (Late Dec 1945) [Stalin] ATTITUDE Thailand (8) toward USSR (5): FURIOUS -20 (was FURIOUS -19) | leader, rank and personality +4, war -5, events -15, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658393.000] turn 120 (Early Jan 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_IVORY
+[658412.000] turn 120 (Early Jan 1946) DEAL Nationalist China (3) with Netherlands (4) | Nationalist China (3) gives: world map | Netherlands (4) gives: world map
+[658412.063] turn 120 (Early Jan 1946) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: BONUS_RICE | USSR (5) gives: BONUS_COAL
+[658423.375] turn 120 (Early Jan 1946) DEAL ENDS Japan (0) with Thailand (8) after 15 turns | Japan (0) gave: BONUS_INCENSE | Thailand (8) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[658430.938] turn 120 (Early Jan 1946) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +22 (was FRIENDLY +23) | leader, rank and personality +4, close borders -1, years of peace +1, shared war +2, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658458.000] turn 121 (Late Jan 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_CRAB | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[658458.000] turn 121 (Late Jan 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CRAB | Thailand (8) gives: nothing
+[658483.688] turn 121 (Late Jan 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: nothing | Thailand (8) gave: BONUS_RICE | why: a traded resource is gone, obsolete or cut off
+[658483.813] turn 121 (Late Jan 1946) DEAL Commonwealth (2) with Free France (9) | Commonwealth (2) gives: world map | Free France (9) gives: world map
+[658540.438] turn 121 (Late Jan 1946) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -31 (was FURIOUS -30) | leader, rank and personality -3, close borders -2, war -5, rival's vassal -1, events -20
+[658540.438] turn 121 (Late Jan 1946) [Stalin] ATTITUDE Japan (0) toward USSR (5): FURIOUS -16 (was FURIOUS -17) | leader, rank and personality +4, close borders -1, war -5, events -10, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658540.438] turn 121 (Late Jan 1946) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +21 (was FRIENDLY +22) | leader, rank and personality +4, close borders -2, years of peace +1, shared war +2, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658566.313] turn 122 (Early Feb 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_RICE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[658566.313] turn 122 (Early Feb 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_RICE | Thailand (8) gives: nothing
+[658595.250] turn 122 (Early Feb 1946) DEAL Commonwealth (2) with Netherlands (4) | Commonwealth (2) gives: BONUS_RICE | Netherlands (4) gives: nothing
+[658595.250] turn 122 (Early Feb 1946) [Stalin] DEAL Commonwealth (2) with Communist China (7) | Commonwealth (2) gives: world map | Communist China (7) gives: world map
+[658606.875] turn 122 (Early Feb 1946) DEAL Netherlands (4) with Free France (9) | Netherlands (4) gives: world map | Free France (9) gives: world map
+[658643.188] turn 122 (Early Feb 1946) [Stalin] DEAL USSR (5) with Commonwealth (2) | USSR (5) gives: TECH_RAIDER_PATROL | Commonwealth (2) gives: TECH_REINFORCED_CARRIER_DECKS, 20 gold
+[658649.500] turn 122 (Early Feb 1946) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +6 (was PLEASED +9) | leader, rank and personality -2, years of peace +1, resource trade +2, open borders +2, shared war +2, events +1
+[658649.500] turn 122 (Early Feb 1946) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +22 (was FRIENDLY +18) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +2, trade +4, events +10
+[658649.500] turn 122 (Early Feb 1946) [Stalin] ATTITUDE India (6) toward USSR (5): ANNOYED -4 (was ANNOYED -5) | leader, rank and personality -1, years of peace +1, memory DECLARED_WAR_ON_FRIEND -4 (count 2)
+[658649.500] turn 122 (Early Feb 1946) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +22 (was FRIENDLY +21) | leader, rank and personality +4, close borders -1, years of peace +1, shared war +2, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658677.313] turn 123 (Late Feb 1946) DEAL America (1) with Free France (9) | America (1) gives: world map | Free France (9) gives: world map
+[658701.813] turn 123 (Late Feb 1946) DEAL Commonwealth (2) with Free France (9) | Commonwealth (2) gives: world map | Free France (9) gives: world map
+[658736.813] turn 123 (Late Feb 1946) DEAL Free France (9) with Commonwealth (2) | Free France (9) gives: world map | Commonwealth (2) gives: world map
+[658768.125] turn 124 (Early Mar 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_IVORY | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[658824.375] turn 124 (Early Mar 1946) DEAL Free France (9) with India (6) | Free France (9) gives: world map | India (6) gives: world map
+[658827.500] turn 124 (Early Mar 1946) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -32 (was FURIOUS -31) | leader, rank and personality -3, close borders -2, war -6, rival's vassal -1, events -20
+[658827.500] turn 124 (Early Mar 1946) [Stalin] ATTITUDE Japan (0) toward USSR (5): FURIOUS -17 (was FURIOUS -16) | leader, rank and personality +4, close borders -1, war -6, events -10, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658827.500] turn 124 (Early Mar 1946) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -19 (was FURIOUS -18) | leader, rank and personality +4, war -6, trades with rivals -2, events -15
+[658827.500] turn 124 (Early Mar 1946) [Stalin] ATTITUDE Thailand (8) toward USSR (5): FURIOUS -21 (was FURIOUS -20) | leader, rank and personality +4, war -6, events -15, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658827.500] turn 124 (Early Mar 1946) [Stalin] ATTITUDE USSR (5) toward Free France (9): PLEASED +4 (was PLEASED +3) | leader, rank and personality +1, years of peace +1, open borders +1, shared war +2, trades with rivals -4, events +3
+[658827.500] turn 124 (Early Mar 1946) [Stalin] ATTITUDE Free France (9) toward USSR (5): PLEASED +4 (was PLEASED +3) | leader, rank and personality +1, years of peace +1, open borders +1, shared war +2, trades with rivals -4, events +3
+[658888.875] turn 125 (Late Mar 1946) DEAL ENDS Japan (0) with Thailand (8) after 95 turns | Japan (0) gave: nothing | Thailand (8) gave: BONUS_RICE | why: a traded resource is gone, obsolete or cut off
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE USSR (5) toward America (1): PLEASED +6 (was PLEASED +5) | leader, rank and personality -8, years of peace +1, resource trade +2, open borders +2, shared war +3, events +1, memory GIVE_HELP +7 (count 7), memory REFUSED_HELP -2 (count 2)
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +28 (was FRIENDLY +27) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +3, trade +4, events +15
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +7 (was PLEASED +6) | leader, rank and personality -2, years of peace +1, resource trade +2, open borders +2, shared war +3, events +1
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +23 (was FRIENDLY +22) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +3, trade +4, events +10
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): FRIENDLY +10 (was PLEASED +9) | leader, rank and personality +4, close borders -1, years of peace +1, resource trade +2, shared war +3, events +1
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +16 (was FRIENDLY +15) | leader, rank and personality +6, close borders -1, years of peace +1, resource trade +2, shared war +3, events +5
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE USSR (5) toward Netherlands (4): PLEASED +8 (was PLEASED +7) | leader, rank and personality +2, years of peace +1, open borders +2, shared war +3
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): FRIENDLY +14 (was FRIENDLY +13) | leader, rank and personality +4, years of peace +1, open borders +2, shared war +3, trade +4
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +23 (was FRIENDLY +22) | leader, rank and personality +4, close borders -1, years of peace +1, shared war +3, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +25 (was FRIENDLY +24) | leader, rank and personality +4, years of peace +1, shared war +3, favorite civic +7, events +10
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE USSR (5) toward Free France (9): PLEASED +5 (was PLEASED +4) | leader, rank and personality +1, years of peace +1, open borders +1, shared war +3, trades with rivals -4, events +3
+[658890.625] turn 125 (Late Mar 1946) [Stalin] ATTITUDE Free France (9) toward USSR (5): PLEASED +5 (was PLEASED +4) | leader, rank and personality +1, years of peace +1, open borders +1, shared war +3, trades with rivals -4, events +3
+[658900.750] turn 126 (Early Apr 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_SPICES | Thailand (8) gives: nothing
+[658929.188] turn 126 (Early Apr 1946) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_BANANA | America (1) gives: nothing
+[658942.625] turn 126 (Early Apr 1946) DEAL India (6) with Commonwealth (2) | India (6) gives: world map | Commonwealth (2) gives: world map
+[658942.750] turn 126 (Early Apr 1946) [Stalin] DEAL Communist China (7) with America (1) | Communist China (7) gives: world map | America (1) gives: world map
+[659006.500] turn 127 (Late Apr 1946) DEAL ENDS Japan (0) with Thailand (8) after 16 turns | Japan (0) gave: BONUS_FISH | Thailand (8) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[659006.625] turn 127 (Late Apr 1946) DEAL Commonwealth (2) with Free France (9) | Commonwealth (2) gives: world map | Free France (9) gives: world map
+[659032.500] turn 127 (Late Apr 1946) [Stalin] DEAL Communist China (7) with Netherlands (4) | Communist China (7) gives: world map | Netherlands (4) gives: world map
+[659040.813] turn 127 (Late Apr 1946) [Stalin] DEAL Free France (9) with Communist China (7) | Free France (9) gives: world map | Communist China (7) gives: world map
+[659042.500] turn 127 (Late Apr 1946) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +17 (was FRIENDLY +16) | leader, rank and personality +6, close borders -1, years of peace +1, resource trade +2, shared war +3, trade +1, events +5
+[659096.375] turn 128 (Early May 1946) DEAL ENDS Japan (0) with Thailand (8) after 8 turns | Japan (0) gave: nothing | Thailand (8) gave: BONUS_IVORY | why: a traded resource is gone, obsolete or cut off
+[659141.438] turn 128 (Early May 1946) [Stalin] DEAL ENDS America (1) with USSR (5) after 106 turns | America (1) gave: BONUS_MOVIES | USSR (5) gave: BONUS_DEER | why: the AI cancels it, no longer worth it
+[659180.000] turn 129 (Late May 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_PIG | Thailand (8) gives: nothing
+[659203.938] turn 129 (Late May 1946) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_PEARL | America (1) gives: nothing
+[659203.938] turn 129 (Late May 1946) [Stalin] DEAL Commonwealth (2) with Communist China (7) | Commonwealth (2) gives: world map | Communist China (7) gives: world map
+[659218.375] turn 129 (Late May 1946) [Stalin] DEAL ENDS Nationalist China (3) with USSR (5) after 20 turns | Nationalist China (3) gave: BONUS_SILK | USSR (5) gave: BONUS_STONE | why: the AI cancels it, no longer worth it
+[659218.375] turn 129 (Late May 1946) DEAL Netherlands (4) with Nationalist China (3) | Netherlands (4) gives: world map | Nationalist China (3) gives: world map
+[659229.875] turn 129 (Late May 1946) [Stalin] DEAL USSR (5) with Nationalist China (3) | USSR (5) gives: open borders | Nationalist China (3) gives: open borders
+[659229.875] turn 129 (Late May 1946) [Stalin] DEAL USSR (5) with Nationalist China (3) | USSR (5) gives: open borders | Nationalist China (3) gives: open borders
+[659229.875] turn 129 (Late May 1946) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: open borders | USSR (5) gives: open borders
+[659230.000] turn 129 (Late May 1946) DEAL India (6) with Netherlands (4) | India (6) gives: world map | Netherlands (4) gives: world map
+[659230.063] turn 129 (Late May 1946) [Stalin] DEAL Communist China (7) with USSR (5) | Communist China (7) gives: open borders | USSR (5) gives: open borders
+[659230.063] turn 129 (Late May 1946) [Stalin] DEAL Communist China (7) with USSR (5) | Communist China (7) gives: open borders | USSR (5) gives: open borders
+[659230.063] turn 129 (Late May 1946) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: open borders | Communist China (7) gives: open borders
+[659234.500] turn 129 (Late May 1946) DEAL Free France (9) with Commonwealth (2) | Free France (9) gives: world map | Commonwealth (2) gives: world map
+[659236.438] turn 129 (Late May 1946) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -33 (was FURIOUS -32) | leader, rank and personality -3, close borders -2, war -7, rival's vassal -1, events -20
+[659236.438] turn 129 (Late May 1946) [Stalin] ATTITUDE Japan (0) toward USSR (5): FURIOUS -18 (was FURIOUS -17) | leader, rank and personality +4, close borders -1, war -7, events -10, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[659236.438] turn 129 (Late May 1946) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -20 (was FURIOUS -19) | leader, rank and personality +4, war -7, trades with rivals -2, events -15
+[659236.438] turn 129 (Late May 1946) [Stalin] ATTITUDE Thailand (8) toward USSR (5): FURIOUS -22 (was FURIOUS -21) | leader, rank and personality +4, war -7, events -15, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[659270.250] turn 130 (Early Jun 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_WHEAT | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[659270.250] turn 130 (Early Jun 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_WHEAT | Thailand (8) gives: nothing
+[659333.250] turn 130 (Early Jun 1946) [Stalin] DEAL USSR (5) with America (1) | USSR (5) gives: BONUS_COAL | America (1) gives: BONUS_MOVIES
+[659333.438] turn 130 (Early Jun 1946) DEAL India (6) with Free France (9) | India (6) gives: world map | Free France (9) gives: world map
+[659412.500] turn 131 (Late Jun 1946) DEAL ENDS Japan (0) with Thailand (8) after 13 turns | Japan (0) gave: nothing | Thailand (8) gave: BONUS_INCENSE | why: a traded resource is gone, obsolete or cut off
+[659441.563] turn 131 (Late Jun 1946) [Stalin] DEAL USSR (5) with Nationalist China (3) | USSR (5) gives: BONUS_STONE | Nationalist China (3) gives: BONUS_SILK
+[659441.750] turn 131 (Late Jun 1946) [Stalin] DEAL Communist China (7) with America (1) | Communist China (7) gives: world map | America (1) gives: world map
+[659452.938] turn 131 (Late Jun 1946) [Stalin] DEAL Free France (9) with Communist China (7) | Free France (9) gives: BONUS_RICE | Communist China (7) gives: BONUS_COW
+[659485.875] turn 132 (Early Jul 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_FISH | Thailand (8) gives: nothing
+[659535.625] turn 132 (Early Jul 1946) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: world map | America (1) gives: world map
+[659535.688] turn 132 (Early Jul 1946) DEAL Netherlands (4) with India (6) | Netherlands (4) gives: world map | India (6) gives: world map
+[659565.375] turn 132 (Early Jul 1946) DEAL India (6) with Commonwealth (2) | India (6) gives: world map | Commonwealth (2) gives: world map
+[659567.438] turn 132 (Early Jul 1946) [Stalin] DEAL Communist China (7) with India (6) | Communist China (7) gives: world map | India (6) gives: world map
+[659611.688] turn 133 (Late Jul 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_DYE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[659611.688] turn 133 (Late Jul 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_DYE | Thailand (8) gives: nothing
+[659620.563] turn 133 (Late Jul 1946) DEAL America (1) with India (6) | America (1) gives: world map | India (6) gives: world map
+[659667.250] turn 133 (Late Jul 1946) DEAL Free France (9) with Commonwealth (2) | Free France (9) gives: world map | Commonwealth (2) gives: world map
+[659667.313] turn 133 (Late Jul 1946) [Stalin] DEAL Free France (9) with Communist China (7) | Free France (9) gives: world map | Communist China (7) gives: world map
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE USSR (5) toward America (1): PLEASED +7 (was PLEASED +6) | leader, rank and personality -8, years of peace +1, resource trade +2, open borders +2, shared war +4, events +1, memory GIVE_HELP +7 (count 7), memory REFUSED_HELP -2 (count 2)
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE America (1) toward USSR (5): FRIENDLY +29 (was FRIENDLY +28) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +4, trade +4, events +15
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE USSR (5) toward Commonwealth (2): PLEASED +8 (was PLEASED +7) | leader, rank and personality -2, years of peace +1, resource trade +2, open borders +2, shared war +4, events +1
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +24 (was FRIENDLY +23) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +4, trade +4, events +10
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE USSR (5) toward Nationalist China (3): FRIENDLY +11 (was FRIENDLY +10) | leader, rank and personality +4, close borders -1, years of peace +1, resource trade +2, shared war +4, events +1
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE Nationalist China (3) toward USSR (5): FRIENDLY +18 (was FRIENDLY +17) | leader, rank and personality +6, close borders -1, years of peace +1, resource trade +2, shared war +4, trade +1, events +5
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE USSR (5) toward Netherlands (4): PLEASED +9 (was PLEASED +8) | leader, rank and personality +2, years of peace +1, open borders +2, shared war +4
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): FRIENDLY +15 (was FRIENDLY +14) | leader, rank and personality +4, years of peace +1, open borders +2, shared war +4, trade +4
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +24 (was FRIENDLY +23) | leader, rank and personality +4, close borders -1, years of peace +1, shared war +4, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE Communist China (7) toward USSR (5): FRIENDLY +26 (was FRIENDLY +25) | leader, rank and personality +4, years of peace +1, shared war +4, favorite civic +7, events +10
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE USSR (5) toward Free France (9): PLEASED +6 (was PLEASED +5) | leader, rank and personality +1, years of peace +1, open borders +1, shared war +4, trades with rivals -4, events +3
+[659669.375] turn 133 (Late Jul 1946) [Stalin] ATTITUDE Free France (9) toward USSR (5): PLEASED +6 (was PLEASED +5) | leader, rank and personality +1, years of peace +1, open borders +1, shared war +4, trades with rivals -4, events +3
+[659705.813] turn 134 (Early Aug 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_STONE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[659705.813] turn 134 (Early Aug 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_STONE | Thailand (8) gives: nothing
+[659717.438] turn 134 (Early Aug 1946) [Stalin] DEAL America (1) with Communist China (7) | America (1) gives: world map | Communist China (7) gives: world map
+[659753.938] turn 134 (Early Aug 1946) DEAL Netherlands (4) with Free France (9) | Netherlands (4) gives: world map | Free France (9) gives: world map
+[659779.625] turn 134 (Early Aug 1946) DEAL Free France (9) with India (6) | Free France (9) gives: world map | India (6) gives: world map
+[659781.688] turn 134 (Early Aug 1946) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -34 (was FURIOUS -33) | leader, rank and personality -3, close borders -2, war -8, rival's vassal -1, events -20
+[659781.688] turn 134 (Early Aug 1946) [Stalin] ATTITUDE Japan (0) toward USSR (5): FURIOUS -19 (was FURIOUS -18) | leader, rank and personality +4, close borders -1, war -8, events -10, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[659781.688] turn 134 (Early Aug 1946) [Stalin] ATTITUDE USSR (5) toward Thailand (8): FURIOUS -21 (was FURIOUS -20) | leader, rank and personality +4, war -8, trades with rivals -2, events -15
+[659781.688] turn 134 (Early Aug 1946) [Stalin] ATTITUDE Thailand (8) toward USSR (5): FURIOUS -23 (was FURIOUS -22) | leader, rank and personality +4, war -8, events -15, memory DECLARED_WAR -3 (count 1), memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[659816.813] turn 135 (Late Aug 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_CLAM | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[659816.813] turn 135 (Late Aug 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_CLAM | Thailand (8) gives: nothing
+[659830.500] turn 135 (Late Aug 1946) DEAL America (1) with Free France (9) | America (1) gives: world map | Free France (9) gives: world map
+[659932.250] turn 136 (Early Sep 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_COW | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[659932.250] turn 136 (Early Sep 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_GEMS | Thailand (8) gives: nothing
+[660003.375] turn 136 (Early Sep 1946) [Stalin] DEAL Communist China (7) with America (1) | Communist China (7) gives: world map | America (1) gives: world map
+[660043.625] turn 137 (Late Sep 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: BONUS_COW | Thailand (8) gives: nothing
+[660043.625] turn 137 (Late Sep 1946) DEAL Japan (0) with Thailand (8) | Japan (0) gives: nothing | Thailand (8) gives: BONUS_CLAM
+[660230.125] turn 138 (Early Oct 1946) DEAL ENDS Japan (0) with Thailand (8) after 110 turns | Japan (0) gave: nothing | Thailand (8) gave: BONUS_SILK | why: a traded resource is gone, obsolete or cut off
+[660266.875] turn 138 (Early Oct 1946) DEAL India (6) with Netherlands (4) | India (6) gives: world map | Netherlands (4) gives: world map
+[660266.938] turn 138 (Early Oct 1946) [Stalin] DEAL Communist China (7) with USSR (5) | Communist China (7) gives: world map | USSR (5) gives: world map
+[660320.000] turn 139 (Late Oct 1946) [Stalin] DEAL KEPT USSR (5) with America (1): the AI would cancel it after 20 turns, but Stalin keeps his Allied deals
+[660471.750] turn 140 (Early Nov 1946) DEAL ENDS Japan (0) with Thailand (8) after 3 turns | Japan (0) gave: nothing | Thailand (8) gave: BONUS_CLAM | why: a traded resource is gone, obsolete or cut off
+[660481.250] turn 140 (Early Nov 1946) [Stalin] DEAL ENDS Nationalist China (3) with USSR (5) after 20 turns | Nationalist China (3) gave: BONUS_RICE | USSR (5) gave: BONUS_COAL | why: the AI cancels it, no longer worth it
+[660481.250] turn 140 (Early Nov 1946) [Stalin] DEAL Nationalist China (3) with USSR (5) | Nationalist China (3) gives: BONUS_RICE | USSR (5) gives: BONUS_DEER
+[660504.125] turn 140 (Early Nov 1946) [Stalin] ATTITUDE USSR (5) toward Japan (0): FURIOUS -33 (was FURIOUS -34) | leader, rank and personality -3, close borders -1, war -8, rival's vassal -1, events -20
+[660535.500] turn 141 (Late Nov 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_CRAB | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[660608.125] turn 141 (Late Nov 1946) DEAL Commonwealth (2) with Nationalist China (3) | Commonwealth (2) gives: world map | Nationalist China (3) gives: world map
+[660628.000] turn 141 (Late Nov 1946) [Stalin] DEAL USSR (5) with Commonwealth (2) | USSR (5) gives: BONUS_COAL | Commonwealth (2) gives: BONUS_PEARL
+[660628.000] turn 141 (Late Nov 1946) [Stalin] DEAL USSR (5) with Communist China (7) | USSR (5) gives: world map | Communist China (7) gives: world map
+[660628.188] turn 141 (Late Nov 1946) [Stalin] DEAL Communist China (7) with Commonwealth (2) | Communist China (7) gives: world map | Commonwealth (2) gives: world map
+[660628.250] turn 141 (Late Nov 1946) [Stalin] DEAL Communist China (7) with Free France (9) | Communist China (7) gives: BONUS_COAL | Free France (9) gives: BONUS_FISH
+[660637.938] turn 141 (Late Nov 1946) [Stalin] ATTITUDE Commonwealth (2) toward USSR (5): FRIENDLY +25 (was FRIENDLY +24) | leader, rank and personality +1, years of peace +1, resource trade +2, open borders +2, shared war +5, trade +4, events +10
+[660637.938] turn 141 (Late Nov 1946) [Stalin] ATTITUDE Netherlands (4) toward USSR (5): FRIENDLY +16 (was FRIENDLY +15) | leader, rank and personality +4, years of peace +1, open borders +2, shared war +5, trade +4
+[660637.938] turn 141 (Late Nov 1946) [Stalin] ATTITUDE USSR (5) toward Communist China (7): FRIENDLY +25 (was FRIENDLY +24) | leader, rank and personality +4, years of peace +1, shared war +4, favorite civic +7, events +10, memory DECLARED_WAR_ON_FRIEND -1 (count 1)
+[660637.938] turn 141 (Late Nov 1946) [Stalin] ATTITUDE Free France (9) toward USSR (5): PLEASED +7 (was PLEASED +6) | leader, rank and personality +1, years of peace +1, open borders +1, shared war +5, trades with rivals -4, events +3
+[660673.000] turn 142 (Early Dec 1946) [Stalin] DEAL ENDS Free France (9) with Communist China (7) after 11 turns | Free France (9) gave: BONUS_RICE | Communist China (7) gave: BONUS_COW | why: a traded resource is gone, obsolete or cut off
+[660673.000] turn 142 (Early Dec 1946) [Stalin] DEAL ENDS Communist China (7) with Free France (9) after 1 turns | Communist China (7) gave: BONUS_COAL | Free France (9) gave: BONUS_FISH | why: a traded resource is gone, obsolete or cut off
+[660673.188] turn 142 (Early Dec 1946) DEAL ENDS Japan (0) with Thailand (8) after 20 turns | Japan (0) gave: BONUS_RICE | Thailand (8) gave: nothing | why: the AI cancels it, no longer worth it
+[660724.563] turn 142 (Early Dec 1946) DEAL ENDS Japan (0) with Thailand (8) after 7 turns | Japan (0) gave: BONUS_CLAM | Thailand (8) gave: nothing | why: a traded resource is gone, obsolete or cut off
+[660724.688] turn 142 (Early Dec 1946) DEAL Commonwealth (2) with America (1) | Commonwealth (2) gives: BONUS_IVORY | America (1) gives: nothing
+[660724.688] turn 142 (Early Dec 1946) [Stalin] DEAL Commonwealth (2) with Communist China (7) | Commonwealth (2) gives: world map | Communist China (7) gives: world map
+[660764.813] turn 142 (Early Dec 1946) DEAL Nationalist China (3) with America (1) | Nationalist China (3) gives: BONUS_SILK | America (1) gives: BONUS_CORN
+[660787.563] turn 142 (Early Dec 1946) [Stalin] DEAL Free France (9) with Communist China (7) | Free France (9) gives: world map | Communist China (7) gives: world map
+[660875.188] turn 143 (Late Dec 1946) DEAL Nationalist China (3) with Netherlands (4) | Nationalist China (3) gives: world map | Netherlands (4) gives: world map
+[660893.563] turn 143 (Late Dec 1946) DEAL India (6) with America (1) | India (6) gives: world map | America (1) gives: world map
+[660922.625] turn 144 (Early Jan 1947) PEACE team 8 Thailand (8) makes peace with team 1 (America (1), Commonwealth (2), Netherlands (4)) | why: EVENT_JAPANESE_SURRENDER_1
+[660922.750] turn 144 (Early Jan 1947) PEACE team 8 Thailand (8) makes peace with team 3 Nationalist China (3) | why: EVENT_JAPANESE_SURRENDER_1
+[660922.750] turn 144 (Early Jan 1947) [Stalin] PEACE team 8 Thailand (8) makes peace with team 5 USSR (5) | why: EVENT_JAPANESE_SURRENDER_1
+[660922.813] turn 144 (Early Jan 1947) [Stalin] PEACE team 8 Thailand (8) makes peace with team 7 Communist China (7) | why: EVENT_JAPANESE_SURRENDER_1
+[660922.813] turn 144 (Early Jan 1947) PEACE team 8 Thailand (8) makes peace with team 9 Free France (9) | why: EVENT_JAPANESE_SURRENDER_1
+[660922.875] turn 144 (Early Jan 1947) DEAL ENDS Japan (0) with Thailand (8) after 122 turns | Japan (0) gave: nothing | Thailand (8) gave: capitulation | why: EVENT_JAPANESE_SURRENDER_1
+[660922.875] turn 144 (Early Jan 1947) VASSAL team 8 Thailand (8) is no longer the vassal of team 0 Japan (0)
+[660923.063] turn 144 (Early Jan 1947) PEACE team 0 Japan (0) makes peace with team 3 Nationalist China (3) | why: EVENT_JAPANESE_SURRENDER_1
+[660923.063] turn 144: Nationalist China's war weariness from the war with Japan is frozen at 68078 (68078 in all)
+[660923.125] turn 144 (Early Jan 1947) [Stalin] PEACE team 0 Japan (0) makes peace with team 5 USSR (5) | why: EVENT_JAPANESE_SURRENDER_1
+[660923.188] turn 144 (Early Jan 1947) [Stalin] PEACE team 0 Japan (0) makes peace with team 7 Communist China (7) | why: EVENT_JAPANESE_SURRENDER_1
+[660923.188] turn 144 (Early Jan 1947) PEACE team 0 Japan (0) makes peace with team 9 Free France (9) | why: EVENT_JAPANESE_SURRENDER_1
+[660923.250] turn 144 (Early Jan 1947) VASSAL team 0 Japan (0) becomes the vassal of team 1 (America (1), Commonwealth (2), Netherlands (4)) (capitulated)
+[660923.500] turn 144 (Early Jan 1947) DEAL America (1) with Japan (0) | America (1) gives: nothing | Japan (0) gives: capitulation
+[660923.500] turn 144 (Early Jan 1947) PEACE team 1 (America (1), Commonwealth (2), Netherlands (4)) makes peace with team 0 Japan (0) | why: part of a deal
+[660923.625] turn 144 (Early Jan 1947) DEAL Commonwealth (2) with Japan (0) | Commonwealth (2) gives: nothing | Japan (0) gives: capitulation
+[660923.625] turn 144 (Early Jan 1947) DEAL Netherlands (4) with Japan (0) | Netherlands (4) gives: nothing | Japan (0) gives: capitulation

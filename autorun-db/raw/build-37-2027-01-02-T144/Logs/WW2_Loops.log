@@ -1,0 +1,456 @@
+[655785.438] turn 23 wrong-domain AI fixed: 11th Fighter Squadron (P-36 Hawk) (attack -> defense air, id 1540097) of Franklin Roosevelt at 133,116, group of 1
+[655785.625] turn 23 wrong-domain AI fixed: 30th Bombardment Group (B-25 Mitchell) (attack -> attack air, id 1499281) of Franklin Roosevelt at 125,63, group of 1
+[655806.875] turn 24 wrong-domain AI fixed: USS Yorktown (Yorktown-class Carrier) (attack -> carrier sea, id 1613858) of Franklin Roosevelt at 163,73, group of 1
+[655807.688] turn 24 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 1630295) of Franklin Roosevelt at 139,73, group of 1
+[655807.938] turn 24 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 1638456) of Franklin Roosevelt at 139,73, group of 1
+[655808.188] turn 24 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 1646649) of Franklin Roosevelt at 139,73, group of 1
+[655808.438] turn 24 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 1622104) of Franklin Roosevelt at 139,73, group of 1
+[655808.688] turn 24 wrong-domain AI fixed: 3rd Light Bombardment Group (B-25 Mitchell) (attack -> attack air, id 1695821) of Franklin Roosevelt at 158,80, group of 1
+[655808.938] turn 24 wrong-domain AI fixed: 49th Fighter Group (P-40 Warhawk) (attack -> defense air, id 1687654) of Franklin Roosevelt at 158,80, group of 1
+[655809.750] turn 24 wrong-domain AI fixed: USS New Mexico (Pennsylvania-class Battleship) (attack -> attack sea, id 1589250) of Franklin Roosevelt at 163,73, group of 1
+[655810.000] turn 24 wrong-domain AI fixed: USS Mississippi (Pennsylvania-class Battleship) (attack -> attack sea, id 1597449) of Franklin Roosevelt at 163,73, group of 1
+[655810.250] turn 24 wrong-domain AI fixed: USS Idaho (Pennsylvania-class Battleship) (attack -> attack sea, id 1605635) of Franklin Roosevelt at 163,73, group of 1
+[655810.500] turn 24 wrong-domain AI fixed: USS Atlanta (Cruiser I) (attack -> attack sea, id 1654873) of Franklin Roosevelt at 163,73, group of 1
+[655811.125] turn 24 wrong-domain AI fixed: 3rd Destroyer Division (Destroyer I) (attack -> reserve sea, id 1663012) of Franklin Roosevelt at 163,73, group of 1
+[655813.063] turn 24 no progress: USS Pensacola (Cruiser I) (attack sea, id 458807) of Franklin Roosevelt at 125,63, group of 1, 5 AI updates this turn
+[655813.563] turn 24 no progress: USS California (Pennsylvania-class Battleship) (attack sea, id 622667) of Franklin Roosevelt at 125,63, group of 2, 4 AI updates this turn
+[655815.813] turn 24 wrong-domain AI fixed: Submarine I (attack -> reserve sea, id 1679373) of Franklin Roosevelt at 163,73, group of 1
+[655816.188] turn 24 wrong-domain AI fixed: Transport (attack -> assault sea, id 1671183) of Franklin Roosevelt at 163,73, group of 1
+[655827.563] turn 25 no progress: IJN Ise (Nagato-class Battleship) (attack sea, id 2457899) of Hirohito at 62,50, group of 2, 4 AI updates this turn
+[655838.063] turn 25 wrong-domain AI fixed: HMS Indomitable (Illustrious-class Carrier) (attack -> carrier sea, id 1286256) of Winston Churchill at 11,47, group of 1
+[655838.438] turn 25 wrong-domain AI fixed: Fairey Swordfish (attack -> carrier air, id 1302584) of Winston Churchill at 2,42, group of 1
+[655838.688] turn 25 wrong-domain AI fixed: Fairey Fulmar (attack -> defense air, id 1294391) of Winston Churchill at 2,42, group of 1
+[655839.313] turn 25 wrong-domain AI fixed: Submarine I (attack -> reserve sea, id 1327163) of Winston Churchill at 11,47, group of 1
+[655839.438] turn 25 wrong-domain AI fixed: HMS Hermes (Light Carrier) (attack -> carrier sea, id 1310837) of Winston Churchill at 11,47, group of 1
+[655855.750] turn 26 wrong-domain AI fixed: HMS Newcastle (Cruiser I) (attack -> attack sea, id 1368177) of Winston Churchill at 11,47, group of 1
+[655855.938] turn 26 wrong-domain AI fixed: HMS Birmingham (Cruiser I) (attack -> attack sea, id 1376302) of Winston Churchill at 11,47, group of 1
+[655856.188] turn 26 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 1384549) of Winston Churchill at 11,47, group of 1
+[655868.875] turn 27 wrong-domain AI fixed: 43rd Bombardment Group (B-17 Flying Fortress) (attack -> attack air, id 1876140) of Franklin Roosevelt at 158,80, group of 1
+[655870.063] turn 27 wrong-domain AI fixed: 8th Fighter Group (P-40 Warhawk) (attack -> defense air, id 1867944) of Franklin Roosevelt at 158,80, group of 1
+[655874.250] turn 27 no progress: Reorganized 11th Division (Chinese Infantry '41) (attack, id 1122440) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[655890.813] turn 28 no progress: Chinese Infantry '41 (attack, id 1351830) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[655901.063] turn 29 wrong-domain AI fixed: HMS Caradoc (Cruiser I) (attack -> attack sea, id 1515587) of Winston Churchill at 11,47, group of 1
+[655901.313] turn 29 wrong-domain AI fixed: HMS Gambia (Cruiser I) (attack -> attack sea, id 1523777) of Winston Churchill at 11,47, group of 1
+[655901.563] turn 29 wrong-domain AI fixed: HMS Dorsetshire (Cruiser I) (attack -> attack sea, id 1531968) of Winston Churchill at 11,47, group of 1
+[655901.813] turn 29 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 1540242) of Winston Churchill at 11,47, group of 1
+[655904.813] turn 29 no progress: Chinese Infantry '41 (attack, id 1212561) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[655905.063] turn 29 no progress: New 6th Army (Chinese Infantry '41) (attack, id 1024124) of Chiang Kai-shek at 34,72, group of 2, 5 AI updates this turn
+[655905.563] turn 29 no progress: Chinese Infantry '41 (attack, id 1310863) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[655905.813] turn 29 no progress: New 38th Division (Chinese Infantry '41) (attack, id 106508) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[655914.750] turn 30 wrong-domain AI fixed: HMS Revenge (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1597591) of Winston Churchill at 11,47, group of 1
+[655915.000] turn 30 wrong-domain AI fixed: HMS Resolution (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1605784) of Winston Churchill at 11,47, group of 1
+[655915.250] turn 30 wrong-domain AI fixed: HMS Ramilles (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1613977) of Winston Churchill at 11,47, group of 1
+[655915.500] turn 30 wrong-domain AI fixed: HMS Royal Sovereign (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1622170) of Winston Churchill at 11,47, group of 1
+[655915.813] turn 30 wrong-domain AI fixed: HMS Valiant (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1630363) of Winston Churchill at 11,47, group of 1
+[655916.063] turn 30 wrong-domain AI fixed: HMS Devonshire (Cruiser I) (attack -> attack sea, id 1589398) of Winston Churchill at 11,47, group of 1
+[655935.500] turn 32 wrong-domain AI fixed: HMS Illustrious (Illustrious-class Carrier) (attack -> carrier sea, id 1745059) of Winston Churchill at 11,47, group of 1
+[655935.938] turn 32 wrong-domain AI fixed: Fairey Swordfish (attack -> carrier air, id 1761445) of Winston Churchill at 2,42, group of 1
+[655936.188] turn 32 wrong-domain AI fixed: Fairey Fulmar (attack -> defense air, id 1753252) of Winston Churchill at 2,42, group of 1
+[655937.000] turn 32 wrong-domain AI fixed: HMS Hermione (Cruiser I) (attack -> attack sea, id 1736866) of Winston Churchill at 11,47, group of 1
+[655952.938] turn 34 wrong-domain AI fixed: USS Wasp (Yorktown-class Carrier) (attack -> carrier sea, id 2088979) of Franklin Roosevelt at 163,73, group of 1
+[655953.250] turn 34 wrong-domain AI fixed: USS North Carolina (South Dakota-class Battleship) (attack -> attack sea, id 2080788) of Franklin Roosevelt at 163,73, group of 1
+[655953.375] turn 34 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 2105360) of Franklin Roosevelt at 139,73, group of 1
+[655953.688] turn 34 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 2113571) of Franklin Roosevelt at 139,73, group of 1
+[655953.938] turn 34 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 2121820) of Franklin Roosevelt at 139,73, group of 1
+[655954.188] turn 34 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 2097170) of Franklin Roosevelt at 139,73, group of 1
+[655954.438] turn 34 wrong-domain AI fixed: USS San Diego (Cruiser I) (attack -> attack sea, id 2129969) of Franklin Roosevelt at 163,73, group of 1
+[655954.813] turn 34 wrong-domain AI fixed: USS San Juan (Cruiser I) (attack -> attack sea, id 2138173) of Franklin Roosevelt at 163,73, group of 1
+[655955.063] turn 34 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 2146351) of Franklin Roosevelt at 163,73, group of 1
+[655955.625] turn 34 wrong-domain AI fixed: Transport (attack -> assault sea, id 2154601) of Franklin Roosevelt at 163,73, group of 1
+[655959.875] turn 34 no progress: Chinese Infantry '41 (attack, id 1589384) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[655960.125] turn 34 no progress: New 38th Division (Chinese Infantry '41) (attack, id 106508) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[656015.063] turn 40 wrong-domain AI fixed: USS Washington (South Dakota-class Battleship) (attack -> attack sea, id 2277401) of Franklin Roosevelt at 163,73, group of 1
+[656015.250] turn 40 wrong-domain AI fixed: USS South Dakota (South Dakota-class Battleship) (attack -> attack sea, id 2285625) of Franklin Roosevelt at 163,73, group of 1
+[656015.813] turn 40 wrong-domain AI fixed: USS Juneau (Cruiser I) (attack -> attack sea, id 2293847) of Franklin Roosevelt at 163,73, group of 1
+[656028.813] turn 41 wrong-domain AI fixed: Light Carrier (attack -> carrier sea, id 2342979) of Franklin Roosevelt at 158,80, group of 1
+[656029.000] turn 41 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 2351266) of Franklin Roosevelt at 158,80, group of 1
+[656034.625] turn 41 no progress: Chinese Infantry '41 (attack, id 1859744) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[656034.875] turn 41 no progress: New 38th Division (Chinese Infantry '41) (attack, id 106508) of Chiang Kai-shek at 34,72, group of 2, 5 AI updates this turn
+[656035.688] turn 41 no progress: Chinese Infantry '41 (attack, id 1908838) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[656044.500] turn 42 wrong-domain AI fixed: USS Indiana (South Dakota-class Battleship) (attack -> attack sea, id 2375695) of Franklin Roosevelt at 163,73, group of 1
+[656044.750] turn 42 wrong-domain AI fixed: USS Columbia (Cruiser I) (attack -> attack sea, id 2384037) of Franklin Roosevelt at 163,73, group of 1
+[656045.313] turn 42 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 2392227) of Franklin Roosevelt at 163,73, group of 1
+[656091.938] turn 46 no progress: Chinese Infantry '41 (attack, id 2031749) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[656092.188] turn 46 no progress: New 38th Division (Chinese Infantry '41) (attack, id 106508) of Chiang Kai-shek at 34,72, group of 2, 5 AI updates this turn
+[656128.000] turn 49 wrong-domain AI fixed: HMS Victorious (Illustrious-class Carrier) (attack -> carrier sea, id 2646226) of Winston Churchill at 11,47, group of 1
+[656128.688] turn 49 wrong-domain AI fixed: Fairey Swordfish (attack -> carrier air, id 2662612) of Winston Churchill at 11,49, group of 1
+[656129.000] turn 49 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 2654419) of Winston Churchill at 11,49, group of 1
+[656130.813] turn 49 wrong-domain AI fixed: HMS Renown (Queen Elizabeth-class Battleship) (attack -> attack sea, id 2638033) of Winston Churchill at 11,47, group of 1
+[656131.375] turn 49 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 2670805) of Winston Churchill at 11,47, group of 1
+[656143.188] turn 50 wrong-domain AI fixed: USS Massachusetts (South Dakota-class Battleship) (attack -> attack sea, id 2637967) of Franklin Roosevelt at 163,73, group of 1
+[656143.500] turn 50 wrong-domain AI fixed: USS Wichita (Cruiser I) (attack -> attack sea, id 2646146) of Franklin Roosevelt at 163,73, group of 1
+[656144.125] turn 50 wrong-domain AI fixed: USS Cleveland (Cruiser I) (attack -> attack sea, id 2654368) of Franklin Roosevelt at 163,73, group of 1
+[656144.688] turn 50 wrong-domain AI fixed: USS Montpelier (Cruiser I) (attack -> attack sea, id 2662483) of Franklin Roosevelt at 163,73, group of 1
+[656145.375] turn 50 wrong-domain AI fixed: USS Denver (Cruiser I) (attack -> attack sea, id 2670671) of Franklin Roosevelt at 163,73, group of 1
+[656145.875] turn 50 wrong-domain AI fixed: USS Santa Fe (Cruiser I) (attack -> attack sea, id 2678854) of Franklin Roosevelt at 163,73, group of 1
+[656152.563] turn 50 no progress: Chinese Infantry '41 (attack, id 2113696) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[656169.000] turn 51 no progress: Chinese Infantry '41 (attack, id 2113696) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[656235.000] turn 55 no progress: Chinese Infantry '41 (attack, id 2383881) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[656254.938] turn 57 wrong-domain AI fixed: USS Essex (Essex-class Carrier) (attack -> carrier sea, id 2916421) of Franklin Roosevelt at 163,73, group of 1
+[656255.875] turn 57 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 2932810) of Franklin Roosevelt at 164,74, group of 1
+[656256.250] turn 57 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 2941001) of Franklin Roosevelt at 164,74, group of 1
+[656256.500] turn 57 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 2949191) of Franklin Roosevelt at 164,74, group of 1
+[656256.813] turn 57 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 2924592) of Franklin Roosevelt at 164,74, group of 1
+[656274.500] turn 58 no progress: New 38th Division (Chinese Infantry '41) (attack, id 106508) of Chiang Kai-shek at 34,72, group of 2, 5 AI updates this turn
+[656288.188] turn 59 wrong-domain AI fixed: HMS Shropshire (Cruiser I) (attack -> attack sea, id 3236004) of Winston Churchill at 11,47, group of 1
+[656288.688] turn 59 wrong-domain AI fixed: HMS Sussex (Cruiser I) (attack -> attack sea, id 3244083) of Winston Churchill at 11,47, group of 1
+[656288.875] turn 59 wrong-domain AI fixed: HMS London (Cruiser I) (attack -> attack sea, id 3252249) of Winston Churchill at 11,47, group of 1
+[656312.063] turn 61 wrong-domain AI fixed: USS Yorktown (Essex-class Carrier) (attack -> carrier sea, id 3080383) of Franklin Roosevelt at 163,73, group of 1
+[656312.375] turn 61 wrong-domain AI fixed: USS Independence (Light Carrier) (attack -> carrier sea, id 3121348) of Franklin Roosevelt at 163,73, group of 1
+[656312.688] turn 61 wrong-domain AI fixed: USS Belleau Wood (Light Carrier) (attack -> carrier sea, id 3145927) of Franklin Roosevelt at 163,73, group of 1
+[656313.063] turn 61 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 3096769) of Franklin Roosevelt at 164,74, group of 1
+[656313.375] turn 61 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 3137734) of Franklin Roosevelt at 164,74, group of 1
+[656313.750] turn 61 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 3162313) of Franklin Roosevelt at 164,74, group of 1
+[656314.063] turn 61 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 3104962) of Franklin Roosevelt at 164,74, group of 1
+[656314.375] turn 61 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 3113155) of Franklin Roosevelt at 164,74, group of 1
+[656314.750] turn 61 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 3088576) of Franklin Roosevelt at 164,74, group of 1
+[656315.375] turn 61 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 3129541) of Franklin Roosevelt at 164,74, group of 1
+[656316.063] turn 61 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 3154120) of Franklin Roosevelt at 164,74, group of 1
+[656318.438] turn 61 wrong-domain AI fixed: USS Mobile (Cruiser I) (attack -> attack sea, id 3170506) of Franklin Roosevelt at 163,73, group of 1
+[656343.875] turn 63 wrong-domain AI fixed: USS Lexington (Essex-class Carrier) (attack -> carrier sea, id 3260629) of Franklin Roosevelt at 163,73, group of 1
+[656344.313] turn 63 wrong-domain AI fixed: USS Princeton (Light Carrier) (attack -> carrier sea, id 3301594) of Franklin Roosevelt at 163,73, group of 1
+[656344.688] turn 63 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 3277015) of Franklin Roosevelt at 164,74, group of 1
+[656345.063] turn 63 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 3317980) of Franklin Roosevelt at 164,74, group of 1
+[656345.375] turn 63 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 3285208) of Franklin Roosevelt at 164,74, group of 1
+[656345.750] turn 63 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 3293401) of Franklin Roosevelt at 164,74, group of 1
+[656346.125] turn 63 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 3268822) of Franklin Roosevelt at 164,74, group of 1
+[656346.813] turn 63 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 3309787) of Franklin Roosevelt at 164,74, group of 1
+[656361.125] turn 64 wrong-domain AI fixed: USS Alabama (South Dakota-class Battleship) (attack -> attack sea, id 3367137) of Franklin Roosevelt at 163,73, group of 1
+[656361.500] turn 64 wrong-domain AI fixed: USS Birmingham (Cruiser I) (attack -> attack sea, id 3375330) of Franklin Roosevelt at 163,73, group of 1
+[656384.500] turn 65 no progress: Cavalry (attack, id 2637953) of Chiang Kai-shek at 34,72, group of 2, 6 AI updates this turn
+[656412.563] turn 67 wrong-domain AI fixed: USS Bunker Hill (Essex-class Carrier) (attack -> carrier sea, id 3547379) of Franklin Roosevelt at 163,73, group of 1
+[656413.000] turn 67 wrong-domain AI fixed: USS Cowpens (Light Carrier) (attack -> carrier sea, id 3588344) of Franklin Roosevelt at 163,73, group of 1
+[656413.813] turn 67 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 3563765) of Franklin Roosevelt at 164,74, group of 1
+[656414.250] turn 67 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 3604730) of Franklin Roosevelt at 164,74, group of 1
+[656414.688] turn 67 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 3571958) of Franklin Roosevelt at 164,74, group of 1
+[656415.063] turn 67 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 3580151) of Franklin Roosevelt at 164,74, group of 1
+[656415.500] turn 67 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 3555572) of Franklin Roosevelt at 164,74, group of 1
+[656416.375] turn 67 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 3596537) of Franklin Roosevelt at 164,74, group of 1
+[656417.625] turn 67 wrong-domain AI fixed: USS Baltimore (Cruiser II) (attack -> attack sea, id 3612923) of Franklin Roosevelt at 163,73, group of 1
+[656474.125] turn 70 no progress: Cavalry (attack, id 2793642) of Chiang Kai-shek at 34,72, group of 2, 6 AI updates this turn
+[656482.250] turn 71 wrong-domain AI fixed: USS Intrepid (Essex-class Carrier) (attack -> carrier sea, id 3834128) of Franklin Roosevelt at 163,73, group of 1
+[656482.813] turn 71 wrong-domain AI fixed: USS Boston (Cruiser II) (attack -> attack sea, id 3891479) of Franklin Roosevelt at 163,73, group of 1
+[656483.125] turn 71 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 3850514) of Franklin Roosevelt at 164,74, group of 1
+[656483.625] turn 71 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 3858707) of Franklin Roosevelt at 164,74, group of 1
+[656484.125] turn 71 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 3866900) of Franklin Roosevelt at 164,74, group of 1
+[656484.625] turn 71 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 3842321) of Franklin Roosevelt at 164,74, group of 1
+[656486.188] turn 71 wrong-domain AI fixed: USS Oakland (Cruiser I) (attack -> attack sea, id 3875093) of Franklin Roosevelt at 163,73, group of 1
+[656487.000] turn 71 wrong-domain AI fixed: USS Biloxi (Cruiser I) (attack -> attack sea, id 3883286) of Franklin Roosevelt at 163,73, group of 1
+[656523.813] turn 73 wrong-domain AI fixed: USS Iowa (Iowa-class Battleship) (attack -> attack sea, id 3989792) of Franklin Roosevelt at 163,73, group of 1
+[656524.125] turn 73 wrong-domain AI fixed: USS New Jersey (Iowa-class Battleship) (attack -> attack sea, id 3997985) of Franklin Roosevelt at 163,73, group of 1
+[656524.375] turn 73 wrong-domain AI fixed: USS Canberra (Cruiser II) (attack -> attack sea, id 4006178) of Franklin Roosevelt at 163,73, group of 1
+[656529.938] turn 73 wrong-domain AI fixed: HMS Queen Elizabeth (Queen Elizabeth-class Battleship) (attack -> attack sea, id 4456715) of Winston Churchill at 11,47, group of 1
+[656530.250] turn 73 wrong-domain AI fixed: HMS Kenya (Cruiser I) (attack -> attack sea, id 4464908) of Winston Churchill at 11,47, group of 1
+[656530.875] turn 73 wrong-domain AI fixed: HMS Nigeria (Cruiser I) (attack -> attack sea, id 4473101) of Winston Churchill at 11,47, group of 1
+[656531.750] turn 73 wrong-domain AI fixed: HMS Tally-Ho (Submarine I) (attack -> reserve sea, id 4481294) of Winston Churchill at 11,47, group of 1
+[656532.188] turn 73 wrong-domain AI fixed: HMS Templar (Submarine I) (attack -> reserve sea, id 4489487) of Winston Churchill at 11,47, group of 1
+[656532.500] turn 73 wrong-domain AI fixed: HMS Taurus (Submarine I) (attack -> reserve sea, id 4497680) of Winston Churchill at 11,47, group of 1
+[656554.500] turn 74 no progress: Chinese Infantry '41 (attack, id 2916485) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[656585.563] turn 76 no progress: HMS Queen Elizabeth (Queen Elizabeth-class Battleship) (attack sea, id 4456715) of Winston Churchill at 9,55, group of 2, 4 AI updates this turn
+[656594.063] turn 77 wrong-domain AI fixed: B6N Jill (attack -> carrier air, id 10551864) of Hirohito at 57,75, group of 1
+[656594.375] turn 77 wrong-domain AI fixed: D4Y Judy (attack -> carrier air, id 10560057) of Hirohito at 57,75, group of 1
+[656594.688] turn 77 wrong-domain AI fixed: A6M5 Zero (attack -> defense air, id 10568250) of Hirohito at 57,75, group of 1
+[656595.000] turn 77 wrong-domain AI fixed: A6M5 Zero (attack -> defense air, id 10576443) of Hirohito at 57,75, group of 1
+[656605.438] turn 77 wrong-domain AI fixed: USS Hornet (Essex-class Carrier) (attack -> carrier sea, id 4120731) of Franklin Roosevelt at 163,73, group of 1
+[656605.750] turn 77 wrong-domain AI fixed: USS Wasp (Essex-class Carrier) (attack -> carrier sea, id 4128906) of Franklin Roosevelt at 163,73, group of 1
+[656606.563] turn 77 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 4145420) of Franklin Roosevelt at 164,74, group of 1
+[656606.875] turn 77 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 4178129) of Franklin Roosevelt at 164,74, group of 1
+[656607.188] turn 77 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4153361) of Franklin Roosevelt at 164,74, group of 1
+[656607.500] turn 77 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4161587) of Franklin Roosevelt at 164,74, group of 1
+[656607.875] turn 77 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4186407) of Franklin Roosevelt at 164,74, group of 1
+[656608.188] turn 77 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4194600) of Franklin Roosevelt at 164,74, group of 1
+[656608.500] turn 77 wrong-domain AI fixed: F6F Hellcat (attack -> defense air, id 4137149) of Franklin Roosevelt at 164,74, group of 1
+[656609.125] turn 77 wrong-domain AI fixed: F6F Hellcat (attack -> defense air, id 4169954) of Franklin Roosevelt at 164,74, group of 1
+[656609.750] turn 77 wrong-domain AI fixed: USS Reno (Cruiser I) (attack -> attack sea, id 4202793) of Franklin Roosevelt at 163,73, group of 1
+[656656.813] turn 79 wrong-domain AI fixed: Richelieu (King George V-class Battleship) (attack -> attack sea, id 4981041) of Winston Churchill at 11,47, group of 1
+[656657.188] turn 79 wrong-domain AI fixed: HMS Phoebe (Cruiser I) (attack -> attack sea, id 4997427) of Winston Churchill at 11,47, group of 1
+[656667.688] turn 80 wrong-domain AI fixed: USS Franklin (Essex-class Carrier) (attack -> carrier sea, id 4309292) of Franklin Roosevelt at 163,73, group of 1
+[656669.000] turn 80 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 4325678) of Franklin Roosevelt at 164,74, group of 1
+[656669.375] turn 80 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4333871) of Franklin Roosevelt at 164,74, group of 1
+[656669.688] turn 80 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4342064) of Franklin Roosevelt at 164,74, group of 1
+[656670.063] turn 80 wrong-domain AI fixed: F6F Hellcat (attack -> defense air, id 4317485) of Franklin Roosevelt at 164,74, group of 1
+[656671.563] turn 80 wrong-domain AI fixed: USS Miami (Cruiser I) (attack -> attack sea, id 4350257) of Franklin Roosevelt at 163,73, group of 1
+[656780.313] turn 85 wrong-domain AI fixed: HMS Howe (King George V-class Battleship) (attack -> attack sea, id 5480765) of Winston Churchill at 11,47, group of 1
+[656789.313] turn 85 no progress: Cavalry (attack, id 3268621) of Chiang Kai-shek at 34,72, group of 2, 6 AI updates this turn
+[656903.625] turn 89 wrong-domain AI fixed: USS Ticonderoga (Essex-class Carrier) (attack -> carrier sea, id 4784433) of Franklin Roosevelt at 163,73, group of 1
+[656904.313] turn 89 wrong-domain AI fixed: USS Hancock (Essex-class Carrier) (attack -> carrier sea, id 4792638) of Franklin Roosevelt at 163,73, group of 1
+[656904.813] turn 89 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 4809024) of Franklin Roosevelt at 164,74, group of 1
+[656905.313] turn 89 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 4841796) of Franklin Roosevelt at 164,74, group of 1
+[656905.750] turn 89 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4817217) of Franklin Roosevelt at 164,74, group of 1
+[656906.250] turn 89 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4825410) of Franklin Roosevelt at 164,74, group of 1
+[656906.750] turn 89 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4849989) of Franklin Roosevelt at 164,74, group of 1
+[656907.188] turn 89 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 4858182) of Franklin Roosevelt at 164,74, group of 1
+[656907.688] turn 89 wrong-domain AI fixed: F6F Hellcat (attack -> defense air, id 4800831) of Franklin Roosevelt at 164,74, group of 1
+[656908.625] turn 89 wrong-domain AI fixed: F6F Hellcat (attack -> defense air, id 4833603) of Franklin Roosevelt at 164,74, group of 1
+[656909.625] turn 89 wrong-domain AI fixed: Destroyer II (attack -> reserve sea, id 4866375) of Franklin Roosevelt at 163,73, group of 1
+[656914.250] turn 89 wrong-domain AI fixed: Transport (attack -> assault sea, id 4874568) of Franklin Roosevelt at 163,73, group of 1
+[656933.688] turn 90 no progress: SBD Dauntless (carrier air, id 3580151) of Franklin Roosevelt at 164,74, group of 1, 4 AI updates this turn
+[656933.688] turn 90 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656933.688] turn 90 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656933.688] turn 90 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656956.750] turn 91 no progress: SBD Dauntless (carrier air, id 3580151) of Franklin Roosevelt at 164,74, group of 1, 4 AI updates this turn
+[656956.750] turn 91 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656956.750] turn 91 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656956.750] turn 91 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656958.188] turn 91 wrong-domain AI fixed: USS Wisconsin (Iowa-class Battleship) (attack -> attack sea, id 5054806) of Franklin Roosevelt at 163,73, group of 1
+[656959.250] turn 91 wrong-domain AI fixed: USS Astoria (Cruiser I) (attack -> attack sea, id 5062999) of Franklin Roosevelt at 163,73, group of 1
+[656975.375] turn 92 wrong-domain AI fixed: IJN Chiyoda (Light Carrier) (attack -> carrier sea, id 12345873) of Hirohito at 66,78, group of 1
+[656982.438] turn 92 wrong-domain AI fixed: IJN Chitose (Light Carrier) (attack -> carrier sea, id 12337686) of Hirohito at 66,78, group of 2
+[656985.188] turn 92 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656985.188] turn 92 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656985.188] turn 92 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[656985.813] turn 92 no progress: SBD Dauntless (carrier air, id 3580151) of Franklin Roosevelt at 140,70, group of 1, 4 AI updates this turn
+[657020.625] turn 93 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657020.625] turn 93 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657020.625] turn 93 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657021.500] turn 93 no progress: SBD Dauntless (carrier air, id 3580151) of Franklin Roosevelt at 118,69, group of 1, 4 AI updates this turn
+[657042.438] turn 94 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657042.438] turn 94 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657042.438] turn 94 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657042.438] turn 94 wrong-domain AI fixed: USS Missouri (Iowa-class Battleship) (attack -> attack sea, id 5185881) of Franklin Roosevelt at 163,73, group of 1
+[657043.313] turn 94 no progress: SBD Dauntless (carrier air, id 3580151) of Franklin Roosevelt at 96,51, group of 1, 4 AI updates this turn
+[657043.313] turn 94 wrong-domain AI fixed: USS Texas (Pennsylvania-class Battleship) (attack -> attack sea, id 5194074) of Franklin Roosevelt at 163,73, group of 1
+[657043.875] turn 94 wrong-domain AI fixed: USS New York (Pennsylvania-class Battleship) (attack -> attack sea, id 5202267) of Franklin Roosevelt at 163,73, group of 1
+[657044.438] turn 94 wrong-domain AI fixed: USS Flint (Cruiser I) (attack -> attack sea, id 5210460) of Franklin Roosevelt at 163,73, group of 1
+[657052.750] turn 94 wrong-domain AI fixed: HMS Indefatigable (Implacable-class Carrier) (attack -> carrier sea, id 6136142) of Winston Churchill at 11,47, group of 1
+[657054.125] turn 94 wrong-domain AI fixed: F6F Hellcat (attack -> defense air, id 6168914) of Winston Churchill at 11,49, group of 1
+[657054.688] turn 94 wrong-domain AI fixed: F6F Hellcat (attack -> defense air, id 6177107) of Winston Churchill at 11,49, group of 1
+[657055.250] turn 94 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 6144335) of Winston Churchill at 5,51, group of 1
+[657056.438] turn 94 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 6152528) of Winston Churchill at 5,51, group of 1
+[657057.563] turn 94 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 6160721) of Winston Churchill at 5,51, group of 1
+[657060.625] turn 94 wrong-domain AI fixed: HMS King George V (King George V-class Battleship) (attack -> attack sea, id 6185300) of Winston Churchill at 11,47, group of 1
+[657061.188] turn 94 wrong-domain AI fixed: HMS Argonaut (Cruiser I) (attack -> attack sea, id 6193493) of Winston Churchill at 11,47, group of 1
+[657062.375] turn 94 wrong-domain AI fixed: HMS Euryalus (Cruiser I) (attack -> attack sea, id 6201686) of Winston Churchill at 11,47, group of 1
+[657063.125] turn 94 wrong-domain AI fixed: HMS Newfoundland (Cruiser I) (attack -> attack sea, id 6209879) of Winston Churchill at 11,47, group of 1
+[657063.938] turn 94 wrong-domain AI fixed: HMS Ceylon (Cruiser I) (attack -> attack sea, id 6218072) of Winston Churchill at 11,47, group of 1
+[657069.375] turn 94 no progress: Artillery (collateral, id 1007738) of Winston Churchill at 74,36, group of 1, 4 AI updates this turn
+[657088.313] turn 95 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657088.313] turn 95 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657088.313] turn 95 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657113.750] turn 96 wrong-domain AI fixed: USS Randolph (Essex-class Carrier) (attack -> carrier sea, id 5251273) of Franklin Roosevelt at 163,73, group of 1
+[657114.500] turn 96 wrong-domain AI fixed: USS Bennington (Essex-class Carrier) (attack -> carrier sea, id 5259614) of Franklin Roosevelt at 163,73, group of 1
+[657115.750] turn 96 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 5276000) of Franklin Roosevelt at 164,74, group of 1
+[657116.313] turn 96 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 5308772) of Franklin Roosevelt at 164,74, group of 1
+[657116.938] turn 96 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5284193) of Franklin Roosevelt at 164,74, group of 1
+[657117.500] turn 96 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5292386) of Franklin Roosevelt at 164,74, group of 1
+[657118.125] turn 96 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5316965) of Franklin Roosevelt at 164,74, group of 1
+[657118.688] turn 96 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5325158) of Franklin Roosevelt at 164,74, group of 1
+[657119.313] turn 96 wrong-domain AI fixed: F6F Hellcat (attack -> defense air, id 5267807) of Franklin Roosevelt at 164,74, group of 1
+[657120.500] turn 96 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 5300579) of Franklin Roosevelt at 164,74, group of 1
+[657121.688] turn 96 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657121.688] turn 96 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657121.688] turn 96 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657143.313] turn 97 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657144.750] turn 97 wrong-domain AI fixed: USS Arkansas (Pennsylvania-class Battleship) (attack -> attack sea, id 5365860) of Franklin Roosevelt at 163,73, group of 1
+[657145.375] turn 97 wrong-domain AI fixed: USS Tuscaloosa (Cruiser I) (attack -> attack sea, id 5374311) of Franklin Roosevelt at 163,73, group of 1
+[657151.938] turn 97 wrong-domain AI fixed: HMS Venerable (Light Carrier) (attack -> carrier sea, id 6488344) of Winston Churchill at 11,47, group of 1
+[657153.188] turn 97 wrong-domain AI fixed: HMS Vengeance (Light Carrier) (attack -> carrier sea, id 6496588) of Winston Churchill at 11,47, group of 1
+[657153.750] turn 97 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 6504763) of Winston Churchill at 8,52, group of 1
+[657154.375] turn 97 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 6512657) of Winston Churchill at 11,49, group of 1
+[657156.000] turn 97 wrong-domain AI fixed: HMS Uganda (Cruiser I) (attack -> attack sea, id 6521066) of Winston Churchill at 11,47, group of 1
+[657157.313] turn 97 wrong-domain AI fixed: HMS Cleopatra (Cruiser I) (attack -> attack sea, id 6529140) of Winston Churchill at 11,47, group of 1
+[657158.563] turn 97 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 6537260) of Winston Churchill at 11,47, group of 1
+[657159.875] turn 97 wrong-domain AI fixed: HMS Shakespeare (Submarine I) (attack -> reserve sea, id 6545739) of Winston Churchill at 11,47, group of 1
+[657160.500] turn 97 wrong-domain AI fixed: HMS Strongbow (Submarine I) (attack -> reserve sea, id 6553688) of Winston Churchill at 11,47, group of 1
+[657161.125] turn 97 wrong-domain AI fixed: HMS Stygian (Submarine I) (attack -> reserve sea, id 6561841) of Winston Churchill at 11,47, group of 1
+[657182.063] turn 98 wrong-domain AI fixed: USS Shangri-La (Essex-class Carrier) (attack -> carrier sea, id 5414961) of Franklin Roosevelt at 163,73, group of 1
+[657183.625] turn 98 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 5431657) of Franklin Roosevelt at 164,74, group of 1
+[657184.250] turn 98 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5439850) of Franklin Roosevelt at 164,74, group of 1
+[657184.813] turn 98 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5448043) of Franklin Roosevelt at 164,74, group of 1
+[657185.500] turn 98 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 5423464) of Franklin Roosevelt at 164,74, group of 1
+[657186.688] turn 98 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657186.688] turn 98 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657186.688] turn 98 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657222.813] turn 99 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657222.813] turn 99 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657222.813] turn 99 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657257.688] turn 100 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657257.688] turn 100 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657257.688] turn 100 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657291.375] turn 101 wrong-domain AI fixed: USS Bon Homme Richard (Essex-class Carrier) (attack -> carrier sea, id 5603705) of Franklin Roosevelt at 163,73, group of 1
+[657292.375] turn 101 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657292.375] turn 101 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657292.375] turn 101 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657293.125] turn 101 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 5620091) of Franklin Roosevelt at 164,74, group of 1
+[657293.813] turn 101 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5628284) of Franklin Roosevelt at 164,74, group of 1
+[657294.500] turn 101 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5636477) of Franklin Roosevelt at 164,74, group of 1
+[657295.188] turn 101 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 5611898) of Franklin Roosevelt at 164,74, group of 1
+[657296.625] turn 101 wrong-domain AI fixed: USS Quincy (Cruiser II) (attack -> attack sea, id 5644670) of Franklin Roosevelt at 163,73, group of 1
+[657330.625] turn 102 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657330.625] turn 102 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657330.625] turn 102 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657366.188] turn 103 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657366.188] turn 103 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657366.188] turn 103 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657404.563] turn 104 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657404.563] turn 104 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657404.563] turn 104 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657442.813] turn 105 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657442.813] turn 105 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657442.813] turn 105 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657442.813] turn 105 no progress: B-24 Liberator (attack air, id 4489525) of Franklin Roosevelt at 87,34, group of 1, 4 AI updates this turn
+[657480.500] turn 106 wrong-domain AI fixed: USS Antietam (Essex-class Carrier) (attack -> carrier sea, id 5816716) of Franklin Roosevelt at 163,73, group of 1
+[657482.688] turn 106 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 5833102) of Franklin Roosevelt at 164,74, group of 1
+[657483.500] turn 106 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5841295) of Franklin Roosevelt at 164,74, group of 1
+[657484.313] turn 106 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5849488) of Franklin Roosevelt at 164,74, group of 1
+[657485.125] turn 106 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 5824909) of Franklin Roosevelt at 164,74, group of 1
+[657485.938] turn 106 no progress: F4U Corsair (defense air, id 5824909) of Franklin Roosevelt at 164,74, group of 1, 4 AI updates this turn
+[657485.938] turn 106 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657485.938] turn 106 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657485.938] turn 106 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657494.750] turn 106 wrong-domain AI fixed: HMS Implacable (Implacable-class Carrier) (attack -> carrier sea, id 7266667) of Winston Churchill at 11,47, group of 1
+[657496.438] turn 106 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 7274860) of Winston Churchill at 11,49, group of 1
+[657497.250] turn 106 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 7283053) of Winston Churchill at 11,49, group of 1
+[657498.063] turn 106 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 7291246) of Winston Churchill at 11,49, group of 1
+[657499.813] turn 106 wrong-domain AI fixed: HMS Duke of York (King George V-class Battleship) (attack -> attack sea, id 7299439) of Winston Churchill at 11,47, group of 1
+[657500.625] turn 106 wrong-domain AI fixed: HMS Anson (King George V-class Battleship) (attack -> attack sea, id 7307632) of Winston Churchill at 11,47, group of 1
+[657502.188] turn 106 wrong-domain AI fixed: Submarine I (attack -> reserve sea, id 7315825) of Winston Churchill at 11,47, group of 1
+[657529.750] turn 107 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657529.750] turn 107 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657529.750] turn 107 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657574.375] turn 108 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657574.375] turn 108 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657574.375] turn 108 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657611.375] turn 109 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657611.375] turn 109 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657611.375] turn 109 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657629.938] turn 109 wrong-domain AI fixed: Pe-2 (attack -> attack air, id 1933503) of Stalin at 60,87, group of 1
+[657631.813] turn 109 wrong-domain AI fixed: Pe-2 (attack -> attack air, id 1941696) of Stalin at 60,87, group of 1
+[657632.625] turn 109 wrong-domain AI fixed: La-7 (attack -> defense air, id 1949889) of Stalin at 60,87, group of 1
+[657633.563] turn 109 wrong-domain AI fixed: La-7 (attack -> defense air, id 1958082) of Stalin at 60,87, group of 1
+[657634.438] turn 109 wrong-domain AI fixed: Yak-9 (attack -> defense air, id 1966275) of Stalin at 60,87, group of 1
+[657635.250] turn 109 wrong-domain AI fixed: Yak-9 (attack -> defense air, id 1974468) of Stalin at 60,87, group of 1
+[657636.188] turn 109 wrong-domain AI fixed: La-7 (attack -> defense air, id 1917117) of Stalin at 52,100, group of 1
+[657637.063] turn 109 wrong-domain AI fixed: Yak-9 (attack -> defense air, id 1925310) of Stalin at 52,100, group of 1
+[657637.938] turn 109 wrong-domain AI fixed: Pe-2 (attack -> attack air, id 1810608) of Stalin at 44,93, group of 1
+[657638.813] turn 109 wrong-domain AI fixed: Pe-2 (attack -> attack air, id 1818801) of Stalin at 44,93, group of 1
+[657639.688] turn 109 wrong-domain AI fixed: La-7 (attack -> defense air, id 1826994) of Stalin at 44,93, group of 1
+[657640.563] turn 109 wrong-domain AI fixed: Yak-9 (attack -> defense air, id 1835187) of Stalin at 44,93, group of 1
+[657703.250] turn 110 wrong-domain AI fixed: USS Boxer (Essex-class Carrier) (attack -> carrier sea, id 5947798) of Franklin Roosevelt at 163,73, group of 1
+[657705.750] turn 110 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 5964184) of Franklin Roosevelt at 164,74, group of 1
+[657706.625] turn 110 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5972377) of Franklin Roosevelt at 164,74, group of 1
+[657707.500] turn 110 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 5980570) of Franklin Roosevelt at 164,74, group of 1
+[657708.375] turn 110 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 5955991) of Franklin Roosevelt at 164,74, group of 1
+[657710.188] turn 110 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657710.188] turn 110 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657710.188] turn 110 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657751.188] turn 111 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657751.188] turn 111 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657751.188] turn 111 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657805.063] turn 112 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657805.063] turn 112 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657805.063] turn 112 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657863.750] turn 113 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657863.750] turn 113 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657863.750] turn 113 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657925.813] turn 114 wrong-domain AI fixed: USS Lake Champlain (Essex-class Carrier) (attack -> carrier sea, id 6135836) of Franklin Roosevelt at 163,73, group of 1
+[657927.250] turn 114 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657927.250] turn 114 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657927.250] turn 114 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[657928.563] turn 114 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 6152604) of Franklin Roosevelt at 164,74, group of 1
+[657929.688] turn 114 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 6160797) of Franklin Roosevelt at 164,74, group of 1
+[657930.750] turn 114 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 6168990) of Franklin Roosevelt at 164,74, group of 1
+[657931.750] turn 114 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 6144411) of Franklin Roosevelt at 164,74, group of 1
+[658002.938] turn 115 wrong-domain AI fixed: USS Midway (Midway-class Carrier) (attack -> carrier sea, id 6250916) of Franklin Roosevelt at 163,73, group of 1
+[658005.500] turn 115 wrong-domain AI fixed: USS Kearsarge (Essex-class Carrier) (attack -> carrier sea, id 6209951) of Franklin Roosevelt at 163,73, group of 1
+[658007.438] turn 115 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 6275495) of Franklin Roosevelt at 164,74, group of 1
+[658008.500] turn 115 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 6283688) of Franklin Roosevelt at 164,74, group of 1
+[658009.625] turn 115 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 6291881) of Franklin Roosevelt at 164,74, group of 1
+[658010.688] turn 115 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 6259109) of Franklin Roosevelt at 164,74, group of 1
+[658012.813] turn 115 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 6267302) of Franklin Roosevelt at 164,74, group of 1
+[658015.063] turn 115 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658015.063] turn 115 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658015.063] turn 115 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658016.188] turn 115 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 6226337) of Franklin Roosevelt at 139,73, group of 1
+[658017.313] turn 115 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 6234530) of Franklin Roosevelt at 139,73, group of 1
+[658018.375] turn 115 wrong-domain AI fixed: SB2C Helldiver (attack -> carrier air, id 6242723) of Franklin Roosevelt at 139,73, group of 1
+[658019.438] turn 115 wrong-domain AI fixed: F4U Corsair (attack -> defense air, id 6218144) of Franklin Roosevelt at 139,73, group of 1
+[658020.563] turn 115 no progress: F4U Corsair (defense air, id 6218144) of Franklin Roosevelt at 139,73, group of 1, 4 AI updates this turn
+[658038.125] turn 115 no progress: Transport (assault sea, id 6996069) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658041.438] turn 115 no progress: Transport (assault sea, id 7061797) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658085.688] turn 116 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658085.688] turn 116 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658085.688] turn 116 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658111.375] turn 116 no progress: Transport (assault sea, id 7061797) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658117.188] turn 116 no progress: Transport (assault sea, id 6996069) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658153.188] turn 117 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658153.188] turn 117 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658153.188] turn 117 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658177.688] turn 117 no progress: Transport (assault sea, id 7061797) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658182.375] turn 117 no progress: Transport (assault sea, id 6996069) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658238.563] turn 118 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658238.563] turn 118 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658238.563] turn 118 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658251.938] turn 118 no progress: Transport (assault sea, id 7061797) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658255.500] turn 118 no progress: Transport (assault sea, id 6996069) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658314.688] turn 119 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658314.688] turn 119 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658314.688] turn 119 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658336.563] turn 119 no progress: Transport (assault sea, id 7061797) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658340.375] turn 119 no progress: Transport (assault sea, id 6996069) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[658393.563] turn 120 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658393.563] turn 120 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658393.563] turn 120 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658459.688] turn 121 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658459.688] turn 121 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658459.688] turn 121 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658488.250] turn 121 no progress: Flak (pillage, id 4128783) of Chiang Kai-shek at 34,72, group of 1, 5 AI updates this turn
+[658567.188] turn 122 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658567.188] turn 122 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658567.188] turn 122 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658602.563] turn 122 no progress: Flak (pillage, id 4128783) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[658671.500] turn 123 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658671.500] turn 123 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658671.500] turn 123 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658712.688] turn 123 no progress: Paratrooper '42 (attack, id 3563534) of Chiang Kai-shek at 34,72, group of 2, 5 AI updates this turn
+[658717.063] turn 123 no progress: Flak (pillage, id 4128783) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[658768.938] turn 124 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658768.938] turn 124 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658768.938] turn 124 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658804.938] turn 124 no progress: Flak (pillage, id 4128783) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[658845.688] turn 125 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658845.688] turn 125 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658845.688] turn 125 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658900.875] turn 126 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658900.875] turn 126 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658900.875] turn 126 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658979.375] turn 127 no progress: 232nd Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 852071) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658979.375] turn 127 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[658979.375] turn 127 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[659077.750] turn 128 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[659077.750] turn 128 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[659118.813] turn 128 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 5 AI updates this turn
+[659123.750] turn 128 no progress: Chinese Infantry '41 (attack, id 4284561) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659125.375] turn 128 no progress: Paratrooper '42 (attack, id 3563534) of Chiang Kai-shek at 34,72, group of 2, 5 AI updates this turn
+[659182.750] turn 129 no progress: 231st Marine Scout Bombing Sqdn. (SBD Dauntless) (carrier air, id 860264) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[659182.750] turn 129 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[659209.438] turn 129 no progress: Chinese Infantry '41 (attack, id 4382884) of Chiang Kai-shek at 34,72, group of 1, 5 AI updates this turn
+[659211.125] turn 129 no progress: Paratrooper '42 (attack, id 3563534) of Chiang Kai-shek at 34,72, group of 2, 5 AI updates this turn
+[659218.000] turn 129 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659274.938] turn 130 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[659300.313] turn 130 no progress: Paratrooper '42 (attack, id 3563534) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[659310.813] turn 130 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659374.750] turn 131 no progress: Scouting Squadron 6 (SBD Dauntless) (carrier air, id 884843) of Franklin Roosevelt at 125,63, group of 1, 4 AI updates this turn
+[659423.750] turn 131 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659535.500] turn 132 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659642.375] turn 133 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659753.750] turn 134 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659868.938] turn 135 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659974.438] turn 136 no progress: Flak (pillage, id 4350063) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[659980.563] turn 136 no progress: Chinese Infantry '41 (attack, id 4546639) of Chiang Kai-shek at 34,72, group of 1, 4 AI updates this turn
+[660090.563] turn 137 no progress: Cavalry (pillage, id 4735058) of Chiang Kai-shek at 34,72, group of 1, 5 AI updates this turn
+[660096.875] turn 137 no progress: Chinese Infantry '41 (attack, id 4694124) of Chiang Kai-shek at 34,72, group of 1, 5 AI updates this turn
+[660101.125] turn 137 no progress: Paratrooper '42 (pillage, id 4137031) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[660237.188] turn 138 no progress: Paratrooper '42 (pillage, id 4137031) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[660248.063] turn 138 no progress: Chinese Infantry '41 (attack, id 4718694) of Chiang Kai-shek at 34,72, group of 1, 6 AI updates this turn
+[660250.188] turn 138 no progress: Paratrooper '42 (attack, id 3563534) of Chiang Kai-shek at 34,72, group of 2, 5 AI updates this turn
+[660354.875] turn 139 no progress: Paratrooper '42 (pillage, id 4137031) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[660361.438] turn 139 no progress: Paratrooper '42 (attack, id 3563534) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[660478.875] turn 140 no progress: Paratrooper '42 (pillage, id 4137031) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[660605.563] turn 141 no progress: Transport (assault sea, id 6996069) of Winston Churchill at 69,30, group of 1, 4 AI updates this turn
+[660615.563] turn 141 no progress: Paratrooper '42 (pillage, id 4137031) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[660707.875] turn 142 no progress: Transport (assault sea, id 8397246) of Winston Churchill at 69,30, group of 2, 4 AI updates this turn
+[660739.000] turn 142 no progress: Cavalry (attack, id 4907141) of Chiang Kai-shek at 34,72, group of 2, 6 AI updates this turn
+[660748.375] turn 142 no progress: Paratrooper '42 (pillage, id 4137031) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn
+[660849.813] turn 143 no progress: Transport (assault sea, id 8397246) of Winston Churchill at 69,30, group of 2, 4 AI updates this turn
+[660870.000] turn 143 no progress: Paratrooper '42 (pillage, id 4137031) of Chiang Kai-shek at 34,72, group of 2, 4 AI updates this turn

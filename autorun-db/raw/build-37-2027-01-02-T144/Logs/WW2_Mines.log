@@ -1,0 +1,130 @@
+[655910.438] turn 30 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 9,47 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[655910.438] turn 30 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 9,47 waters player 2 ENGLAND | health cost 10 | health now 89 of 100
+[655933.563] turn 32 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 12,51 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[655933.563] turn 32 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 12,51 waters player 2 ENGLAND | health cost 10 | health now 79 of 100
+[655936.750] turn 32 hit player 2 ENGLAND: UNIT_QUEEN_ELIZABETH "HMS Revenge (Queen Elizabeth-class Battleship)" at 12,51 waters player 2 ENGLAND | damage 10 | health 68 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[656108.875] turn 48 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 73,26 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[656108.875] turn 48 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 73,26 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[656115.938] turn 48 hit player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 12,51 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[656115.938] turn 48 hit player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 12,51 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[656116.063] turn 48 sweep player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 12,51 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[656124.063] turn 49 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 73,26 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[656124.063] turn 49 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 73,26 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[656131.438] turn 49 hit player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 9,47 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[656131.625] turn 49 sweep player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 9,47 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[656180.313] turn 52 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 14,59 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[656180.313] turn 52 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 14,59 waters player 2 ENGLAND | health cost 10 | health now 63 of 100
+[656253.500] turn 57 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 14,60 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[656253.500] turn 57 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 14,60 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[656298.625] turn 60 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 10,57 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[656298.625] turn 60 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 10,57 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[656359.250] turn 64 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 23,60 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[656359.250] turn 64 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 23,60 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[656375.188] turn 65 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 19,62 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[656375.188] turn 65 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 19,62 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[656395.750] turn 66 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 19,62 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[656395.750] turn 66 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Michel (Hilfskreuzer)" at 19,62 waters player 2 ENGLAND | health cost 10 | health now 70 of 100
+[656530.250] turn 73 hit player 2 ENGLAND: UNIT_QUEEN_ELIZABETH "HMS Queen Elizabeth (Queen Elizabeth-class Battleship)" at 23,60 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[656723.688] turn 83 lay player 0 JAPAN: UNIT_TRANSPORT "Transport" at 73,38 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[656723.688] turn 83 cost player 0 JAPAN: UNIT_TRANSPORT "Transport" at 73,38 waters player 2 ENGLAND | health cost 10 | health now 77 of 100
+[657264.500] turn 100 hit player 2 ENGLAND: UNIT_DESTROYER "11th Destroyer Flotilla (Destroyer I)" at 10,57 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[657264.688] turn 100 sweep player 2 ENGLAND: UNIT_DESTROYER "11th Destroyer Flotilla (Destroyer I)" at 10,57 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[657305.813] turn 101 hit player 2 ENGLAND: UNIT_DESTROYER "11th Destroyer Flotilla (Destroyer I)" at 14,59 waters player 2 ENGLAND | damage 10 | health 80 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[657306.000] turn 101 sweep player 2 ENGLAND: UNIT_DESTROYER "11th Destroyer Flotilla (Destroyer I)" at 14,59 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[657338.750] turn 102 lucky player 2 ENGLAND: UNIT_DESTROYER "11th Destroyer Flotilla (Destroyer I)" at 14,60 waters player 2 ENGLAND | damage 0 | health 80 of 100 | luck 20| laid by team 0: player 0 JAPAN
+[657338.938] turn 102 sweep player 2 ENGLAND: UNIT_DESTROYER "11th Destroyer Flotilla (Destroyer I)" at 14,60 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[657412.625] turn 104 hit player 2 ENGLAND: UNIT_DESTROYER "14th Destroyer Flotilla (Destroyer I)" at 19,62 waters player 2 ENGLAND | damage 10 | health 71 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[657412.750] turn 104 sweep player 2 ENGLAND: UNIT_DESTROYER "14th Destroyer Flotilla (Destroyer I)" at 19,62 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[658372.125] turn 119 lay player 9 FRANCE_VICHY: UNIT_TRANSPORT "Transport" at 33,47 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[658372.125] turn 119 cost player 9 FRANCE_VICHY: UNIT_TRANSPORT "Transport" at 33,47 waters player 0 JAPAN | health cost 10 | health now 90 of 100
+[659284.250] turn 130 hit player 2 ENGLAND: UNIT_DESTROYER_2 "36th Destroyer Flotilla (Destroyer II)" at 23,60 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[659284.438] turn 130 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "36th Destroyer Flotilla (Destroyer II)" at 23,60 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[659382.625] turn 131 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 43,36 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[659382.625] turn 131 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,46 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659382.875] turn 131 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 35,37 waters player 0 JAPAN | by aircraft | dropped 3 armed 1 | mines 0 -> 1
+[659382.875] turn 131 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,46 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659488.563] turn 132 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 51,67 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[659488.563] turn 132 cost player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 53,53 waters player 1 AMERICA | health cost 10 | health now 76 of 100
+[659490.688] turn 132 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 51,66 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[659490.688] turn 132 cost player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 72,58 waters player 1 AMERICA | health cost 10 | health now 90 of 100
+[659512.688] turn 132 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 43,35 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[659512.688] turn 132 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659512.938] turn 132 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 42,34 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[659512.938] turn 132 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 59,31 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659513.188] turn 132 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[659513.188] turn 132 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 22,62 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659513.438] turn 132 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 49,67 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[659513.438] turn 132 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,66 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659621.000] turn 133 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 43,34 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[659621.000] turn 133 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[659621.188] turn 133 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 54,48 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[659621.188] turn 133 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 74,36 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659621.500] turn 133 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 36,37 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[659621.500] turn 133 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,46 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659706.688] turn 134 lay player 1 AMERICA: UNIT_DEVASTATOR "TBD Devastator" at 48,60 waters player 0 JAPAN | by aircraft | dropped 2 armed 2 | mines 0 -> 2
+[659706.688] turn 134 cost player 1 AMERICA: UNIT_DEVASTATOR "TBD Devastator" at 49,55 waters player 1 AMERICA | health cost 10 | health now 90 of 100
+[659717.875] turn 134 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 42,36 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[659717.875] turn 134 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659830.875] turn 135 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 77,38 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[659830.875] turn 135 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 74,36 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659831.188] turn 135 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,50 waters player 8 KHMER | by aircraft | dropped 3 armed 1 | mines 0 -> 1
+[659831.188] turn 135 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,63 waters player 2 ENGLAND | health cost 10 | health now 76 of 100
+[659943.063] turn 136 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 41,34 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[659943.063] turn 136 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659943.313] turn 136 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 49,39 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[659943.313] turn 136 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 74,36 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[659943.563] turn 136 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,36 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[659943.563] turn 136 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 59,31 waters player 2 ENGLAND | health cost 10 | health now 72 of 100
+[660044.375] turn 137 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 50,67 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[660044.375] turn 137 cost player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 53,53 waters player 1 AMERICA | health cost 10 | health now 72 of 100
+[660044.563] turn 137 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 51,65 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[660044.563] turn 137 cost player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 72,58 waters player 1 AMERICA | health cost 10 | health now 90 of 100
+[660054.500] turn 137 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,37 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[660054.500] turn 137 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660054.750] turn 137 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,34 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660054.750] turn 137 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 74,36 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[660054.938] turn 137 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 78,39 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[660054.938] turn 137 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 74,36 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660131.063] turn 137 lay player 9 FRANCE_VICHY: UNIT_TOUCAN "AAC.1 Toucan" at 27,51 waters player 8 KHMER | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[660131.063] turn 137 cost player 9 FRANCE_VICHY: UNIT_TOUCAN "AAC.1 Toucan" at 35,62 waters player 9 FRANCE_VICHY | health cost 10 | health now 90 of 100
+[660171.250] turn 138 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 78,37 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[660171.250] turn 138 cost player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 87,34 waters player 1 AMERICA | health cost 10 | health now 90 of 100
+[660171.438] turn 138 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 64,75 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[660171.438] turn 138 cost player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 72,58 waters player 1 AMERICA | health cost 10 | health now 80 of 100
+[660190.875] turn 138 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,35 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660190.875] turn 138 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[660191.063] turn 138 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 49,38 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660191.063] turn 138 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660191.313] turn 138 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 47,37 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[660191.313] turn 138 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660191.563] turn 138 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 57,38 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[660191.563] turn 138 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 74,36 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[660307.188] turn 139 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 69,82 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[660307.188] turn 139 cost player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 72,58 waters player 1 AMERICA | health cost 10 | health now 70 of 100
+[660320.438] turn 139 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,49 waters player 8 KHMER | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[660320.438] turn 139 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,63 waters player 2 ENGLAND | health cost 10 | health now 74 of 100
+[660443.938] turn 140 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,49 waters player 8 KHMER | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[660443.938] turn 140 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,46 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660492.188] turn 140 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,49 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[660542.875] turn 141 lay player 1 AMERICA: UNIT_DEVASTATOR "TBD Devastator" at 48,59 waters player 0 JAPAN | by aircraft | dropped 2 armed 2 | mines 0 -> 2
+[660542.875] turn 141 cost player 1 AMERICA: UNIT_DEVASTATOR "TBD Devastator" at 49,55 waters player 1 AMERICA | health cost 10 | health now 78 of 100
+[660585.875] turn 141 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 48,37 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660585.875] turn 141 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660586.125] turn 141 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 49,37 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660586.125] turn 141 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 59,31 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660586.375] turn 141 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 47,39 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660586.375] turn 141 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,46 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[660674.063] turn 142 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 67,77 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[660674.063] turn 142 cost player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 72,58 waters player 1 AMERICA | health cost 10 | health now 90 of 100
+[660697.375] turn 142 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 79,38 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[660697.375] turn 142 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 74,36 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660697.625] turn 142 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 53,32 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660697.625] turn 142 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 59,31 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[660819.563] turn 143 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 65,82 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[660819.563] turn 143 cost player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 72,58 waters player 1 AMERICA | health cost 10 | health now 90 of 100
+[660834.125] turn 143 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,32 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660834.125] turn 143 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 51,25 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[660834.313] turn 143 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 77,39 waters player 0 JAPAN | by aircraft | dropped 3 armed 1 | mines 0 -> 1
+[660834.313] turn 143 cost player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 74,36 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[660834.563] turn 143 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 52,34 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[660834.563] turn 143 cost player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 59,31 waters player 2 ENGLAND | health cost 10 | health now 70 of 100
