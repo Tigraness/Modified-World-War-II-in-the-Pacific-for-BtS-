@@ -8,9 +8,17 @@ for Duet for cloud build 37 and wave goodbye for tonight."
 - **Older saves do not load. Every check below needs a new game** (new unit, building and company types).
 - Map: 198 cities (Papeete and Launceston are new). `main` was left alone.
 - Full description of every rule: `Complete List of New Features.txt`. Game results: branch `autorun-db`, `RESULTS.md` and
-  `builds/build-36.md` (14 games).
+  `builds/build-36.md` (16 games; the last two are there only once `autorun-db` is pushed).
 
-## Merged last, and played by nobody
+## Added after the first push (9697fba7)
+- The scoreboard fix: the mod's main screen and technology screen are loaded at last, the bar takes clicks and is see-through, and the
+  Western Allies have a summed line (4e007681, 649f1c28, 3803016b).
+- The Corporation Advisor with all eight companies (64eb96d3). Papeete's Bank and the Cow in Tasmania (086d28f9).
+- The bank and Rice redesign (b96f0e1b, 9d3d2df9, 9266e0ea), then Silver and the Gold for Rice rate (9f2cf97a).
+- **Played by nobody:** Silver for the bank and France's Gold for Rice rate. The see-through bar was never confirmed on screen.
+  The bank and Rice redesign ran in one computer game (T22 to T115, no Python errors), but Tigran has not played it.
+
+## Merged last, and not confirmed by Tigran
 Compiled, text and XML checks passed, installed on his PC on 1 Jan. None of this was seen in the game.
 
 | Commit | What | Look at first |
@@ -23,7 +31,7 @@ Compiled, text and XML checks passed, installed on his PC on 1 Jan. None of this
 | e01a9e6a | German raiders as disguised cruisers, HMAS Sydney, Landing Ship | Kormoran 40,18 and Sydney 41,17; odds about 76%; WW2_Raiders.log; a sunk computer raider comes back in TOKYO, a human one does not; Transport and Landing Ship have swapped looks |
 | a47e5848 | Tahiti (Papeete, Makatea), northern Tasmania, Sparrow Force | both cities work their sea resource; Commonwealth gets Makatea's phosphate; mines can be laid in Bass Strait; Koepang keeps Sparrow Force; Papeete turns French at Bright Moon |
 | 086d28f9 | Papeete: Bank instead of Barracks; a Cow without a Pasture at (72,0) in Tasmania | new game only; the Bank is in the Papeete city screen, the Cow west of Launceston |
-| 74ceb4c2 | Banque de l'Indochine, headquarters in Saigon | eight company symbols fit in the city screen; hover shows +0.50 gold and +0.25 commerce for each gold, rice and rubber; size of the building in Saigon |
+| 74ceb4c2 | Banque de l'Indochine, headquarters in Saigon | eight company symbols fit in the city screen; what it uses and pays was changed by b96f0e1b and 9f2cf97a below; size of the building in Saigon |
 | 64eb96d3 | Corporation Advisor: eight companies, oldest first, with founding years | first column Vickers-Armstrongs 1828, last Minsheng 1925, nothing overlaps; pointing at a symbol names that company; the French executive Edouard Hentsch stands in Saigon from the start |
 | 649f1c28 | The bar can be clicked; Western Allies line in the scoreboard | each click on red or blue, or on a word, moves the map to that side's next victory city (if not, read the "WW2 bar click" lines in PythonDbg.log); America, the Commonwealth and the Netherlands are indented under their sum |
 | 3803016b | The red and blue of the bar are see-through, at 0.6 | the map shows through both colors and the words stay readable; change BAR_ALPHA in WW2ScoreBar.py if not |
@@ -48,7 +56,13 @@ The autoruns ran without errors with most of it in, but that does not prove thes
 - Seen in logs only: CALCUTTA went to India on T159 in two games; the Allies won the Myitkyina quest once; the surrender rule and
   Japan's refusal both worked.
 
-## What the 14 games say (none has the nine commits above)
+## The two games of 1 Jan
+- Japan surrendered T119 (a71ebe2a, before the bank and Rice rules) and T115 (338913a3, with them).
+- With the new rules Japan made 11% less production on average from T22 to T60, then about the same from T62 to T112, with 6% more
+  population and 10% more commerce. One game each, so this may be chance.
+- Midway stayed American in both: now 0 of 16 for Japan.
+
+## What the 14 games before them say (none has the nine commits of 1 Jan)
 - All 8 normal games of 29 to 31 Dec ended in a Japanese surrender, T114 to T134. One of them (T114) ran while a single bomb was enough.
 - **Midway: Japan took it in 0 of 14.** His target is that America holds it in about 60%. This is the clearest balance problem.
 - Mao has never won the civil war: wiped out in 2 of the 4 games played on after the surrender. Chiang won one (T173).
@@ -63,6 +77,11 @@ The autoruns ran without errors with most of it in, but that does not prove thes
 - Richelieu sits idle under France.
 - Six Fort pairs on the map are closer than the new spacing rule. They stay; the rule is for new Forts.
 - Not investigated: a game crash dump of 23 Dec (0xc0000005 at 0x79365e, in the game's own exe).
+
+## Open questions
+- Do clicks on the bar move the map now? 649f1c28 should fix it; nobody has confirmed it. If not, read "WW2 bar click" in PythonDbg.log.
+- BANGKOK's branch of the bank is closed while Thailand has Police State. Nobody has decided whether it should work.
+- Is Japan's slower start wanted? It lost the extra food on tiles with 3 food and gets health from Rice instead.
 
 ## Waiting for Tigran
 - Free Drill I for Hirohito's ships: waits for his "go".
