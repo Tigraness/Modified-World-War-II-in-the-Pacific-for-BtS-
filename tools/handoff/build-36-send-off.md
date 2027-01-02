@@ -3,7 +3,7 @@
 Build 36 is closed and frozen. Tigran, 1 Jan 2027: "This will be the last build 36 feature. Push everything, create send off note
 for Duet for cloud build 37 and wave goodbye for tonight."
 
-- Branch `build-36`. Top commit: this note's own commit, right after 64eb96d3 (the last commit with code). Start `build-37` from it.
+- Branch `build-36`. Top commit: this note's own commit, right after 649f1c28 (the last commit with code). Start `build-37` from it.
 - DLL in the build: sha1 0bdec3ddc979780df14d1af9f05e9a944bc71c0e, 5681152 bytes, compiled on Tigran's PC (0 errors, 0 warnings).
 - **Older saves do not load. Every check below needs a new game** (new unit, building and company types).
 - Map: 198 cities (Papeete and Launceston are new). `main` was left alone.
@@ -22,8 +22,10 @@ Compiled, text and XML checks passed, installed on his PC on 1 Jan. None of this
 | bd3150ad | Great Vietnamese Famine; pay 4000 (Bengal) or 2000 (Vietnam) gold to avert a famine | human Britain from turn 54 with Japan in RANGOON and Mandalay, human Japan on turn 90: two choices, the second gray without the gold; PythonDbg.log "Vietnamese famine", and "health +" when it ends |
 | e01a9e6a | German raiders as disguised cruisers, HMAS Sydney, Landing Ship | Kormoran 40,18 and Sydney 41,17; odds about 76%; WW2_Raiders.log; a sunk computer raider comes back in TOKYO, a human one does not; Transport and Landing Ship have swapped looks |
 | a47e5848 | Tahiti (Papeete, Makatea), northern Tasmania, Sparrow Force | both cities work their sea resource; Commonwealth gets Makatea's phosphate; mines can be laid in Bass Strait; Koepang keeps Sparrow Force; Papeete turns French at Bright Moon |
+| 086d28f9 | Papeete: Bank instead of Barracks; a Cow without a Pasture at (72,0) in Tasmania | new game only; the Bank is in the Papeete city screen, the Cow west of Launceston |
 | 74ceb4c2 | Banque de l'Indochine, headquarters in Saigon | eight company symbols fit in the city screen; hover shows +0.50 gold and +0.25 commerce for each gold, rice and rubber; size of the building in Saigon |
 | 64eb96d3 | Corporation Advisor: eight companies, oldest first, with founding years | first column Vickers-Armstrongs 1828, last Minsheng 1925, nothing overlaps; pointing at a symbol names that company; the French executive Edouard Hentsch stands in Saigon from the start |
+| 649f1c28 | The bar can be clicked; Western Allies line in the scoreboard | each click on red or blue, or on a word, moves the map to that side's next victory city (if not, read the "WW2 bar click" lines in PythonDbg.log); America, the Commonwealth and the Netherlands are indented under their sum |
 | 708cea62 | Phosphate replaces Marble | farms need it (gray button with "Requires Phosphate" for Communist China); Granary asks for it, Monument asks for nothing |
 
 ## Earlier build 36 work nobody has confirmed in the game
