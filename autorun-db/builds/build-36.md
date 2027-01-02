@@ -71,3 +71,21 @@ Eleven more full games, all started as new games. Versions changed between them,
 - The Myitkyina quest went to the Allies for the first time in game 30 Dec 1845.
 - CALCUTTA went to India on T159 in both games that got that far.
 - Not in any game: the last nine features (f82bb12f and the nine commits before it), installed 1 Jan 2027.
+
+## Games 15 and 16 (1 Jan 2027)
+Two normal new games: before and after the new bank and Rice rules. One game each with different seeds, so small gaps may be chance.
+
+| | 2227, a71ebe2a (before) | 2352, 338913a3 (after) |
+|---|---|---|
+| End | surrender T119, 14:6 | surrender T115, 15:5 |
+| Japan T22 to T60: population, production, commerce | 497, 1454, 1679 | 480, 1296, 1788 |
+| Japan T62 to T112: population, production, commerce | 617, 1858, 2055 | 653, 1846, 2266 |
+| Japan units, same spans | 497, 529 | 453, 480 |
+| America production on T32, T42, T52 | 628, 809, 934 | 621, 773, 859 |
+| America production, average T62 to T112 | 1195 | 1264 |
+
+- Rice log (after game only): Japan had 10 copies T22, 21 T32 to T72, 19 T102, 11 T104, 17 T112. France supplied 7 to 9 of them
+  from T32 to T103: eight deals for nothing, one for Gold, one for Dye. War between France and Japan on T104 ended them all.
+- TOKYO was sick on 7 turns. T104 made six cities sick for one turn. Mandalay and Myitkyina were sick longer.
+- The famine ran T90 to T105. Hanoi fell from size 15 to 9.
+- No Python errors. Not in either game: silver for the bank and the Gold for Rice swap (9f2cf97a).

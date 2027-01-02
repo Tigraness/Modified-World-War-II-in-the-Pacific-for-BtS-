@@ -407,6 +407,7 @@ FISH,70,111,COAST,FISHING_BOATS,Okhotsk,USSR,1
 SILVER,71,12,PLAINS,MINE,Broken Hill,Commonwealth,1
 FISH,71,31,COAST,,Horn Island,Commonwealth,2
 CLAM,71,89,COAST,FISHING_BOATS,Kushiro,Japan,2
+COW,72,0,GRASS,,Launceston,Commonwealth,1
 FISH,72,3,COAST,FISHING_BOATS,Melbourne,Commonwealth,2
 GOLD,72,8,GRASS,MINE,Melbourne,Commonwealth,3
 RUBBER,72,35,GRASS,PLANTATION,PORT MORESBY,Commonwealth,2
