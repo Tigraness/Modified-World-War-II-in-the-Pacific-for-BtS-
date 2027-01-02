@@ -1317,6 +1317,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		WW2Map1946.movePalace(iIndia)
 
 		# 2. Foreign units on Indian land
+		# build 37: Gurkha battalions of the 2nd, 6th, 7th and 10th Gurkha Rifles stay with their owner and leave India like any
+		# foreign unit (1947 Tripartite Agreement: those four regiments went to the British Army, the others to the Indian Army)
+		import CvRandomEventInterface
 		lMove = []
 		for iPlot in range(pMap.numPlots()):
 			pPlot = pMap.plotByIndex(iPlot)
@@ -1326,7 +1329,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				pUnit = pPlot.getUnit(i)
 				if pUnit.getOwner() == iIndia or pUnit.isCargo():
 					continue
-				if pUnit.getUnitType() not in lIndianInfantry:
+				if pUnit.getUnitType() not in lIndianInfantry or CvRandomEventInterface.ww2GurkhaStaysBritish(pUnit):
 					lMove.append(pUnit)
 		iJoined = self.ww2IndianUnitsJoin(iIndia, lIndianInfantry)
 		for pUnit in lMove:
@@ -1347,7 +1350,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'''Build 36 (Tigran, 29 Dec 2026): "make ANY Indian infantry units or fast worker unitchanging flag on Indian independence".
 		Every one of them on the map joins India, whoever has it, aboard ships too. On India's land it stays where it is, from anywhere
 		else it comes home to the nearest Indian city. A city that loses its last defender this way gets one infantry unit of its
-		own nation, or a war that is still going on would find it empty. Returns how many joined.'''
+		own nation, or a war that is still going on would find it empty. Returns how many joined.
+		Build 37 (Tigran, 2 Jan 2027): the Gurkha battalions of the 1st, 3rd, 4th, 5th, 8th and 9th Gurkha Rifles join India with the
+		rest; those of the 2nd, 6th, 7th and 10th stay where they are (1947 Tripartite Agreement).'''
+		import CvRandomEventInterface
 		pIndia = gc.getPlayer(iIndia)
 		lHome = []
 		(pCity, iter) = pIndia.firstCity(False)
@@ -1362,7 +1368,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				continue
 			(pUnit, iter) = gc.getPlayer(iPlayer).firstUnit(False)
 			while pUnit:
-				if pUnit.getUnitType() in lTypes and not pUnit.isDead():
+				if pUnit.getUnitType() in lTypes and not pUnit.isDead() and not CvRandomEventInterface.ww2GurkhaStaysBritish(pUnit):
 					lJoin.append(pUnit)
 				(pUnit, iter) = gc.getPlayer(iPlayer).nextUnit(iter, False)
 		lLeft = []
@@ -1392,7 +1398,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			bHeld = False
 			for i in range(pPlot.getNumUnits()):
 				pUnit = pPlot.getUnit(i)
-				if pUnit.getUnitType() not in lTypes and not pUnit.isDead() and not pUnit.isCargo() and pUnit.getTeam() == pPlot.getTeam() and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND and pUnit.canFight() and pUnit.canDefend(pPlot):
+				if (pUnit.getUnitType() not in lTypes or CvRandomEventInterface.ww2GurkhaStaysBritish(pUnit)) and not pUnit.isDead() and not pUnit.isCargo() and pUnit.getTeam() == pPlot.getTeam() and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND and pUnit.canFight() and pUnit.canDefend(pPlot):
 					bHeld = True
 			iGuard = WW2CityClaims.ww2BestInfantry(iOwner)
 			if not bHeld and iGuard >= 0:
