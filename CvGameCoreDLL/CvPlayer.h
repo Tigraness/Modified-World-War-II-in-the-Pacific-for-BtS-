@@ -738,6 +738,7 @@ public:
 
 	int getBonusExport(BonusTypes eIndex) const;																											// Exposed to Python
 	void changeBonusExport(BonusTypes eIndex, int iChange);
+	void updateWW2FoodTrade();	// build 37: which cities pay for grain traded away
 
 	int getBonusImport(BonusTypes eIndex) const;																											// Exposed to Python
 	void changeBonusImport(BonusTypes eIndex, int iChange);

@@ -8790,6 +8790,13 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			szBuffer.append(NEWLINE);
 		}
 
+		iHealth = city.getWW2FoodTradeUnhealth(); // build 37
+		if (iHealth > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_WW2_HEALTH_FROM_TRADED_FOOD", iHealth));
+			szBuffer.append(NEWLINE);
+		}
+
 		iHealth = -(city.totalBadBuildingHealth());
 		if (iHealth > 0)
 		{

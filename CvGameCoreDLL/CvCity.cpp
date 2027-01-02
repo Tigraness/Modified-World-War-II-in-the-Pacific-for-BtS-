@@ -409,6 +409,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iWW2PowRushTurn = -1;
 	m_iWW2LandmassFreeBonus = 0;
 	m_iWW2TradeHammerCarry = 0;
+	m_iWW2FoodTradeUnhealth = 0;
 	m_bWW2ConquestResistance = false;
 	m_bWW2FreeBuildingOwed = false;
 	m_iConscriptAngerTimer = 0;
@@ -4893,6 +4894,12 @@ int CvCity::badHealth(bool bNoAngry, int iExtra) const
 	}
 
 	iHealth = getBonusBadHealth();
+	if (iHealth < 0)
+	{
+		iTotalHealth += iHealth;
+	}
+
+	iHealth = -getWW2FoodTradeUnhealth(); // build 37: grain traded away
 	if (iHealth < 0)
 	{
 		iTotalHealth += iHealth;
@@ -12936,13 +12943,17 @@ void CvCity::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iWW2TradeHammerCarry);
 	}
+	if (uiFlag >= 6)
+	{
+		pStream->Read(&m_iWW2FoodTradeUnhealth);
+	}
 }
 
 void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=5;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30); 3: Oil kept on this landmass (build 35); 4: resisting since conquest (build 36); 5: trade hammer carry (build 37 patches)
+	uint uiFlag=6;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30); 3: Oil kept on this landmass (build 35); 4: resisting since conquest (build 36); 5: trade hammer carry (build 37 patches); 6: traded food (build 37)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -13164,6 +13175,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_bWW2ConquestResistance);
 	pStream->Write(m_bWW2FreeBuildingOwed);
 	pStream->Write(m_iWW2TradeHammerCarry);
+	pStream->Write(m_iWW2FoodTradeUnhealth);
 }
 
 

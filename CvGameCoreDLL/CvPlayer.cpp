@@ -1,6 +1,7 @@
 // player.cpp
 
 #include "CvGameCoreDLL.h"
+#include <algorithm> // build 37: std::sort in updateWW2FoodTrade
 #include "CvGlobals.h"
 #include "CvArea.h"
 #include "CvGameAI.h"
@@ -2621,6 +2622,8 @@ void CvPlayer::doTurn()
 
 	FAssertMsg(isAlive(), "isAlive is expected to be true");
 	FAssertMsg(!hasBusyUnit() || GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS)  || GC.getGameINLINE().isSimultaneousTeamTurns(), "End of turn with busy units in a sequential-turn game");
+
+	updateWW2FoodTrade(); // build 37: tiles may have been pillaged, improved or lost since last turn
 
 	// WWII in the Pacific+ (Tigranes, build 36): the threshold for extra yield is kept in saves. Imperialistic lost its extra food,
 	// so a running game compares it with the traits once a turn; plots are only worked out again when it differs
@@ -11765,6 +11768,116 @@ void CvPlayer::changeBonusExport(BonusTypes eIndex, int iChange)
 		if (pCapitalCity != NULL)
 		{
 			pCapitalCity->plot()->updatePlotGroupBonus(true);
+		}
+		updateWW2FoodTrade(); // build 37: a grain deal began or ended
+	}
+}
+
+
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "Each time a Cereal resource is being traded/Gifted the city that
+// was working (or producing with BIC) THAT copy of the resource, gets unhealthy face with new Explanation: 'You traded away our
+// food!'"; "HQ produces rice just like brunches"; "Override"). The game keeps no record of which copy a deal gives: it counts copies
+// per nation (exports, imports). So each grain resource this nation exports (Corn, Rice, Wheat: BONUSCLASS_GRAIN) is charged to its
+// own copies, city by city: a city's copies are the tiles with that resource it claims (its own working city) with an improvement
+// that trades it and the tech for it, plus one if its Banque de l'Indochine branch or headquarters ships Rice (getFreeBonus). The
+// city with the most copies pays first, one face a copy, up to its own count, then the next; ties go to the older city. A copy that
+// no city holds (a Fort outside every city) costs nobody. Worked out again when an export starts or ends and at this nation's turn
+// start (pillage, new farms, lost cities), never from the interface, so every computer in a network game gets the same. Cost: for
+// each grain the nation exports, one look at its cities' 21 tiles; nothing at all when it exports none. The result is saved.
+void CvPlayer::updateWW2FoodTrade()
+{
+	static int s_aiGrain[8];
+	static int s_iNumGrain = -1;
+	if (s_iNumGrain < 0)
+	{
+		s_iNumGrain = 0;
+		const int iGrainClass = GC.getInfoTypeForString("BONUSCLASS_GRAIN", true);
+		for (int iB = 0; iB < GC.getNumBonusInfos() && s_iNumGrain < 8; iB++)
+		{
+			if (iGrainClass >= 0 && GC.getBonusInfo((BonusTypes)iB).getBonusClassType() == iGrainClass)
+			{
+				s_aiGrain[s_iNumGrain++] = iB;
+			}
+		}
+	}
+
+	std::vector<CvCity*> apCities;
+	int iLoop;
+	bool bAny = false;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		apCities.push_back(pLoopCity);
+		if (pLoopCity->getWW2FoodTradeUnhealth() != 0)
+		{
+			bAny = true;
+		}
+	}
+	bool bExports = false;
+	for (int iG = 0; iG < s_iNumGrain; iG++)
+	{
+		if (getBonusExport((BonusTypes)s_aiGrain[iG]) > 0)
+		{
+			bExports = true;
+		}
+	}
+	if (!bExports && !bAny)
+	{
+		return;
+	}
+
+	std::vector<int> aiNew(apCities.size(), 0);
+	for (int iG = 0; iG < s_iNumGrain && bExports; iG++)
+	{
+		const BonusTypes eBonus = (BonusTypes)s_aiGrain[iG];
+		int iLeft = getBonusExport(eBonus);
+		if (iLeft <= 0)
+		{
+			continue;
+		}
+		const bool bTech = GET_TEAM(getTeam()).isHasTech((TechTypes)GC.getBonusInfo(eBonus).getTechCityTrade());
+		std::vector< std::pair<int, int> > aCopies; // (- copies, index): most first, then the older city
+		for (int iC = 0; iC < (int)apCities.size(); iC++)
+		{
+			CvCity* pCity = apCities[iC];
+			int iCopies = pCity->getFreeBonus(eBonus);
+			if (bTech)
+			{
+				for (int iP = 0; iP < NUM_CITY_PLOTS; iP++)
+				{
+					CvPlot* pPlot = pCity->getCityIndexPlot(iP);
+					if (pPlot != NULL && pPlot->getOwnerINLINE() == getID() && pPlot->getWorkingCity() == pCity
+						&& pPlot->getNonObsoleteBonusType(getTeam()) == eBonus
+						&& (pPlot->isCity() || (pPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pPlot->getImprovementType()).isImprovementBonusTrade(eBonus))))
+					{
+						iCopies++;
+					}
+				}
+			}
+			if (iCopies > 0)
+			{
+				aCopies.push_back(std::make_pair(-iCopies, iC));
+			}
+		}
+		std::sort(aCopies.begin(), aCopies.end());
+		for (int iK = 0; iK < (int)aCopies.size() && iLeft > 0; iK++)
+		{
+			const int iTake = std::min(-aCopies[iK].first, iLeft);
+			aiNew[aCopies[iK].second] += iTake;
+			iLeft -= iTake;
+		}
+	}
+
+	for (int iC = 0; iC < (int)apCities.size(); iC++)
+	{
+		CvCity* pCity = apCities[iC];
+		if (pCity->getWW2FoodTradeUnhealth() != aiNew[iC])
+		{
+			pCity->setWW2FoodTradeUnhealth(aiNew[iC]);
+			pCity->AI_setAssignWorkDirty(true);
+			if (isHuman() && getID() == GC.getGameINLINE().getActivePlayer())
+			{
+				pCity->setInfoDirty(true);
+			}
 		}
 	}
 }

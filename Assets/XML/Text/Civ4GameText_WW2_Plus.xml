@@ -3816,6 +3816,14 @@
 		<Spanish>+%d1[ICON_HEALTHY] from Rice (Imperialistic)</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_HEALTH_FROM_TRADED_FOOD</Tag>
+		<English>+%d1[ICON_UNHEALTHY]: You traded away our food!</English>
+		<French>+%d1[ICON_UNHEALTHY]: You traded away our food!</French>
+		<German>+%d1[ICON_UNHEALTHY]: You traded away our food!</German>
+		<Italian>+%d1[ICON_UNHEALTHY]: You traded away our food!</Italian>
+		<Spanish>+%d1[ICON_UNHEALTHY]: You traded away our food!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_TRAIT_RICE_HEALTH</Tag>
 		<English>[NEWLINE][ICON_BULLET]+%d1[ICON_HEALTHY] in every connected city for each Rice</English>
 		<French>[NEWLINE][ICON_BULLET]+%d1[ICON_HEALTHY] in every connected city for each Rice</French>

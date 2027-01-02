@@ -625,6 +625,8 @@ public:
 	int calculateTradeProfit(CvCity* pCity) const;															// Exposed to Python
 	int calculateTradeYield(YieldTypes eIndex, int iTradeProfit) const;					// Exposed to Python
 	int getWW2TradeHammerCarry() const;	// build 37 patches: State Capitalism hammer hundredths carried to the next turn
+	int getWW2FoodTradeUnhealth() const { return m_iWW2FoodTradeUnhealth; }	// build 37: "You traded away our food!" (CvPlayer::updateWW2FoodTrade)
+	void setWW2FoodTradeUnhealth(int iNewValue) { m_iWW2FoodTradeUnhealth = iNewValue; }
 	int getWW2TradeHammersTimes100() const;	// build 37 patches: this turn's trade route hammers in hundredths, before the carry
 	void doWW2TradeHammerCarry();
 	void setTradeYield(YieldTypes eIndex, int iNewValue);
@@ -1022,6 +1024,7 @@ protected:
 	bool m_bWW2FreeBuildingOwed;	// build 36: the owner has not picked the free building yet
 	int m_iWW2LandmassFreeBonus;	// build 35: Oil from a Synthetic Oil Plant here, for this landmass only
 	int m_iWW2TradeHammerCarry;	// build 37 patches: hundredths of a trade route hammer carried to the next turn (0-99)
+	int m_iWW2FoodTradeUnhealth;	// build 37: unhealthy faces for grain traded away from this city's own copies (saved, flag 6)
 	int m_iConscriptAngerTimer;
 	int m_iDefyResolutionAngerTimer;
 	int m_iHappinessTimer;
