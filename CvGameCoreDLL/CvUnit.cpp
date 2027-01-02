@@ -2153,32 +2153,20 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 // class, when that class is at its limit for the winner, or when the winner has no capital. One roll, made only after
 // these checks. Both sides get a message; Logs/WW2_Absorb.log has one line each time. The computer needs nothing new.
 // Cost: a few compares after a won fight; a unit is created only on a successful roll.
-// Build 37 patches (Tigran, 2 Jan 2027: "Capturing enemy units will become generic ability to any Chinese Infantry"): every
-// Chinese Infantry unit absorbs, the '41 (UNIT_CHINESE_INFANTRY) and the '43 (UNIT_CHINESE_INFANTRY_2) as well as the '45,
-// with the same chance and rules, in the war with Japan too. Cost: two more compares.
 static void doWW2AbsorbDefeated(CvUnit* pWinner, CvUnit* pLoser)
 {
 	static int s_iAbsorber = -2;
-	static int s_iAbsorber41 = -2;
-	static int s_iAbsorber43 = -2;
 	static int s_iPeople = -2;
 	static int s_iKMT = -2;
 	static int s_iCCP = -2;
 	if (s_iAbsorber == -2)
 	{
 		s_iAbsorber = GC.getInfoTypeForString("UNIT_CHINESE_INFANTRY_3", true);
-		s_iAbsorber41 = GC.getInfoTypeForString("UNIT_CHINESE_INFANTRY", true);
-		s_iAbsorber43 = GC.getInfoTypeForString("UNIT_CHINESE_INFANTRY_2", true);
 		s_iPeople = GC.getInfoTypeForString("SPECIALUNIT_PEOPLE", true);
 		s_iKMT = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
 		s_iCCP = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
 	}
-	if (pWinner == NULL || pLoser == NULL || pWinner->isDead())
-	{
-		return;
-	}
-	int iWinnerType = (int)pWinner->getUnitType();
-	if (iWinnerType < 0 || (iWinnerType != s_iAbsorber && iWinnerType != s_iAbsorber41 && iWinnerType != s_iAbsorber43))
+	if (pWinner == NULL || pLoser == NULL || s_iAbsorber < 0 || (int)pWinner->getUnitType() != s_iAbsorber || pWinner->isDead())
 	{
 		return;
 	}
@@ -2520,7 +2508,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(pDefender, this);
-			doWW2AbsorbDefeated(pDefender, this); // build 37: Chinese Infantry may absorb the beaten attacker
+			doWW2AbsorbDefeated(pDefender, this); // build 37: Chinese Infantry '45 may absorb the beaten attacker
 		}
 		else if (pDefender->isDead())
 		{
@@ -2551,7 +2539,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(this, pDefender);
-			doWW2AbsorbDefeated(this, pDefender); // build 37: Chinese Infantry may absorb the beaten defender
+			doWW2AbsorbDefeated(this, pDefender); // build 37: Chinese Infantry '45 may absorb the beaten defender
 
 			bool bAdvance = false;
 

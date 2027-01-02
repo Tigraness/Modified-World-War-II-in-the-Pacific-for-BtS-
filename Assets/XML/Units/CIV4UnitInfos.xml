@@ -3881,7 +3881,6 @@
 			<Description>Chinese Infantry '41</Description>
 			<Civilopedia>TXT_KEY_UNIT_CHINESE_INFANTRY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_CHINESE_INFANTRY_3_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -5077,7 +5076,6 @@
 			<Description>Chinese Infantry '43</Description>
 			<Civilopedia>TXT_KEY_UNIT_CHINESE_INFANTRY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_CHINESE_INFANTRY_3_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
