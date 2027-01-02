@@ -22,7 +22,7 @@ Compiled, text and XML checks passed, installed on his PC on 1 Jan. None of this
 | bd3150ad | Great Vietnamese Famine; pay 4000 (Bengal) or 2000 (Vietnam) gold to avert a famine | human Britain from turn 54 with Japan in RANGOON and Mandalay, human Japan on turn 90: two choices, the second gray without the gold; PythonDbg.log "Vietnamese famine", and "health +" when it ends |
 | e01a9e6a | German raiders as disguised cruisers, HMAS Sydney, Landing Ship | Kormoran 40,18 and Sydney 41,17; odds about 76%; WW2_Raiders.log; a sunk computer raider comes back in TOKYO, a human one does not; Transport and Landing Ship have swapped looks |
 | a47e5848 | Tahiti (Papeete, Makatea), northern Tasmania, Sparrow Force | both cities work their sea resource; Commonwealth gets Makatea's phosphate; mines can be laid in Bass Strait; Koepang keeps Sparrow Force; Papeete turns French at Bright Moon |
-| 74ceb4c2 | Banque de l'Indochine, headquarters in Saigon | eight company symbols fit in the city screen; hover shows +0.50 gold and +0.25 commerce for each gold, rice and rubber; size of the building in Saigon |
+| 74ceb4c2 | Banque de l'Indochine, headquarters in Saigon | eight company symbols fit in the city screen; hover shows +0.50 gold and +0.25 commerce for each gold, rice and rubber; size of the building in Saigon |
 | 64eb96d3 | Corporation Advisor: eight companies, oldest first, with founding years | first column Vickers-Armstrongs 1828, last Minsheng 1925, nothing overlaps; pointing at a symbol names that company; the French executive Edouard Hentsch stands in Saigon from the start |
 | 708cea62 | Phosphate replaces Marble | farms need it (gray button with "Requires Phosphate" for Communist China); Granary asks for it, Monument asks for nothing |
 
