@@ -124,6 +124,17 @@ WW2_PARANOID_ESPIONAGE_WEIGHT = 10
 # Build 30, Paranoid trait (Tigran, 21 Dec: "change -25% of each yield to -25% commerce"): percent added to the commerce (coin) yield of every city of a player with the trait, before the sliders split it into gold, research and espionage; -25 = a quarter less. Shown in the city's commerce help as "Paranoid". 0 = off
 WW2_PARANOID_COMMERCE_YIELD_PERCENT = -25
 
+# Build 37 patches, Paranoid trait (Tigran, 2 Jan 2027: "for Paranoid leaders techs costs 25% if anyone in the world already discovered them. that includes even nuclear techs"): research cost, in percent of the normal cost, of a tech any other team already has, for a team with a Paranoid leader (Stalin, Mao). 100 = off. Replaces the half price for traded and stolen techs
+WW2_PARANOID_KNOWN_TECH_COST_PERCENT = 25
+
+# Build 37 patches, the Three Alls (Tigran, 2 Jan 2027, picks from the plan: "Japanese air raids" and "Japanese land pillage"), computer Japan only. WW2_AI_THREE_ALLS_PILLAGE: 1 = a Japanese land fighting unit standing on an enemy Chinese tile inside the box below pillages its improvement as it passes (roads are left); 0 = off. The box is north China, from Sian and Yenan to the Great Wall and Shandong. WW2_AI_THREE_ALLS_RAIDS: how many air raids a turn Japan's strike planes in China fly on Chinese improvements, tiles with a worker first, when they have no better target; 0 = off
+WW2_AI_THREE_ALLS_PILLAGE = 1
+WW2_AI_THREE_ALLS_MIN_X = 33
+WW2_AI_THREE_ALLS_MAX_X = 53
+WW2_AI_THREE_ALLS_MIN_Y = 75
+WW2_AI_THREE_ALLS_MAX_Y = 90
+WW2_AI_THREE_ALLS_RAIDS = 3
+
 # Build 30 (Tigran, 15 Dec: "Unit should not be able to heal above the damage level of transport"): 1 = a land unit aboard a transport is never healthier, in percent, than the transport (every nation); 0 = off
 WW2_CARGO_DAMAGE_LEAK = 1
 

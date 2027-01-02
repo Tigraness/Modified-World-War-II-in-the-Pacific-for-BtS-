@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 1cfa6a0e (2027-01-02).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 706c7acb (2027-01-02).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -581,7 +581,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Marble (15)
 
-(6,88) Alma Ata [quarry]; (15,63) CALCUTTA [quarry]; (30,60) Chiang Mai [quarry]; (34,32) BATAVIA [quarry]; (34,63) Hanoi [quarry]; (34,66) Kunming [quarry]; (47,75) NANKING [quarry]; (57,68) OKINAWA [quarry]; (61,49) Palau [quarry]; (66,8) Adelaide [quarry]; (92,42) Tarawa [quarry]; (97,43) Tarawa [quarry]; (141,28) Papeete [quarry]; (167,86) Salt Lake City [quarry]; (168,91) Helena [quarry]
+(6,88) Alma Ata [quarry]; (15,63) CALCUTTA [quarry]; (30,60) Chiang Mai [quarry]; (34,32) BATAVIA [fort]; (34,63) Hanoi [quarry]; (34,66) Kunming [quarry]; (47,75) NANKING [quarry]; (57,68) OKINAWA [quarry]; (61,49) Palau [quarry]; (66,8) Adelaide [quarry]; (92,42) Tarawa [quarry]; (97,43) Tarawa [quarry]; (141,28) Papeete [quarry]; (167,86) Salt Lake City [quarry]; (168,91) Helena [quarry]
 
 ### Music (3)
 

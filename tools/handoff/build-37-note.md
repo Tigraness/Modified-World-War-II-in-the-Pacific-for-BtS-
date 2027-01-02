@@ -116,6 +116,19 @@ His "Yes to all" (18:03Z) to the five proposals, and "Capturing enemy units will
   One log line "civil war start for Mao" (in try/except). Forts start empty.
 - Tested: a mock of the game API for the Yantai, culture and fort steps. Not played.
 
+## Three Alls, Paranoid, Christmas Island, Tibet road (2 Jan, 18:50-19:30 UTC, same thread)
+His picks (18:46Z, confirmed by thumbs-up on the coordinator's reading): pillage log, computer Japan air raids and land pillage
+(not the V-J war damage or the scripted sweeps). DLL sha1 564ecf49bcec05eef136e9a202ca1fde9f1dd6f6 (cloud, 0 errors, 0 warnings).
+- Finding behind it: the T210 run logged no improvement losses on land (only roads); Japan's planes hit 6 roads in China all war
+  and killed no worker; Manchuria is most likely wrecked by August Storm (T109), then handed to Mao.
+- WW2_Pillage.log (CvUnit ww2LogImprovementLoss): pillage, air bomb, bomb, sabotage; plus "Three Alls raid" lines.
+- CvUnitAI ww2ThreeAllsPillage (AI_update, Japan AI land, enemy Chinese tile, box 33-53 x 75-90) and ww2ThreeAllsRaid
+  (AI_attackAirMove after AI_airStrike; plane in China x 25-56 y 58-95; 3 a turn; workers first). Static per-turn counter, not saved.
+- Paranoid: CvTeam::getResearchCost 25% (WW2_PARANOID_KNOWN_TECH_COST_PERCENT) for a tech any other team has; trade half and
+  steal half removed. Expect Stalin and Mao to stay level with the world; Stalin's atomic techs come cheap once America has them.
+- Map: Christmas Island 34,32 Fort + British Laborer (onGameStart gives tile culture/owner 2); road 17,74 (Shigatse-Lhasa).
+  New game needed. autorun-db map tables rerun.
+
 ## Midway (his words, 2 Jan 12:30-12:32Z)
 - "Japan captured Midway in new game I am running now, great job!" (first Build 37 game)
 - Target relaxed: "lets relax 40% to \"sometimes\"... we dont have to be literal about it, just not \"never\"". Do not push
