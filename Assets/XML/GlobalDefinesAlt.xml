@@ -871,6 +871,11 @@
 		<DefineName>WW2_AI_VC_THREAT_UNITS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- build 37 (Tigran, 2 Jan 2027: America should hold MIDWAY in about 60% of games; Japan took it in 0 of 16 build 36 games): 0 = while Japan is a computer player, MIDWAY is left out of the rule above through turn WW2_AI_MIDWAY_MAGIC_UNTIL (40), the Midway quest's deadline, so the only units flown there are the Magic airlift's; the rule above flew one a turn there while the Kido Butai lay off the island. 1 = as in build 36. -->
+	<Define>
+		<DefineName>WW2_AI_MIDWAY_THREAT_AIRLIFTS</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 	<!-- build 31: the cities Japan must lose before it surrenders are worth this much % more to Allied AI armies on land. -->
 	<Define>
 		<DefineName>WW2_AI_SURRENDER_TARGET_PERCENT</DefineName>

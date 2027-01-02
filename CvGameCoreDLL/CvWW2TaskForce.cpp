@@ -1397,10 +1397,22 @@ CvCity* CvPlayerAI::AI_ww2ThreatenedCity() const
 	{
 		m_iWW2ThreatTurn = iTurn;
 		m_aiWW2ThreatCities.clear();
+		// build 37 (Tigran, 2 Jan 2027: America should hold MIDWAY in about 60% of games; Japan took it in 0 of 16 build 36
+		// games): this rule was made for SYDNEY, but it also flew a unit a turn into MIDWAY while the Kido Butai lay off it
+		// (its 2 troops aboard are enough to count), so the 8 to 10 defenders it met were replaced as fast as its bombardment
+		// and planes wore them down, and the troops never reached the defenders' strength. Through the quest's deadline
+		// (WW2_AI_MIDWAY_MAGIC_UNTIL) MIDWAY is reinforced only by its own rules (Magic airlift, the protection fleet's
+		// troops), as in build 35, while Japan is a computer player. WW2_AI_MIDWAY_THREAT_AIRLIFTS 1 brings back build 36.
+		const CvPlot* pNoThreatPlot = NULL;
+		if (GC.getDefineINT("WW2_AI_MIDWAY_THREAT_AIRLIFTS") <= 0 && iTurn <= ww2Define("WW2_AI_MIDWAY_MAGIC_UNTIL", 40)
+			&& GET_PLAYER((PlayerTypes)0).AI_ww2IsJapanAI())
+		{
+			pNoThreatPlot = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_MIDWAY"));
+		}
 		int iLoop;
 		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 		{
-			if (!pLoopCity->isWW2Objective())
+			if (!pLoopCity->isWW2Objective() || (pNoThreatPlot != NULL && pLoopCity->plot() == pNoThreatPlot))
 			{
 				continue;
 			}
