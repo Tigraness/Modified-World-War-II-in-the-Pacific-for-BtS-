@@ -31,6 +31,9 @@ TEXT_NAMES = ("AxisAlliesBarAxis", "AxisAlliesBarAllies")
 LABEL_KEYS = ("TXT_KEY_WW2_BAR_AXIS", "TXT_KEY_WW2_BAR_ALLIES")
 HELP_KEYS = ("TXT_KEY_WW2_BAR_AXIS_HELP", "TXT_KEY_WW2_BAR_ALLIES_HELP")
 BAR_COLORS = ("COLOR_PLAYER_RED", "COLOR_PLAYER_BLUE")
+# See-through (Tigran, 2 Jan 2027: "make that red and blue on the score bar see through, like yellow is for Leoreth's Great
+# Person progress"): 0.6 is the alpha of that bar's yellow, COLOR_GREAT_PEOPLE_RATE. 1.0 is solid, lower shows more of the map
+BAR_ALPHA = 0.6
 
 BAR_HEIGHT = 27 # iStackBarHeight in CvMainInterface.py, the research bar's
 BAR_MAX_WIDTH = 320
@@ -145,8 +148,8 @@ def create(screen):
 	'Makes the bar, hidden. Called once by CvMainInterface.interfaceScreen'
 	(iX, iY, iWidth) = barArea(screen.getXResolution())
 	screen.addStackedBarGFC(BAR_NAME, iX, iY, iWidth, BAR_HEIGHT, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, WIDGET_BAR, -1)
-	screen.setStackedBarColors(BAR_NAME, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString(BAR_COLORS[AXIS]))
-	screen.setStackedBarColors(BAR_NAME, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString(BAR_COLORS[ALLIES]))
+	screen.setStackedBarColorsAlpha(BAR_NAME, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString(BAR_COLORS[AXIS]), BAR_ALPHA)
+	screen.setStackedBarColorsAlpha(BAR_NAME, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString(BAR_COLORS[ALLIES]), BAR_ALPHA)
 	screen.setStackedBarColors(BAR_NAME, InfoBarTypes.INFOBAR_RATE_EXTRA, gc.getInfoTypeForString("COLOR_EMPTY"))
 	screen.setStackedBarColors(BAR_NAME, InfoBarTypes.INFOBAR_EMPTY, gc.getInfoTypeForString("COLOR_EMPTY"))
 	hide(screen)
