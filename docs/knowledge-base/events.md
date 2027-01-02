@@ -86,7 +86,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Early April 1943 (turn 54)
 - **Britain: 9th Australian Division**: The Desert Rats of Tobruk and El Alamein (ANZAC Infantry '40) land at Perth (or Alice Springs). China receives a Garrison at Dinjan.
-- **Britain: Bengal Famine (from now, if Japan holds Rangoon and Mandalay)**: With Burma's rice cut off, famine sweeps Bengal: Calcutta -25 health, Imphal and Visakhapatnam -15 health.
+- **Britain: Bengal Famine (from now, if Japan holds Rangoon and Mandalay)**: With Burma's rice cut off, famine sweeps Bengal: CALCUTTA -25 health, Imphal and Visakhapatnam -15 health, for 18 turns, whoever holds them. A famine that starts now ends in early January 1944 (turn 72), after the record rice harvest of December 1943; a later one ends 18 turns after its start. Britain may pay 4000 gold to avert it. A computer Britain never pays.
 
 ### Early May 1943 (turn 56)
 - **USA: USS Essex**: The first Essex-class carrier, USS Essex. With Reinforced Carrier Decks and Mechanical Bombsights she brings a Corsair, an Avenger and 2 Helldivers; without them a Wildcat, a Devastator and 2 Dauntlesses.
@@ -160,6 +160,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Early October 1944 (turn 90)
 - **USA: USS Wisconsin**: The Iowa-class battleship USS Wisconsin and the cruiser USS Astoria.
+- **Japan: The Great Vietnamese Famine (from now, while Vichy France is Japan's vassal and one of them holds Hanoi)**: Japan took Indochina's rice and the Vichy government collected it for her; now the north starves: Hanoi -15 health and Hue -10 health. The hunger stays with each city even if the coup of 1945 gives it a new owner, and ends with the harvest of early June 1945 (turn 106). Japan may pay 2000 gold to avert it. A computer Japan never pays. If a person plays Vichy France and the computer plays Japan, Vichy France is asked instead.
 
 ### Late November 1944 (turn 93)
 - **USA: USS Missouri**: The Iowa-class battleship USS Missouri, the old battleships USS Texas and New York (Pennsylvania-class, Radar) and the cruiser USS Flint.

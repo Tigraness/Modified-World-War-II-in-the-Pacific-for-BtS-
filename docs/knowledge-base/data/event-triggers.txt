@@ -62,7 +62,7 @@ EVENTTRIGGER_INA1 | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerINA
 EVENTTRIGGER_INA2 | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerINA2 | events: EVENT_INA2 | tech: 
 EVENTTRIGGER_INA3 | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerINA3 | events: EVENT_INA3 | tech: 
 EVENTTRIGGER_INA4 | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerINA4 | events: EVENT_INA4 | tech: 
-EVENTTRIGGER_BENGAL_FAMINE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerBengal | events: EVENT_BENGAL_FAMINE_1 | tech: 
+EVENTTRIGGER_BENGAL_FAMINE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerBengal | events: EVENT_BENGAL_FAMINE_1,EVENT_BENGAL_FAMINE_2 | tech: 
 EVENTTRIGGER_QUIT_INDIA | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerQuitIndia | events: EVENT_QUIT_INDIA_1 | tech: 
 EVENTTRIGGER_CHINESE_PARTISANS | iWeight=-1 iPercentGamesActive=100 bRecurring=1 PythonCanDo=canTriggerChinesePartisans PythonCanDoCity=canTriggerChinesePartisansCity bPickCity=1 | events: EVENT_CHINESE_PARTISANS_1 | tech: 
 EVENTTRIGGER_JAPANESE_SURRENDER | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerJapaneseSurrender | events: EVENT_JAPANESE_SURRENDER_1,EVENT_JAPANESE_SURRENDER_2 | tech: 
@@ -93,4 +93,5 @@ EVENTTRIGGER_MONSUN | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerM
 EVENTTRIGGER_WW2_DEFENSE_ZONE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerDefenseZone | events: EVENT_WW2_DEFENSE_ZONE_NAVY,EVENT_WW2_DEFENSE_ZONE_ARMY | tech: 
 EVENTTRIGGER_WW2_LAST_LEVY | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerLastLevy | events: EVENT_WW2_LAST_LEVY_ARMY,EVENT_WW2_LAST_LEVY_NAVY | tech: 
 EVENTTRIGGER_MUSASHI_FLAGSHIP | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMusashiFlagship | events: EVENT_MUSASHI_1,EVENT_MUSASHI_ARMY | tech: 
-active 95
+EVENTTRIGGER_VIETNAM_FAMINE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerVietnam | events: EVENT_VIETNAM_FAMINE_1,EVENT_VIETNAM_FAMINE_2 | tech: 
+active 96

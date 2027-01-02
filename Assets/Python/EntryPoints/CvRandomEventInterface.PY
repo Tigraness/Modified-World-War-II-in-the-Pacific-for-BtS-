@@ -15,6 +15,7 @@ import WW2Peace # build 34: America Sues for Peace, the Japanese Domination vict
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
 import WW2Yamamoto # build 32: Admiral Yamamoto's death when his flagship is disbanded
 import WW2Vichy # build 32: which side Vichy France counts for
+import WW2Famine # build 36: the famines of Bengal and Vietnam
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 import WW2AirRoom # build 36: planes that a script gives or moves keep to the city's plane limit
 from CvPythonExtensions import *
@@ -8069,9 +8070,42 @@ def applyBengal(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	gc.getMap().plot(17,63).getPlotCity().changeExtraHealth(-25) # Calcutta
-	gc.getMap().plot(21,67).getPlotCity().changeExtraHealth(-15) # Imphal
-	gc.getMap().plot(12,60).getPlotCity().changeExtraHealth(-15) # Visakhapatnam (build 15; Akyab dropped)
+	WW2Famine.start(WW2Famine.TAG_BENGAL) # build 36: the cities and the end of the famine are in WW2Famine.py
+
+# build 36 (Tigran, 1 Jan 2027): 4000 gold avert it; a computer Britain never pays
+def canDoBengalPay(argsList):
+	return WW2Famine.canPay(argsList[1].ePlayer, WW2Famine.BENGAL_PRICE)
+
+def applyBengalPay(argsList):
+	WW2Famine.pay(argsList[1].ePlayer, WW2Famine.BENGAL_PRICE, "Bengal")
+
+def getHelpBengalPay(argsList):
+	return localText.getText("TXT_KEY_BENGAL_FAMINE_2_HELP", (WW2Famine.BENGAL_PRICE, ))
+
+def getHelpBengal(argsList):
+	return localText.getText("TXT_KEY_BENGAL_FAMINE_1_HELP", (WW2Famine.BENGAL_TURNS, ))
+
+
+###### The Vietnamese Famine (build 36): the rules are in WW2Famine.py ######
+
+def canTriggerVietnam(argsList):
+	return WW2Famine.canTriggerVietnam(argsList[0].ePlayer)
+
+def applyVietnam(argsList):
+	WW2Famine.start(WW2Famine.TAG_VIETNAM)
+
+def getHelpVietnam(argsList):
+	(tHanoi, tHue) = WW2Famine.VIETNAM_CITIES
+	return localText.getText("TXT_KEY_VIETNAM_FAMINE_1_HELP", (tHanoi[1], tHue[1]))
+
+def canDoVietnamPay(argsList):
+	return WW2Famine.canPay(argsList[1].ePlayer, WW2Famine.VIETNAM_PRICE)
+
+def applyVietnamPay(argsList):
+	WW2Famine.pay(argsList[1].ePlayer, WW2Famine.VIETNAM_PRICE, "Vietnam")
+
+def getHelpVietnamPay(argsList):
+	return localText.getText("TXT_KEY_VIETNAM_FAMINE_2_HELP", (WW2Famine.VIETNAM_PRICE, ))
 
 
 

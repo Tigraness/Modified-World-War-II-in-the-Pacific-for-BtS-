@@ -574,19 +574,107 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_BENGAL_FAMINE</Tag>
-		<English>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</English>
-		<French>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</French>
-		<German>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</German>
-		<Italian>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</Italian>
-		<Spanish>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</Spanish>
+		<English>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.[NEWLINE][NEWLINE]Will London pay for relief?</English>
+		<French>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.[NEWLINE][NEWLINE]Will London pay for relief?</French>
+		<German>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.[NEWLINE][NEWLINE]Will London pay for relief?</German>
+		<Italian>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.[NEWLINE][NEWLINE]Will London pay for relief?</Italian>
+		<Spanish>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.[NEWLINE][NEWLINE]Will London pay for relief?</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BENGAL_FAMINE_1</Tag>
-		<English>Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.</English>
-		<French>Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.</French>
-		<German>Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.</German>
-		<Italian>Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.</Italian>
-		<Spanish>Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.</Spanish>
+		<English>Ignore the human cost. There is a war on. (Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.)</English>
+		<French>Ignore the human cost. There is a war on. (Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.)</French>
+		<German>Ignore the human cost. There is a war on. (Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.)</German>
+		<Italian>Ignore the human cost. There is a war on. (Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.)</Italian>
+		<Spanish>Ignore the human cost. There is a war on. (Food shortages begin in CALCUTTA and Visakhapatnam, and spread to Imphal.)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BENGAL_FAMINE_1_HELP</Tag>
+		<English>CALCUTTA -25[ICON_UNHEALTHY], Imphal -15[ICON_UNHEALTHY] and Visakhapatnam -15[ICON_UNHEALTHY] for %d1 turns, whoever holds them</English>
+		<French>CALCUTTA -25[ICON_UNHEALTHY], Imphal -15[ICON_UNHEALTHY] and Visakhapatnam -15[ICON_UNHEALTHY] for %d1 turns, whoever holds them</French>
+		<German>CALCUTTA -25[ICON_UNHEALTHY], Imphal -15[ICON_UNHEALTHY] and Visakhapatnam -15[ICON_UNHEALTHY] for %d1 turns, whoever holds them</German>
+		<Italian>CALCUTTA -25[ICON_UNHEALTHY], Imphal -15[ICON_UNHEALTHY] and Visakhapatnam -15[ICON_UNHEALTHY] for %d1 turns, whoever holds them</Italian>
+		<Spanish>CALCUTTA -25[ICON_UNHEALTHY], Imphal -15[ICON_UNHEALTHY] and Visakhapatnam -15[ICON_UNHEALTHY] for %d1 turns, whoever holds them</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BENGAL_FAMINE_2</Tag>
+		<English>Buy grain and send the ships to carry it, for 4000 gold.</English>
+		<French>Buy grain and send the ships to carry it, for 4000 gold.</French>
+		<German>Buy grain and send the ships to carry it, for 4000 gold.</German>
+		<Italian>Buy grain and send the ships to carry it, for 4000 gold.</Italian>
+		<Spanish>Buy grain and send the ships to carry it, for 4000 gold.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BENGAL_FAMINE_2_HELP</Tag>
+		<English>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</English>
+		<French>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</French>
+		<German>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</German>
+		<Italian>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</Italian>
+		<Spanish>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BENGAL_FAMINE_2_NEWS</Tag>
+		<English>Britain pays for grain and ships, and the famine in Bengal is averted.</English>
+		<French>Britain pays for grain and ships, and the famine in Bengal is averted.</French>
+		<German>Britain pays for grain and ships, and the famine in Bengal is averted.</German>
+		<Italian>Britain pays for grain and ships, and the famine in Bengal is averted.</Italian>
+		<Spanish>Britain pays for grain and ships, and the famine in Bengal is averted.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_VIETNAM_FAMINE</Tag>
+		<English>Famine has struck the people of northern Vietnam.</English>
+		<French>Famine has struck the people of northern Vietnam.</French>
+		<German>Famine has struck the people of northern Vietnam.</German>
+		<Italian>Famine has struck the people of northern Vietnam.</Italian>
+		<Spanish>Famine has struck the people of northern Vietnam.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_VIETNAM_FAMINE</Tag>
+		<English>[TAB]The people of Tonkin and northern Annam are starving, and two masters share the blame. Japan took Indochina's rice for its armies and for the home islands, and had paddies planted with jute and other crops for war. Vichy France's colonial government collected that rice for Japan, by forced sales at prices far below the market, and kept its own stores full. In the autumn of 1944 storms and floods ruined the northern harvest. Rice lay unsold in the south and was even burned as fuel, but Allied bombs and mines had cut the railway and the coastal shipping, and neither the Japanese nor the French made the effort to bring it north. By the spring of 1945 between several hundred thousand and two million people had died.[NEWLINE][NEWLINE]Will anyone pay for relief?</English>
+		<French>[TAB]The people of Tonkin and northern Annam are starving, and two masters share the blame. Japan took Indochina's rice for its armies and for the home islands, and had paddies planted with jute and other crops for war. Vichy France's colonial government collected that rice for Japan, by forced sales at prices far below the market, and kept its own stores full. In the autumn of 1944 storms and floods ruined the northern harvest. Rice lay unsold in the south and was even burned as fuel, but Allied bombs and mines had cut the railway and the coastal shipping, and neither the Japanese nor the French made the effort to bring it north. By the spring of 1945 between several hundred thousand and two million people had died.[NEWLINE][NEWLINE]Will anyone pay for relief?</French>
+		<German>[TAB]The people of Tonkin and northern Annam are starving, and two masters share the blame. Japan took Indochina's rice for its armies and for the home islands, and had paddies planted with jute and other crops for war. Vichy France's colonial government collected that rice for Japan, by forced sales at prices far below the market, and kept its own stores full. In the autumn of 1944 storms and floods ruined the northern harvest. Rice lay unsold in the south and was even burned as fuel, but Allied bombs and mines had cut the railway and the coastal shipping, and neither the Japanese nor the French made the effort to bring it north. By the spring of 1945 between several hundred thousand and two million people had died.[NEWLINE][NEWLINE]Will anyone pay for relief?</German>
+		<Italian>[TAB]The people of Tonkin and northern Annam are starving, and two masters share the blame. Japan took Indochina's rice for its armies and for the home islands, and had paddies planted with jute and other crops for war. Vichy France's colonial government collected that rice for Japan, by forced sales at prices far below the market, and kept its own stores full. In the autumn of 1944 storms and floods ruined the northern harvest. Rice lay unsold in the south and was even burned as fuel, but Allied bombs and mines had cut the railway and the coastal shipping, and neither the Japanese nor the French made the effort to bring it north. By the spring of 1945 between several hundred thousand and two million people had died.[NEWLINE][NEWLINE]Will anyone pay for relief?</Italian>
+		<Spanish>[TAB]The people of Tonkin and northern Annam are starving, and two masters share the blame. Japan took Indochina's rice for its armies and for the home islands, and had paddies planted with jute and other crops for war. Vichy France's colonial government collected that rice for Japan, by forced sales at prices far below the market, and kept its own stores full. In the autumn of 1944 storms and floods ruined the northern harvest. Rice lay unsold in the south and was even burned as fuel, but Allied bombs and mines had cut the railway and the coastal shipping, and neither the Japanese nor the French made the effort to bring it north. By the spring of 1945 between several hundred thousand and two million people had died.[NEWLINE][NEWLINE]Will anyone pay for relief?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VIETNAM_FAMINE_1</Tag>
+		<English>Ignore the human cost. The army needs the rice. (Famine spreads from Hanoi to Hue.)</English>
+		<French>Ignore the human cost. The army needs the rice. (Famine spreads from Hanoi to Hue.)</French>
+		<German>Ignore the human cost. The army needs the rice. (Famine spreads from Hanoi to Hue.)</German>
+		<Italian>Ignore the human cost. The army needs the rice. (Famine spreads from Hanoi to Hue.)</Italian>
+		<Spanish>Ignore the human cost. The army needs the rice. (Famine spreads from Hanoi to Hue.)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VIETNAM_FAMINE_1_HELP</Tag>
+		<English>Hanoi -%d1[ICON_UNHEALTHY] and Hue -%d2[ICON_UNHEALTHY] until the harvest of June 1945, whoever holds them</English>
+		<French>Hanoi -%d1[ICON_UNHEALTHY] and Hue -%d2[ICON_UNHEALTHY] until the harvest of June 1945, whoever holds them</French>
+		<German>Hanoi -%d1[ICON_UNHEALTHY] and Hue -%d2[ICON_UNHEALTHY] until the harvest of June 1945, whoever holds them</German>
+		<Italian>Hanoi -%d1[ICON_UNHEALTHY] and Hue -%d2[ICON_UNHEALTHY] until the harvest of June 1945, whoever holds them</Italian>
+		<Spanish>Hanoi -%d1[ICON_UNHEALTHY] and Hue -%d2[ICON_UNHEALTHY] until the harvest of June 1945, whoever holds them</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VIETNAM_FAMINE_2</Tag>
+		<English>Open the granaries and ship rice from Saigon, for 2000 gold.</English>
+		<French>Open the granaries and ship rice from Saigon, for 2000 gold.</French>
+		<German>Open the granaries and ship rice from Saigon, for 2000 gold.</German>
+		<Italian>Open the granaries and ship rice from Saigon, for 2000 gold.</Italian>
+		<Spanish>Open the granaries and ship rice from Saigon, for 2000 gold.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VIETNAM_FAMINE_2_HELP</Tag>
+		<English>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</English>
+		<French>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</French>
+		<German>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</German>
+		<Italian>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</Italian>
+		<Spanish>Costs %d1[ICON_GOLD]. The famine is averted, no city loses health</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VIETNAM_FAMINE_2_NEWS</Tag>
+		<English>Rice from Saigon reaches the north, and the famine in Vietnam is averted.</English>
+		<French>Rice from Saigon reaches the north, and the famine in Vietnam is averted.</French>
+		<German>Rice from Saigon reaches the north, and the famine in Vietnam is averted.</German>
+		<Italian>Rice from Saigon reaches the north, and the famine in Vietnam is averted.</Italian>
+		<Spanish>Rice from Saigon reaches the north, and the famine in Vietnam is averted.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_QUIT_INDIA</Tag>

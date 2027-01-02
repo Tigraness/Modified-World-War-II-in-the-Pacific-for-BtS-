@@ -30,6 +30,7 @@ import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musash
 import WW2Vichy # build 32: Vichy France in Indochina, Japan's vassal until early 1945, and which side it counts for
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2Map1946 # build 36: the map of 1946 after an Allied victory
+import WW2Famine # build 36: the famines of Bengal and Vietnam
 import WW2CivilWarWait # build 36: "Play Chinese Civil War Instead", the computer plays until Japan is defeated
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 import WW2AirRoom # build 36: planes that a script gives or moves keep to the city's plane limit
@@ -1088,6 +1089,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(1) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
+
+		# build 36: the end of the famines, Bengal after 18 turns, Vietnam with the harvest of June 1945
+		try:
+			WW2Famine.beginTurn(iGameTurn)
+		except:
+			import traceback
+			traceback.print_exc()
 
 		# build 32: Vichy France breaks away from Japan and the Japanese attack it, on a random turn from 95 to 105
 		try:
@@ -3678,6 +3686,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'
 		self.parent.onCityAcquired(self, argsList)
 		iPreviousOwner, iNewOwner, pCity, bConquest, bTrade = argsList
+		# Build 36: the famines of Bengal and Vietnam follow a city to its new owner, whatever the way it changed hands
+		try:
+			WW2Famine.cityAcquired(pCity)
+		except:
+			import traceback
+			traceback.print_exc()
 		if WW2Map1946.bSwapping: # build 36: the peace settlement is no capture, so no capture events
 			return
 		tPlot = (pCity.getX(), pCity.getY())
