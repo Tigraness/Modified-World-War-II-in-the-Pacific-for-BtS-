@@ -10899,6 +10899,22 @@ void CvGameTextMgr::setPromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes e
 	}
 
 	parsePromotionHelp(szBuffer, ePromotion);
+
+	// WWII in the Pacific+ (Tigranes, build 37): a promotion's history (TXT_KEY_<type>_PEDIA, if the text exists), only on its
+	// Civilopedia page, so that the hover over the promotion stays short. First used by PROMOTION_KUKRI.
+	if (bCivilopediaText && NO_PROMOTION != ePromotion)
+	{
+		CvWString szKey = L"TXT_KEY_";
+		szKey += CvWString(GC.getPromotionInfo(ePromotion).getType());
+		szKey += L"_PEDIA";
+		CvWString szPedia = gDLL->getText(szKey);
+		if (!szPedia.empty() && szPedia != szKey)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szPedia);
+		}
+	}
 }
 
 void CvGameTextMgr::setUnitCombatHelp(CvWStringBuffer &szBuffer, UnitCombatTypes eUnitCombat)
