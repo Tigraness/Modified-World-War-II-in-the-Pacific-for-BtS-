@@ -35,11 +35,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_KMT_DEMOBILIZED</Tag>
-		<English>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</English>
-		<French>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</French>
-		<German>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</German>
-		<Italian>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</Italian>
-		<Spanish>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</Spanish>
+		<English>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units and %d5 planes are gone.</English>
+		<French>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units and %d5 planes are gone.</French>
+		<German>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units and %d5 planes are gone.</German>
+		<Italian>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units and %d5 planes are gone.</Italian>
+		<Spanish>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units and %d5 planes are gone.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_JINGBEI_NAME</Tag>
@@ -75,11 +75,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_CIVIL_WAR_START</Tag>
-		<English>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</English>
-		<French>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</French>
-		<German>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</German>
-		<Italian>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</Italian>
-		<Spanish>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</Spanish>
+		<English>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) with anti-aircraft guns in each of its %d1 cities and digs in at Yantai, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</English>
+		<French>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) with anti-aircraft guns in each of its %d1 cities and digs in at Yantai, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</French>
+		<German>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) with anti-aircraft guns in each of its %d1 cities and digs in at Yantai, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</German>
+		<Italian>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) with anti-aircraft guns in each of its %d1 cities and digs in at Yantai, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</Italian>
+		<Spanish>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) with anti-aircraft guns in each of its %d1 cities and digs in at Yantai, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_NEUTRALS_LEAVE_CHINA</Tag>

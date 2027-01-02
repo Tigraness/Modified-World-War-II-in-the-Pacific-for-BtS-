@@ -735,6 +735,105 @@ KOREAN_INFANTRY = ("UNIT_INFANTRY_3", ("PROMOTION_MARCH", ), 5, "TXT_KEY_WW2_KOR
 KOREAN_FLAK = ("UNITCLASS_FLAK", (), 0, "TXT_KEY_WW2_KOREAN_FLAK")
 KOREAN_GARRISON = ("UNITCLASS_MACHINE_GUN_44", ("PROMOTION_MEDIC1", "PROMOTION_GARRISON"), 0, "TXT_KEY_WW2_KOREAN_GARRISON") # Garrison '44, Medic I, Immobile
 
+# Build 37 patches (Tigran, 2 Jan 2027, "Yes to all" to five changes for a human Mao; "All I am asking is give war a chance"), all
+# once at the civil war start (chinas1946), for people and the computer alike:
+# Flak for Mao: one Flak in each of his cities, next to the Jingbei garrison (Chiang's bombers did the most damage in the civil war run)
+MAO_FLAK_CLASS = "UNITCLASS_FLAK"
+# Yantai dug in: Fortifications (the mod's walls; Japan's Yantai has none on the map) if the city has none, and its Jingbei garrison
+# starts fully fortified
+YANTAI_WALLS_CLASS = "BUILDINGCLASS_FORTIFICATIONS"
+# Communist culture around Yantai: on the city's 21 tiles Mao's culture becomes at least twice the largest other culture there, plus
+# YANTAI_CULTURE_EXTRA, so the tiles are his. A tile nearer to another city is left to that city; Forts and Radar Stations keep
+# their holder as always.
+YANTAI_CULTURE_EXTRA = 20
+# Hill forts for Mao: a Fort on a hill by Yenan and one by Yantai, his own tiles, if he holds that city. Both hills had a mine.
+# 36,80: next to Yenan, on the way from Chiang's Sian (37,77). 47,78: next to Yantai, on the railroad from the south-west (the Yantai
+# mine on 48,78, the old Tsingtao tile, stays).
+MAO_FORTS = (((36, 80), (37, 81)), ((47, 78), YANTAI)) # (fort, the city it guards)
+
+def yantaiDugIn(pGarrison):
+	'Fortifications in Communist Yantai and its garrison fully fortified. Returns what was done, for the log.'
+	pPlot = plotOf(YANTAI)
+	if not pPlot.isCity() or pPlot.getOwner() != PRC:
+		return "Yantai is not Mao's"
+	pCity = pPlot.getPlotCity()
+	lDone = []
+	iClass = gc.getInfoTypeForString(YANTAI_WALLS_CLASS)
+	if iClass >= 0:
+		iWalls = gc.getCivilizationInfo(gc.getPlayer(PRC).getCivilizationType()).getCivilizationBuildings(iClass)
+		if iWalls >= 0:
+			if pCity.getNumRealBuilding(iWalls) > 0:
+				lDone.append("walls kept")
+			else:
+				pCity.setNumRealBuilding(iWalls, 1)
+				lDone.append("walls built")
+	if pGarrison is not None and not pGarrison.isNone():
+		pGarrison.setFortifyTurns(gc.getDefineINT("MAX_FORTIFY_TURNS"))
+		lDone.append("garrison fortified %d turns" % pGarrison.getFortifyTurns())
+	return "Yantai: " + ", ".join(lDone)
+
+def yantaiCulture():
+	"Mao's culture on Yantai's tiles; returns how many tiles he holds afterwards, for the log"
+	pPlot = plotOf(YANTAI)
+	if not pPlot.isCity() or pPlot.getOwner() != PRC:
+		return "no Yantai culture: Yantai is not Mao's"
+	lOthers = [t for t in listCities() if t != YANTAI and distance(YANTAI[0], YANTAI[1], t) <= 4]
+	iAdded = 0
+	iMine = 0
+	iTiles = 0
+	for iDX in range(-2, 3):
+		for iDY in range(-2, 3):
+			if abs(iDX) == 2 and abs(iDY) == 2:
+				continue
+			pTile = plotXY(YANTAI[0], YANTAI[1], iDX, iDY)
+			if pTile.isNone() or (pTile.isCity() and (iDX != 0 or iDY != 0)):
+				continue
+			iDist = distance(pTile.getX(), pTile.getY(), YANTAI)
+			bOther = False
+			for t in lOthers:
+				if distance(pTile.getX(), pTile.getY(), t) < iDist:
+					bOther = True
+			if bOther:
+				continue
+			iTiles += 1
+			iMost = 0
+			for iPlayer in range(gc.getMAX_PLAYERS()):
+				if iPlayer != PRC:
+					iMost = max(iMost, pTile.getCulture(iPlayer))
+			iAdd = 2 * iMost + YANTAI_CULTURE_EXTRA - pTile.getCulture(PRC)
+			if iAdd > 0:
+				pTile.changeCulture(PRC, iAdd, True)
+				iAdded += iAdd
+			if pTile.getOwner() == PRC:
+				iMine += 1
+	return "Yantai culture: %d added, Mao holds %d of %d tiles" % (iAdded, iMine, iTiles)
+
+def maoForts():
+	'The two hill forts; returns what was done, for the log'
+	iFort = gc.getInfoTypeForString("IMPROVEMENT_FORT")
+	if iFort < 0:
+		return "no forts: no IMPROVEMENT_FORT"
+	iMaoTeam = gc.getPlayer(PRC).getTeam()
+	lDone = []
+	for (t, tCity) in MAO_FORTS:
+		pPlot = plotOf(t)
+		pCity = plotOf(tCity)
+		if pPlot.isNone() or pPlot.isCity() or not pCity.isCity() or pCity.getOwner() != PRC:
+			lDone.append("%d,%d skipped (city not Mao's)" % t)
+			continue
+		bEnemy = False
+		for pUnit in unitsAt(t):
+			if not pUnit.isNone() and not pUnit.isDead() and pUnit.getTeam() != iMaoTeam:
+				bEnemy = True
+		if bEnemy:
+			lDone.append("%d,%d skipped (foreign units there)" % t)
+			continue
+		if pPlot.getImprovementType() != iFort:
+			pPlot.setImprovementType(iFort)
+		pPlot.setOwnerNoUnitCheck(PRC)
+		lDone.append("%d,%d Fort of player %d" % (t[0], t[1], pPlot.getOwner()))
+	return "hill forts: " + ", ".join(lDone)
+
 def civUnit(iPlayer, szType):
 	'A unit type by name, or the nation\'s own unit of a class (UNITCLASS_...); -1 if none'
 	if szType.startswith("UNITCLASS_"):
@@ -861,6 +960,9 @@ def chinas1946():
 	pMao = gc.getPlayer(PRC)
 	lJingbei = []
 	iGarrison = civUnit(PRC, JINGBEI_CLASS)
+	iFlak = civUnit(PRC, MAO_FLAK_CLASS)
+	iFlaks = 0
+	pYantaiGarrison = None
 	if pMao.isAlive() and iGarrison >= 0:
 		for t in listCities():
 			pCity = plotOf(t).getPlotCity()
@@ -872,8 +974,18 @@ def chinas1946():
 			if pUnit is not None:
 				pUnit.setName(localText.getText("TXT_KEY_WW2_JINGBEI_NAME", (szCity, )))
 				lJingbei.append(szCity)
+				if t == YANTAI:
+					pYantaiGarrison = pUnit
+			if iFlak >= 0 and newUnit(PRC, iFlak, t, (), 0, "", UnitAITypes.UNITAI_CITY_DEFENSE) is not None:
+				iFlaks += 1
 	szKoreans = koreanVolunteers()
 	CvUtil.pyPrint("WW2 turn %d: civil war start: %s; Jingbei garrisons in %d cities (%s); %s" % (iTurn, ", ".join(lSpecial), len(lJingbei), ", ".join(lJingbei), szKoreans))
+	if pMao.isAlive():
+		try: # a mistake here must not stop the rest of the civil war start (the tag above is set, so it is not repeated)
+			CvUtil.pyPrint("WW2 turn %d: civil war start for Mao: %d Flak; %s; %s; %s" % (iTurn, iFlaks, yantaiDugIn(pYantaiGarrison), yantaiCulture(), maoForts()))
+		except:
+			import traceback
+			traceback.print_exc()
 	if len(lJingbei) > 0:
 		WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_CIVIL_WAR_START", (len(lJingbei), )), "AS2D_POSITIVE_DINK")
 
