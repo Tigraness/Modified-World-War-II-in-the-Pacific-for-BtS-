@@ -303,6 +303,7 @@ public:
 	void rotateFacingDirectionCounterClockwise();
 	int getCargo();
 	int getFortifyTurns();
+	void setFortifyTurns(int iNewValue); // WW2 build 37 patches: the Philippine decision (open city)
 	int getBlitzCount();			
 	bool isBlitz();																								 
 	int getAmphibCount();

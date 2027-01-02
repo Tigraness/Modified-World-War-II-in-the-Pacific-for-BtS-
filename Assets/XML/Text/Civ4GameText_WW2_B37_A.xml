@@ -89,4 +89,76 @@
 		<Italian>%s1 goes to %s2: Japan hands her vassals their cities back.</Italian>
 		<Spanish>%s1 goes to %s2: Japan hands her vassals their cities back.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_PH_DECISION</Tag>
+		<English>General MacArthur decides how to defend the Philippines.</English>
+		<French>General MacArthur decides how to defend the Philippines.</French>
+		<German>General MacArthur decides how to defend the Philippines.</German>
+		<Italian>General MacArthur decides how to defend the Philippines.</Italian>
+		<Spanish>General MacArthur decides how to defend the Philippines.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_PH_DECISION</Tag>
+		<English>[TAB]December 1941. Japanese troops are ashore in northern Luzon, and the Pacific Fleet lies wrecked at Pearl Harbor. General MacArthur had set aside War Plan Orange 3, the old plan to fall back to the Bataan peninsula with stockpiles, in favour of his own plan to meet the enemy on the beaches. Now he must choose. On December 23 he went back to the old plan and on December 26 declared Manila an open city, but the food was still in the depots, and Bataan went hungry. Washington had agreed with London on Europe first: no relief convoy would reach the islands.</English>
+		<French>[TAB]December 1941. Japanese troops are ashore in northern Luzon, and the Pacific Fleet lies wrecked at Pearl Harbor. General MacArthur had set aside War Plan Orange 3, the old plan to fall back to the Bataan peninsula with stockpiles, in favour of his own plan to meet the enemy on the beaches. Now he must choose. On December 23 he went back to the old plan and on December 26 declared Manila an open city, but the food was still in the depots, and Bataan went hungry. Washington had agreed with London on Europe first: no relief convoy would reach the islands.</French>
+		<German>[TAB]December 1941. Japanese troops are ashore in northern Luzon, and the Pacific Fleet lies wrecked at Pearl Harbor. General MacArthur had set aside War Plan Orange 3, the old plan to fall back to the Bataan peninsula with stockpiles, in favour of his own plan to meet the enemy on the beaches. Now he must choose. On December 23 he went back to the old plan and on December 26 declared Manila an open city, but the food was still in the depots, and Bataan went hungry. Washington had agreed with London on Europe first: no relief convoy would reach the islands.</German>
+		<Italian>[TAB]December 1941. Japanese troops are ashore in northern Luzon, and the Pacific Fleet lies wrecked at Pearl Harbor. General MacArthur had set aside War Plan Orange 3, the old plan to fall back to the Bataan peninsula with stockpiles, in favour of his own plan to meet the enemy on the beaches. Now he must choose. On December 23 he went back to the old plan and on December 26 declared Manila an open city, but the food was still in the depots, and Bataan went hungry. Washington had agreed with London on Europe first: no relief convoy would reach the islands.</Italian>
+		<Spanish>[TAB]December 1941. Japanese troops are ashore in northern Luzon, and the Pacific Fleet lies wrecked at Pearl Harbor. General MacArthur had set aside War Plan Orange 3, the old plan to fall back to the Bataan peninsula with stockpiles, in favour of his own plan to meet the enemy on the beaches. Now he must choose. On December 23 he went back to the old plan and on December 26 declared Manila an open city, but the food was still in the depots, and Bataan went hungry. Washington had agreed with London on Europe first: no relief convoy would reach the islands.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_PH_OPEN_CITY</Tag>
+		<English>War Plan Orange 3: declare MANILA an open city and hold Bataan.</English>
+		<French>War Plan Orange 3: declare MANILA an open city and hold Bataan.</French>
+		<German>War Plan Orange 3: declare MANILA an open city and hold Bataan.</German>
+		<Italian>War Plan Orange 3: declare MANILA an open city and hold Bataan.</Italian>
+		<Spanish>War Plan Orange 3: declare MANILA an open city and hold Bataan.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_PH_FIGHT</Tag>
+		<English>Fight for MANILA.</English>
+		<French>Fight for MANILA.</French>
+		<German>Fight for MANILA.</German>
+		<Italian>Fight for MANILA.</Italian>
+		<Spanish>Fight for MANILA.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PH_OPEN_CITY_HELP</Tag>
+		<English>[ICON_BULLET]The Philippine divisions in MANILA withdraw to the Bataan fort in the jungle and start fully fortified (+25% defense) while they stay there.[NEWLINE][ICON_BULLET]The artillery, flak and the rest stay in MANILA.</English>
+		<French>[ICON_BULLET]The Philippine divisions in MANILA withdraw to the Bataan fort in the jungle and start fully fortified (+25% defense) while they stay there.[NEWLINE][ICON_BULLET]The artillery, flak and the rest stay in MANILA.</French>
+		<German>[ICON_BULLET]The Philippine divisions in MANILA withdraw to the Bataan fort in the jungle and start fully fortified (+25% defense) while they stay there.[NEWLINE][ICON_BULLET]The artillery, flak and the rest stay in MANILA.</German>
+		<Italian>[ICON_BULLET]The Philippine divisions in MANILA withdraw to the Bataan fort in the jungle and start fully fortified (+25% defense) while they stay there.[NEWLINE][ICON_BULLET]The artillery, flak and the rest stay in MANILA.</Italian>
+		<Spanish>[ICON_BULLET]The Philippine divisions in MANILA withdraw to the Bataan fort in the jungle and start fully fortified (+25% defense) while they stay there.[NEWLINE][ICON_BULLET]The artillery, flak and the rest stay in MANILA.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PH_FIGHT_HELP</Tag>
+		<English>[ICON_BULLET]The divisions stay in MANILA.[NEWLINE][ICON_BULLET]MANILA's people panic: the city is in disorder for %d1 turns.[NEWLINE][ICON_BULLET]Europe first: no airlifts into MANILA, Aparri, Leyte or Davao for %d2 turns.</English>
+		<French>[ICON_BULLET]The divisions stay in MANILA.[NEWLINE][ICON_BULLET]MANILA's people panic: the city is in disorder for %d1 turns.[NEWLINE][ICON_BULLET]Europe first: no airlifts into MANILA, Aparri, Leyte or Davao for %d2 turns.</French>
+		<German>[ICON_BULLET]The divisions stay in MANILA.[NEWLINE][ICON_BULLET]MANILA's people panic: the city is in disorder for %d1 turns.[NEWLINE][ICON_BULLET]Europe first: no airlifts into MANILA, Aparri, Leyte or Davao for %d2 turns.</German>
+		<Italian>[ICON_BULLET]The divisions stay in MANILA.[NEWLINE][ICON_BULLET]MANILA's people panic: the city is in disorder for %d1 turns.[NEWLINE][ICON_BULLET]Europe first: no airlifts into MANILA, Aparri, Leyte or Davao for %d2 turns.</Italian>
+		<Spanish>[ICON_BULLET]The divisions stay in MANILA.[NEWLINE][ICON_BULLET]MANILA's people panic: the city is in disorder for %d1 turns.[NEWLINE][ICON_BULLET]Europe first: no airlifts into MANILA, Aparri, Leyte or Davao for %d2 turns.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PH_FIGHT_DONE</Tag>
+		<English>General MacArthur will fight for MANILA. Panic spreads through the city, and no airlifts reach the Philippines.</English>
+		<French>General MacArthur will fight for MANILA. Panic spreads through the city, and no airlifts reach the Philippines.</French>
+		<German>General MacArthur will fight for MANILA. Panic spreads through the city, and no airlifts reach the Philippines.</German>
+		<Italian>General MacArthur will fight for MANILA. Panic spreads through the city, and no airlifts reach the Philippines.</Italian>
+		<Spanish>General MacArthur will fight for MANILA. Panic spreads through the city, and no airlifts reach the Philippines.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PH_OPEN_CITY_BLOCKED</Tag>
+		<English>General MacArthur declares MANILA an open city, but the Japanese already hold Bataan: the Philippine divisions stay in MANILA.</English>
+		<French>General MacArthur declares MANILA an open city, but the Japanese already hold Bataan: the Philippine divisions stay in MANILA.</French>
+		<German>General MacArthur declares MANILA an open city, but the Japanese already hold Bataan: the Philippine divisions stay in MANILA.</German>
+		<Italian>General MacArthur declares MANILA an open city, but the Japanese already hold Bataan: the Philippine divisions stay in MANILA.</Italian>
+		<Spanish>General MacArthur declares MANILA an open city, but the Japanese already hold Bataan: the Philippine divisions stay in MANILA.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_JUNGLE_PEDIA</Tag>
+		<English>[TAB]Much of the Pacific War was fought in jungle: in Malaya and Burma, on New Guinea, in the Solomons and on Bataan. It hid troops from the air and slowed every advance, but disease killed and crippled more men than the fighting. Malaria, dysentery, scrub typhus and hunger broke whole divisions, and supplies had to be carried in by hand along muddy tracks. Japanese soldiers had a saying for it: [COLOR_HIGHLIGHT_TEXT]"Java is heaven, Burma is hell, and from New Guinea no one comes back alive"[COLOR_REVERT] (Jawa wa tengoku, Biruma wa jigoku, ikite kaerenu Nyuginia). Most of the Japanese soldiers sent to New Guinea never came home.[NEWLINE][NEWLINE][TAB]In the game, jungle gives 25% defense, and malaria takes 15% of full health each turn from every unit that ends its turn there, planes in jungle Forts included. A Fort heals 12% a turn, so even troops resting in a jungle Fort slowly waste away, and a stack in enemy jungle wears down even with a medic.</English>
+		<French>[TAB]Much of the Pacific War was fought in jungle: in Malaya and Burma, on New Guinea, in the Solomons and on Bataan. It hid troops from the air and slowed every advance, but disease killed and crippled more men than the fighting. Malaria, dysentery, scrub typhus and hunger broke whole divisions, and supplies had to be carried in by hand along muddy tracks. Japanese soldiers had a saying for it: [COLOR_HIGHLIGHT_TEXT]"Java is heaven, Burma is hell, and from New Guinea no one comes back alive"[COLOR_REVERT] (Jawa wa tengoku, Biruma wa jigoku, ikite kaerenu Nyuginia). Most of the Japanese soldiers sent to New Guinea never came home.[NEWLINE][NEWLINE][TAB]In the game, jungle gives 25% defense, and malaria takes 15% of full health each turn from every unit that ends its turn there, planes in jungle Forts included. A Fort heals 12% a turn, so even troops resting in a jungle Fort slowly waste away, and a stack in enemy jungle wears down even with a medic.</French>
+		<German>[TAB]Much of the Pacific War was fought in jungle: in Malaya and Burma, on New Guinea, in the Solomons and on Bataan. It hid troops from the air and slowed every advance, but disease killed and crippled more men than the fighting. Malaria, dysentery, scrub typhus and hunger broke whole divisions, and supplies had to be carried in by hand along muddy tracks. Japanese soldiers had a saying for it: [COLOR_HIGHLIGHT_TEXT]"Java is heaven, Burma is hell, and from New Guinea no one comes back alive"[COLOR_REVERT] (Jawa wa tengoku, Biruma wa jigoku, ikite kaerenu Nyuginia). Most of the Japanese soldiers sent to New Guinea never came home.[NEWLINE][NEWLINE][TAB]In the game, jungle gives 25% defense, and malaria takes 15% of full health each turn from every unit that ends its turn there, planes in jungle Forts included. A Fort heals 12% a turn, so even troops resting in a jungle Fort slowly waste away, and a stack in enemy jungle wears down even with a medic.</German>
+		<Italian>[TAB]Much of the Pacific War was fought in jungle: in Malaya and Burma, on New Guinea, in the Solomons and on Bataan. It hid troops from the air and slowed every advance, but disease killed and crippled more men than the fighting. Malaria, dysentery, scrub typhus and hunger broke whole divisions, and supplies had to be carried in by hand along muddy tracks. Japanese soldiers had a saying for it: [COLOR_HIGHLIGHT_TEXT]"Java is heaven, Burma is hell, and from New Guinea no one comes back alive"[COLOR_REVERT] (Jawa wa tengoku, Biruma wa jigoku, ikite kaerenu Nyuginia). Most of the Japanese soldiers sent to New Guinea never came home.[NEWLINE][NEWLINE][TAB]In the game, jungle gives 25% defense, and malaria takes 15% of full health each turn from every unit that ends its turn there, planes in jungle Forts included. A Fort heals 12% a turn, so even troops resting in a jungle Fort slowly waste away, and a stack in enemy jungle wears down even with a medic.</Italian>
+		<Spanish>[TAB]Much of the Pacific War was fought in jungle: in Malaya and Burma, on New Guinea, in the Solomons and on Bataan. It hid troops from the air and slowed every advance, but disease killed and crippled more men than the fighting. Malaria, dysentery, scrub typhus and hunger broke whole divisions, and supplies had to be carried in by hand along muddy tracks. Japanese soldiers had a saying for it: [COLOR_HIGHLIGHT_TEXT]"Java is heaven, Burma is hell, and from New Guinea no one comes back alive"[COLOR_REVERT] (Jawa wa tengoku, Biruma wa jigoku, ikite kaerenu Nyuginia). Most of the Japanese soldiers sent to New Guinea never came home.[NEWLINE][NEWLINE][TAB]In the game, jungle gives 25% defense, and malaria takes 15% of full health each turn from every unit that ends its turn there, planes in jungle Forts included. A Fort heals 12% a turn, so even troops resting in a jungle Fort slowly waste away, and a stack in enemy jungle wears down even with a medic.</Spanish>
+	</TEXT>
 </Civ4GameText>

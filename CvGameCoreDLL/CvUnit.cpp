@@ -5030,6 +5030,21 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 37 patches; Tigran, 2 Jan 2027: "Or choice two, but Manila residents panic for 3 turns and no
+	// airlifts coming"): after a human America chose to fight for MANILA in the Philippine decision, America's team flies no units into
+	// MANILA, Aparri, Leyte or Davao until the turn in the tag <WW2_PH_NO_AIRLIFT_UNTIL n> that the event's Python leaves in the game's
+	// script data. Cost: a string search only for those four cities.
+	if (getTeam() == GET_PLAYER((PlayerTypes)1).getTeam()
+		&& ((iX == 49 && (iY == 55 || iY == 60)) || (iX == 53 && (iY == 53 || iY == 49))))
+	{
+		std::string szData = GC.getGameINLINE().getScriptData();
+		std::string::size_type iTag = szData.find("<WW2_PH_NO_AIRLIFT_UNTIL ");
+		if (iTag != std::string::npos && GC.getGameINLINE().getGameTurn() < atoi(szData.c_str() + iTag + 25))
+		{
+			return false;
+		}
+	}
+
 	// WWII Pacific+ build 29 (Tigran: "Yes block until recapture. We need our quests."): while AI Japan
 	// (player 0) has never held Manila (49,55), nobody flies units into it, human or AI. Build 25 blocked only
 	// the AI US through turn 40; the build 29b games then flew 22 and 3 units in from turn 43 on, and Manila

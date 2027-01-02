@@ -727,6 +727,16 @@
 		<DefineName>WW2_HUMAN_TEAM_AIRLIFTS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- build 37 patches (Tigran, 2 Jan 2027: "Or choice two, but Manila residents panic for 3 turns and no airlifts coming"): the Philippine decision of a human America. Fight for MANILA puts MANILA in disorder for this many turns -->
+	<Define>
+		<DefineName>WW2_PH_PANIC_TURNS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- ... and for this many turns America's team flies nothing into MANILA, Aparri, Leyte or Davao (his length not given yet; 20 proposed) -->
+	<Define>
+		<DefineName>WW2_PH_FIGHT_NO_AIRLIFT_TURNS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 	<!-- build 21: the AI US airlifts landing troops (attack, city attack, counter, artillery) to its front port, where its transports gather, until that port holds this many of them. -->
 	<Define>
 		<DefineName>WW2_AI_AIRLIFT_FRONT_CAP</DefineName>

@@ -10724,5 +10724,102 @@ def ww2TestCaveFire(iX=68, iY=67):
 	szMoves = (pGarrison.canMove() and not pGarrison.isMadeAttack()) and "can fire now" or "has used its turn: fire next turn"
 	return "Cave fire test: %s at %d,%d with 2 U.S. Marines '45 aboard, next to %s. Added: %s. The Fukkaku %s (Bombard button, click the ship)." % (pShip.getName(), pSea.getX(), pSea.getY(), pCity.getName(), ", ".join(lDone) or "nothing", szMoves)
 
+######## WWII in the Pacific+ (Tigranes, build 37 patches): the Philippine decision ########
+# Tigran (2 Jan 2027): "I want a tough choice for human player. Choice one offers free full entrenchment bonus (25%, worth 5 turns
+# of fortifying in normal case) with land units relocation by script to fort, but we place jungle there. Or choice two, but Manila
+# residents panic for 3 turns and no airlifts coming." For a human America only, whoever plays Japan; a computer America keeps the
+# open city script of CvWWIIEventManager (ww2ManilaOpenCity). Once, on the first of turns 23-24 when Japan holds Aparri and America
+# holds MANILA, the moment the script would act.
+# 1. War Plan Orange 3: the 1st Philippine Infantry Division and the 7 reserve divisions move from MANILA to the Bataan fort (48,56,
+#    jungle since build 37 patches), else (48,57), else (48,58), the first without Japanese units, with the full fortify bonus at
+#    once (MAX_FORTIFY_TURNS, 5 x 5% = 25%), which they keep while they stay. Artillery, flak and everything else stay in MANILA. No
+#    Immobile Garrison and no scripted surrender: the player decides what Bataan does.
+# 2. Fight for MANILA: nothing moves, MANILA is in disorder for WW2_PH_PANIC_TURNS turns (3), and America's team flies nothing
+#    into MANILA, Aparri, Leyte or Davao for WW2_PH_FIGHT_NO_AIRLIFT_TURNS turns (20; the DLL reads the tag, CvUnit::canAirliftAt).
+# Cost: one look at MANILA's units once.
+
+tWW2PhManila = (49, 55)
+tWW2PhAparri = (49, 60)
+tWW2PhPocket = ((48, 56), (48, 57), (48, 58))
+lWW2PhDivisions = ("1st Philippine Infantry Division", "21st Philippine Infantry Div. (Res.)", "31st Philippine Infantry Div. (Res.)", "11th Philippine Infantry Div. (Res.)", "41st Philippine Infantry Div. (Res.)", "51st Philippine Infantry Div. (Res.)", "71st Philippine Infantry Div. (Res.)", "Philippine Army Reserves")
+
+def ww2PhDefine(szName, iDefault):
+	iValue = gc.getDefineINT(szName)
+	if iValue <= 0:
+		return iDefault
+	return iValue
+
+def canTriggerPhDecision(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 1 or ww2EventDone("WW2_PH_DECISION") or not gc.getPlayer(1).isHuman():
+		return False
+	iTurn = gc.getGame().getGameTurn()
+	if iTurn < 23 or iTurn > 24:
+		return False
+	return ww2OwnsCity(0, tWW2PhAparri) and ww2OwnsCity(1, tWW2PhManila)
+
+def ww2PhDone(szWhat):
+	ww2SetEventDone("WW2_PH_DECISION")
+	if gc.getGame().getScriptData().find("<WW2_MANILA_OPEN_CITY ") == -1:
+		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_MANILA_OPEN_CITY none>") # the computer's script stays off for good
+	CvUtil.pyPrint("WW2 turn %d: Philippine decision: %s" % (gc.getGame().getGameTurn(), szWhat))
+
+def ww2PhMessage(szKey, x, y):
+	szText = localText.getText(szKey, ())
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iPlayer).isAlive():
+			CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), x, y, True, True)
+
+def applyPhOpenCity(argsList):
+	if ww2EventDone("WW2_PH_DECISION"):
+		return
+	tPocket = None
+	for (x, y) in tWW2PhPocket:
+		pPlot = gc.getMap().plot(x, y)
+		if pPlot.isWater():
+			continue
+		bJapanese = False
+		for j in range(pPlot.getNumUnits()):
+			if pPlot.getUnit(j).getOwner() == 0:
+				bJapanese = True
+		if not bJapanese:
+			tPocket = (x, y)
+			break
+	if tPocket == None:
+		ww2PhDone("open city, but Japanese units hold all three Bataan tiles: the divisions stay in MANILA")
+		ww2PhMessage("TXT_KEY_WW2_PH_OPEN_CITY_BLOCKED", tWW2PhManila[0], tWW2PhManila[1])
+		return
+	iMax = gc.getDefineINT("MAX_FORTIFY_TURNS")
+	pPlot = gc.getMap().plot(tWW2PhManila[0], tWW2PhManila[1])
+	iMoved = 0
+	for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+		if unit.isNone():
+			continue
+		if unit.getOwner() == 1 and unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getNameKey() in lWW2PhDivisions:
+			unit.setXY(tPocket[0], tPocket[1], False, True, True)
+			unit.setFortifyTurns(iMax)
+			iMoved += 1
+	ww2PhDone("open city: %d Philippine divisions withdraw to Bataan (%d,%d), fortified %d turns" % (iMoved, tPocket[0], tPocket[1], iMax))
+	ww2PhMessage("TXT_KEY_WW2_MANILA_OPEN_CITY", tPocket[0], tPocket[1])
+
+def getHelpPhOpenCity(argsList):
+	return localText.getText("TXT_KEY_WW2_PH_OPEN_CITY_HELP", ())
+
+def applyPhFight(argsList):
+	if ww2EventDone("WW2_PH_DECISION"):
+		return
+	iPanic = ww2PhDefine("WW2_PH_PANIC_TURNS", 3)
+	iNoAirlift = ww2PhDefine("WW2_PH_FIGHT_NO_AIRLIFT_TURNS", 20)
+	iTurn = gc.getGame().getGameTurn()
+	pPlot = gc.getMap().plot(tWW2PhManila[0], tWW2PhManila[1])
+	if pPlot.isCity():
+		pPlot.getPlotCity().changeOccupationTimer(iPanic)
+	gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_PH_NO_AIRLIFT_UNTIL %d>" % (iTurn + iNoAirlift))
+	ww2PhDone("fight for MANILA: %d turns of disorder, no airlifts into the Philippines until turn %d" % (iPanic, iTurn + iNoAirlift))
+	ww2PhMessage("TXT_KEY_WW2_PH_FIGHT_DONE", tWW2PhManila[0], tWW2PhManila[1])
+
+def getHelpPhFight(argsList):
+	return localText.getText("TXT_KEY_WW2_PH_FIGHT_HELP", (ww2PhDefine("WW2_PH_PANIC_TURNS", 3), ww2PhDefine("WW2_PH_FIGHT_NO_AIRLIFT_TURNS", 20)))
+
 # build 36: the planes an event gave find a city with room as soon as the event is over. Keep this at the end of the file.
 WW2AirRoom.wrapEvents(globals())

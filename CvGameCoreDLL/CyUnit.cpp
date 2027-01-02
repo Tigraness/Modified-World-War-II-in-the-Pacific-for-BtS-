@@ -1241,6 +1241,15 @@ int CyUnit::getFortifyTurns()
 	return m_pUnit ? m_pUnit->getFortifyTurns() : -1;
 }
 
+// WWII in the Pacific+ (Tigranes, build 37 patches): the Philippine decision gives the Bataan divisions the full fortify bonus at once
+void CyUnit::setFortifyTurns(int iNewValue)
+{
+	if (m_pUnit)
+	{
+		m_pUnit->setFortifyTurns(iNewValue);
+	}
+}
+
 int CyUnit::getBlitzCount()
 {
 	return m_pUnit ? m_pUnit->getBlitzCount() : -1;
