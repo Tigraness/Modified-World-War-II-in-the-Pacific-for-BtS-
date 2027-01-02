@@ -451,19 +451,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_STRATEGY</Tag>
-		<English>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</English>
-		<French>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</French>
-		<German>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</German>
-		<Italian>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</Italian>
-		<Spanish>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</Spanish>
+		<English>Peacetime economy at low upkeep: your largest cities stay content, every specialist gives extra research and every city tile gives +1 commerce, but corporations cost 25% more and war weariness is 25% higher.</English>
+		<French>Peacetime economy at low upkeep: your largest cities stay content, every specialist gives extra research and every city tile gives +1 commerce, but corporations cost 25% more and war weariness is 25% higher.</French>
+		<German>Peacetime economy at low upkeep: your largest cities stay content, every specialist gives extra research and every city tile gives +1 commerce, but corporations cost 25% more and war weariness is 25% higher.</German>
+		<Italian>Peacetime economy at low upkeep: your largest cities stay content, every specialist gives extra research and every city tile gives +1 commerce, but corporations cost 25% more and war weariness is 25% higher.</Italian>
+		<Spanish>Peacetime economy at low upkeep: your largest cities stay content, every specialist gives extra research and every city tile gives +1 commerce, but corporations cost 25% more and war weariness is 25% higher.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_FREE_MARKET_STRATEGY</Tag>
-		<English>Cheap to run: corporations cost half as much and each city gets an extra trade route.</English>
-		<French>Cheap to run: corporations cost half as much and each city gets an extra trade route.</French>
-		<German>Cheap to run: corporations cost half as much and each city gets an extra trade route.</German>
-		<Italian>Cheap to run: corporations cost half as much and each city gets an extra trade route.</Italian>
-		<Spanish>Cheap to run: corporations cost half as much and each city gets an extra trade route.</Spanish>
+		<English>Medium upkeep: corporations cost half as much, trade routes also give 1 hammer for every 4 commerce, and only under State Capitalism can cities build Culture and Research instead of Wealth.</English>
+		<French>Medium upkeep: corporations cost half as much, trade routes also give 1 hammer for every 4 commerce, and only under State Capitalism can cities build Culture and Research instead of Wealth.</French>
+		<German>Medium upkeep: corporations cost half as much, trade routes also give 1 hammer for every 4 commerce, and only under State Capitalism can cities build Culture and Research instead of Wealth.</German>
+		<Italian>Medium upkeep: corporations cost half as much, trade routes also give 1 hammer for every 4 commerce, and only under State Capitalism can cities build Culture and Research instead of Wealth.</Italian>
+		<Spanish>Medium upkeep: corporations cost half as much, trade routes also give 1 hammer for every 4 commerce, and only under State Capitalism can cities build Culture and Research instead of Wealth.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_HEREDITARY_RULE_STRATEGY</Tag>
@@ -475,11 +475,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MERCANTILISM_STRATEGY</Tag>
-		<English>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</English>
-		<French>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</French>
-		<German>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</German>
-		<Italian>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</Italian>
-		<Spanish>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</Spanish>
+		<English>Neutral nations only: workers build 50% faster, and Cottages, Hamlets, Villages and Towns give +1 production.</English>
+		<French>Neutral nations only: workers build 50% faster, and Cottages, Hamlets, Villages and Towns give +1 production.</French>
+		<German>Neutral nations only: workers build 50% faster, and Cottages, Hamlets, Villages and Towns give +1 production.</German>
+		<Italian>Neutral nations only: workers build 50% faster, and Cottages, Hamlets, Villages and Towns give +1 production.</Italian>
+		<Spanish>Neutral nations only: workers build 50% faster, and Cottages, Hamlets, Villages and Towns give +1 production.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MOBILIZATION_STRATEGY</Tag>
@@ -507,11 +507,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_PROPERTY_STRATEGY</Tag>
-		<English>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</English>
-		<French>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</French>
-		<German>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</German>
-		<Italian>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</Italian>
-		<Spanish>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</Spanish>
+		<English>Communist nations only, at low upkeep: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate, corporations do nothing and cities can build only Wealth.</English>
+		<French>Communist nations only, at low upkeep: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate, corporations do nothing and cities can build only Wealth.</French>
+		<German>Communist nations only, at low upkeep: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate, corporations do nothing and cities can build only Wealth.</German>
+		<Italian>Communist nations only, at low upkeep: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate, corporations do nothing and cities can build only Wealth.</Italian>
+		<Spanish>Communist nations only, at low upkeep: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate, corporations do nothing and cities can build only Wealth.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_THEOCRACY_STRATEGY</Tag>
@@ -523,11 +523,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_UNIVERSAL_SUFFRAGE_STRATEGY</Tag>
-		<English>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</English>
-		<French>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</French>
-		<German>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</German>
-		<Italian>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</Italian>
-		<Spanish>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</Spanish>
+		<English>Allied government: buy production with gold, each city gets an extra trade route and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</English>
+		<French>Allied government: buy production with gold, each city gets an extra trade route and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</French>
+		<German>Allied government: buy production with gold, each city gets an extra trade route and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</German>
+		<Italian>Allied government: buy production with gold, each city gets an extra trade route and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</Italian>
+		<Spanish>Allied government: buy production with gold, each city gets an extra trade route and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_VASSALAGE_STRATEGY</Tag>

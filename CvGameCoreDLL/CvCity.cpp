@@ -2319,8 +2319,102 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 }
 
 
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 37). Tigran, 2 Jan 2027: "Only State Capitalism enables */
+/* cities to build Culture and Research, by default cities now can only build Wealth." (also     */
+/* under Communism and for the computer). Free Market (CIVIC_SERFDOM) is now State Capitalism,   */
+/* Consumer Goods (CIVIC_DECENTRALIZATION) is Free Labor. A missing civic type opens every       */
+/* process, so the rule switches itself off rather than break a city. Cost: a few compares.      */
+/************************************************************************************************/
+static int getWW2StateCapitalismCivicType()
+{
+	static int iCivic = -2;
+	if (iCivic == -2)
+	{
+		iCivic = GC.getInfoTypeForString("CIVIC_SERFDOM", true);
+	}
+	return iCivic;
+}
+
+bool isWW2StateCapitalismCivic(CivicTypes eCivic)
+{
+	int iCivic = getWW2StateCapitalismCivicType();
+	return (iCivic >= 0 && eCivic == (CivicTypes)iCivic);
+}
+
+static int getWW2FreeLaborCivicType()
+{
+	static int iCivic = -2;
+	if (iCivic == -2)
+	{
+		iCivic = GC.getInfoTypeForString("CIVIC_DECENTRALIZATION", true);
+	}
+	return iCivic;
+}
+
+bool isWW2FreeLaborCivic(CivicTypes eCivic)
+{
+	int iCivic = getWW2FreeLaborCivicType();
+	return (iCivic >= 0 && eCivic == (CivicTypes)iCivic);
+}
+
+bool isWW2ProcessNeedsStateCapitalism(ProcessTypes eProcess)
+{
+	if (eProcess == NO_PROCESS)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		if (iI != COMMERCE_GOLD && GC.getProcessInfo(eProcess).getProductionToCommerceModifier(iI) > 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool isWW2ProcessOpen(PlayerTypes ePlayer, ProcessTypes eProcess)
+{
+	if (ePlayer == NO_PLAYER || !isWW2ProcessNeedsStateCapitalism(eProcess))
+	{
+		return true;
+	}
+	int iCivic = getWW2StateCapitalismCivicType();
+	if (iCivic < 0)
+	{
+		return true;
+	}
+	return GET_PLAYER(ePlayer).isCivic((CivicTypes)iCivic);
+}
+
+int getWW2FreeLaborCityCommerce(PlayerTypes ePlayer)
+{
+	int iCivic = getWW2FreeLaborCivicType();
+	if (ePlayer == NO_PLAYER || iCivic < 0 || !GET_PLAYER(ePlayer).isCivic((CivicTypes)iCivic))
+	{
+		return 0;
+	}
+	return getWW2FreeLaborCityCommerceDefine();
+}
+
+int getWW2FreeLaborCityCommerceDefine()
+{
+	int iCommerce = 1;
+	GC.getDefinesVarSystem()->GetValue("WW2_FREE_LABOR_CITY_COMMERCE", iCommerce);
+	return std::max(0, iCommerce);
+}
+
+
 bool CvCity::canMaintain(ProcessTypes eProcess, bool bContinue) const
 {
+	// WWII in the Pacific+ (Tigranes, build 37): Culture and Research only under State Capitalism. Checked first, so the
+	// Python callbacks below are not even asked for a closed process (and cannot open it)
+	if (!isWW2ProcessOpen(getOwnerINLINE(), eProcess))
+	{
+		return false;
+	}
+
 	CyCity* pyCity = new CyCity((CvCity*)this);
 	CyArgsList argsList;
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class

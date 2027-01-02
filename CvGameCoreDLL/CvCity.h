@@ -1197,4 +1197,12 @@ protected:
 	virtual bool AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist = NO_SPECIALIST) = 0;
 };
 
+// WWII in the Pacific+ (Tigranes, build 37): State Capitalism (CIVIC_SERFDOM) and Free Labor (CIVIC_DECENTRALIZATION)
+bool isWW2StateCapitalismCivic(CivicTypes eCivic);
+bool isWW2FreeLaborCivic(CivicTypes eCivic);
+bool isWW2ProcessNeedsStateCapitalism(ProcessTypes eProcess);	// every process but Wealth (one that makes anything but gold)
+bool isWW2ProcessOpen(PlayerTypes ePlayer, ProcessTypes eProcess);	// false: this nation may only build Wealth
+int getWW2FreeLaborCityCommerce(PlayerTypes ePlayer);	// extra commerce on each city tile under Free Labor
+int getWW2FreeLaborCityCommerceDefine();	// WW2_FREE_LABOR_CITY_COMMERCE, 1 if the define is missing
+
 #endif

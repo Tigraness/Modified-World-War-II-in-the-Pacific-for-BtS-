@@ -4900,6 +4900,22 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		szHelpText.append(gDLL->getText("TXT_KEY_WW2_CIVIC_INTERVENTION_BUILDING"));
 	}
 
+	// WWII in the Pacific+ (build 37): State Capitalism opens Culture and Research; Free Labor's commerce on city tiles
+	if (isWW2StateCapitalismCivic(eCivic))
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText("TXT_KEY_WW2_CIVIC_STATE_CAPITALISM_PROCESS"));
+	}
+	if (isWW2FreeLaborCivic(eCivic))
+	{
+		int iWW2CityCommerce = getWW2FreeLaborCityCommerceDefine();
+		if (iWW2CityCommerce > 0)
+		{
+			szHelpText.append(NEWLINE);
+			szHelpText.append(gDLL->getText("TXT_KEY_WW2_CIVIC_FREE_LABOR_CITY_COMMERCE", iWW2CityCommerce));
+		}
+	}
+
 	//	Population Unhealthiness
 	if (GC.getCivicInfo(eCivic).isNoUnhealthyPopulation())
 	{
@@ -8685,6 +8701,23 @@ void CvGameTextMgr::setProcessHelp(CvWStringBuffer &szBuffer, ProcessTypes eProc
 			szBuffer.append(gDLL->getText("TXT_KEY_PROCESS_CONVERTS", GC.getProcessInfo(eProcess).getProductionToCommerceModifier(iI), GC.getYieldInfo(YIELD_PRODUCTION).getChar(), GC.getCommerceInfo((CommerceTypes) iI).getChar()));
 		}
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 37): every process but Wealth needs State Capitalism; red when the active nation lacks it
+	if (isWW2ProcessNeedsStateCapitalism(eProcess))
+	{
+		PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+		bool bWW2Open = (eActivePlayer == NO_PLAYER) || isWW2ProcessOpen(eActivePlayer, eProcess);
+		szBuffer.append(NEWLINE);
+		if (!bWW2Open)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_COLOR_NEGATIVE"));
+		}
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_PROCESS_NEEDS_STATE_CAPITALISM"));
+		if (!bWW2Open)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_COLOR_REVERT"));
+		}
+	}
 }
 
 void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
@@ -12356,6 +12389,13 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_BASE_YIELD", info.getTextKeyWide(), iBaseProduction, info.getChar()));
 	szBuffer.append(NEWLINE);
 
+	// WWII in the Pacific+ (Tigranes, build 37): hammers from trade routes (State Capitalism), already part of the base above
+	if (eYieldType != YIELD_COMMERCE && city.getTradeYield(eYieldType) > 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_HELP_TRADE_YIELD", city.getTradeYield(eYieldType), info.getChar()));
+		szBuffer.append(NEWLINE);
+	}
+
 	int iBaseModifier = 100;
 
 	// Buildings
@@ -13949,6 +13989,14 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_TOTAL", iProfit));
+
+			// WWII in the Pacific+ (Tigranes, build 37): State Capitalism turns part of the route's commerce into hammers too
+			int iWW2TradeHammerPercent = GET_PLAYER(pCity->getOwnerINLINE()).getTradeYieldModifier(YIELD_PRODUCTION);
+			if (iWW2TradeHammerPercent > 0)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS", iWW2TradeHammerPercent, pCity->getTradeYield(YIELD_PRODUCTION)));
+			}
 		}
 	}
 }

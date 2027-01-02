@@ -6453,6 +6453,12 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 				{
 					iYield += ((pCity->getPopulation() + GC.getYieldInfo(eYield).getPopulationChangeOffset()) / GC.getYieldInfo(eYield).getPopulationChangeDivisor());
 				}
+				// WWII in the Pacific+ (Tigranes, build 37): Free Labor gives +1 commerce on every city tile
+				// (WW2_FREE_LABOR_CITY_COMMERCE). Tigran, 2 Jan 2027: "extra commerce (coin symbol in game) in city center"
+				if (eYield == YIELD_COMMERCE)
+				{
+					iYield += getWW2FreeLaborCityCommerce(ePlayer);
+				}
 				bCity = true;
 			}
 		}

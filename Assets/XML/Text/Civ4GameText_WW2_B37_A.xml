@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): build 37 text, civics, great people and difficulty levels -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIC_STATE_CAPITALISM_PROCESS</Tag>
+		<English>[ICON_BULLET]Cities can build Culture and Research (under every other Labor civic they can build only Wealth)</English>
+		<French>[ICON_BULLET]Cities can build Culture and Research (under every other Labor civic they can build only Wealth)</French>
+		<German>[ICON_BULLET]Cities can build Culture and Research (under every other Labor civic they can build only Wealth)</German>
+		<Italian>[ICON_BULLET]Cities can build Culture and Research (under every other Labor civic they can build only Wealth)</Italian>
+		<Spanish>[ICON_BULLET]Cities can build Culture and Research (under every other Labor civic they can build only Wealth)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIC_FREE_LABOR_CITY_COMMERCE</Tag>
+		<English>[ICON_BULLET]+%d1[ICON_COMMERCE] on every city tile</English>
+		<French>[ICON_BULLET]+%d1[ICON_COMMERCE] on every city tile</French>
+		<German>[ICON_BULLET]+%d1[ICON_COMMERCE] on every city tile</German>
+		<Italian>[ICON_BULLET]+%d1[ICON_COMMERCE] on every city tile</Italian>
+		<Spanish>[ICON_BULLET]+%d1[ICON_COMMERCE] on every city tile</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PROCESS_NEEDS_STATE_CAPITALISM</Tag>
+		<English>Needs State Capitalism (without it cities can build only Wealth)</English>
+		<French>Needs State Capitalism (without it cities can build only Wealth)</French>
+		<German>Needs State Capitalism (without it cities can build only Wealth)</German>
+		<Italian>Needs State Capitalism (without it cities can build only Wealth)</Italian>
+		<Spanish>Needs State Capitalism (without it cities can build only Wealth)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_HELP_TRADE_YIELD</Tag>
+		<English>[ICON_BULLET]Of this, +%d1%F2 from trade routes (State Capitalism)</English>
+		<French>[ICON_BULLET]Of this, +%d1%F2 from trade routes (State Capitalism)</French>
+		<German>[ICON_BULLET]Of this, +%d1%F2 from trade routes (State Capitalism)</German>
+		<Italian>[ICON_BULLET]Of this, +%d1%F2 from trade routes (State Capitalism)</Italian>
+		<Spanish>[ICON_BULLET]Of this, +%d1%F2 from trade routes (State Capitalism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TRADE_ROUTE_HAMMERS</Tag>
+		<English>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</English>
+		<French>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</French>
+		<German>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</German>
+		<Italian>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</Italian>
+		<Spanish>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STATE_CAPITALISM_PEDIA</Tag>
+		<English>[TAB]In the Second World War every great power ran its war industry through a partnership of the state and big business. In Japan the National General Mobilization Law of 1938 let the government direct capital, labor and raw materials, while the zaibatsu, Mitsubishi, Mitsui, Sumitomo and Yasuda among them, built the ships, planes and guns. In the United States the Defense Plant Corporation, set up in 1940, paid for new factories that private firms ran for the government, and in China the Nationalist National Resources Commission ran state mines, steel works and power plants. Profits, prices and orders were set in the capital; the factories stayed in private hands.[PARAGRAPH:2]In the game State Capitalism has medium upkeep. Corporations cost half as much, and trade routes give 1 [ICON_PRODUCTION] for every 4 [ICON_COMMERCE] they bring, on top of the commerce itself. It is the only civic under which cities can build Culture and Research; under every other Labor civic they can build only Wealth. The extra trade route it once gave now comes with Democracy.</English>
+		<French>[TAB]In the Second World War every great power ran its war industry through a partnership of the state and big business. In Japan the National General Mobilization Law of 1938 let the government direct capital, labor and raw materials, while the zaibatsu, Mitsubishi, Mitsui, Sumitomo and Yasuda among them, built the ships, planes and guns. In the United States the Defense Plant Corporation, set up in 1940, paid for new factories that private firms ran for the government, and in China the Nationalist National Resources Commission ran state mines, steel works and power plants. Profits, prices and orders were set in the capital; the factories stayed in private hands.[PARAGRAPH:2]In the game State Capitalism has medium upkeep. Corporations cost half as much, and trade routes give 1 [ICON_PRODUCTION] for every 4 [ICON_COMMERCE] they bring, on top of the commerce itself. It is the only civic under which cities can build Culture and Research; under every other Labor civic they can build only Wealth. The extra trade route it once gave now comes with Democracy.</French>
+		<German>[TAB]In the Second World War every great power ran its war industry through a partnership of the state and big business. In Japan the National General Mobilization Law of 1938 let the government direct capital, labor and raw materials, while the zaibatsu, Mitsubishi, Mitsui, Sumitomo and Yasuda among them, built the ships, planes and guns. In the United States the Defense Plant Corporation, set up in 1940, paid for new factories that private firms ran for the government, and in China the Nationalist National Resources Commission ran state mines, steel works and power plants. Profits, prices and orders were set in the capital; the factories stayed in private hands.[PARAGRAPH:2]In the game State Capitalism has medium upkeep. Corporations cost half as much, and trade routes give 1 [ICON_PRODUCTION] for every 4 [ICON_COMMERCE] they bring, on top of the commerce itself. It is the only civic under which cities can build Culture and Research; under every other Labor civic they can build only Wealth. The extra trade route it once gave now comes with Democracy.</German>
+		<Italian>[TAB]In the Second World War every great power ran its war industry through a partnership of the state and big business. In Japan the National General Mobilization Law of 1938 let the government direct capital, labor and raw materials, while the zaibatsu, Mitsubishi, Mitsui, Sumitomo and Yasuda among them, built the ships, planes and guns. In the United States the Defense Plant Corporation, set up in 1940, paid for new factories that private firms ran for the government, and in China the Nationalist National Resources Commission ran state mines, steel works and power plants. Profits, prices and orders were set in the capital; the factories stayed in private hands.[PARAGRAPH:2]In the game State Capitalism has medium upkeep. Corporations cost half as much, and trade routes give 1 [ICON_PRODUCTION] for every 4 [ICON_COMMERCE] they bring, on top of the commerce itself. It is the only civic under which cities can build Culture and Research; under every other Labor civic they can build only Wealth. The extra trade route it once gave now comes with Democracy.</Italian>
+		<Spanish>[TAB]In the Second World War every great power ran its war industry through a partnership of the state and big business. In Japan the National General Mobilization Law of 1938 let the government direct capital, labor and raw materials, while the zaibatsu, Mitsubishi, Mitsui, Sumitomo and Yasuda among them, built the ships, planes and guns. In the United States the Defense Plant Corporation, set up in 1940, paid for new factories that private firms ran for the government, and in China the Nationalist National Resources Commission ran state mines, steel works and power plants. Profits, prices and orders were set in the capital; the factories stayed in private hands.[PARAGRAPH:2]In the game State Capitalism has medium upkeep. Corporations cost half as much, and trade routes give 1 [ICON_PRODUCTION] for every 4 [ICON_COMMERCE] they bring, on top of the commerce itself. It is the only civic under which cities can build Culture and Research; under every other Labor civic they can build only Wealth. The extra trade route it once gave now comes with Democracy.</Spanish>
+	</TEXT>
+</Civ4GameText>
