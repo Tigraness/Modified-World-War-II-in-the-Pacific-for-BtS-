@@ -12454,7 +12454,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(gDLL->getText("TXT_KEY_WW2_HELP_TRADE_YIELD", city.getTradeYield(eYieldType), info.getChar()));
 		// build 37 patches: the exact hammers with two decimals when the game dropped a fraction
 		int iWW2Exact = (eYieldType == YIELD_PRODUCTION) ? ww2TradeHammersTimes100(&city, NULL) : 0;
-		if (iWW2Exact % 100 != 0)
+		if (iWW2Exact % 100 != 0 || city.getWW2TradeHammerCarry() > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_WW2_HELP_TRADE_YIELD_EXACT", ww2Hundredths(iWW2Exact).GetCString(), info.getChar()));
 		}
@@ -14066,10 +14066,11 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS", iWW2TradeHammerPercent));
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS_VALUE", ww2Hundredths(iWW2Route).GetCString(), ww2Hundredths(iWW2All).GetCString()));
-				if (iWW2All % 100 != 0)
+				int iWW2Carry = pCity->getWW2TradeHammerCarry(); // build 37 patches: fractions carry over
+				if (iWW2All % 100 != 0 || iWW2Carry > 0)
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS_WHOLE", pCity->getTradeYield(YIELD_PRODUCTION)));
+					szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS_WHOLE", ww2Hundredths(iWW2Carry).GetCString(), pCity->getTradeYield(YIELD_PRODUCTION), ww2Hundredths((iWW2All + iWW2Carry) % 100).GetCString()));
 				}
 			}
 		}

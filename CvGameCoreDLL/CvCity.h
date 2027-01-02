@@ -624,6 +624,9 @@ public:
 	int getBaseTradeProfit(CvCity* pCity) const;
 	int calculateTradeProfit(CvCity* pCity) const;															// Exposed to Python
 	int calculateTradeYield(YieldTypes eIndex, int iTradeProfit) const;					// Exposed to Python
+	int getWW2TradeHammerCarry() const;	// build 37 patches: State Capitalism hammer hundredths carried to the next turn
+	int getWW2TradeHammersTimes100() const;	// build 37 patches: this turn's trade route hammers in hundredths, before the carry
+	void doWW2TradeHammerCarry();
 	void setTradeYield(YieldTypes eIndex, int iNewValue);
 
 	int getExtraSpecialistYield(YieldTypes eIndex) const;																				// Exposed to Python
@@ -1018,6 +1021,7 @@ protected:
 	bool m_bWW2ConquestResistance;	// build 36: resisting since it was conquered (not a revolt)
 	bool m_bWW2FreeBuildingOwed;	// build 36: the owner has not picked the free building yet
 	int m_iWW2LandmassFreeBonus;	// build 35: Oil from a Synthetic Oil Plant here, for this landmass only
+	int m_iWW2TradeHammerCarry;	// build 37 patches: hundredths of a trade route hammer carried to the next turn (0-99)
 	int m_iConscriptAngerTimer;
 	int m_iDefyResolutionAngerTimer;
 	int m_iHappinessTimer;

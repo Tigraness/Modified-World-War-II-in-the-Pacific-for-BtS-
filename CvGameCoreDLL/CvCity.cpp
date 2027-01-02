@@ -408,6 +408,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iWW2TurnsCutOff = 0;
 	m_iWW2PowRushTurn = -1;
 	m_iWW2LandmassFreeBonus = 0;
+	m_iWW2TradeHammerCarry = 0;
 	m_bWW2ConquestResistance = false;
 	m_bWW2FreeBuildingOwed = false;
 	m_iConscriptAngerTimer = 0;
@@ -926,6 +927,8 @@ void CvCity::doTurn()
 	doPlotCulture(false, getOwnerINLINE(), getCommerceRate(COMMERCE_CULTURE));
 
 	doProduction(bAllowNoProduction);
+
+	doWW2TradeHammerCarry(); // build 37 patches: after this turn's hammers are used
 
 	doDecay();
 
@@ -8455,6 +8458,46 @@ int CvCity::calculateTradeProfit(CvCity* pCity) const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 37 patches; Tigran, 2 Jan 2027: "Carry fractions over"): State Capitalism turns 25% of a
+// city's trade route commerce into hammers. The game keeps whole hammers only, so 6 commerce gave +1, not 1.5. Now the hundredths
+// that do not make a whole hammer are kept in m_iWW2TradeHammerCarry (saved with the city) and added next turn: 1.50 a turn gives
+// +1, +2, +1, +2... The trade yield is (this turn's hundredths + carry) / 100; at the end of the city's turn, after its
+// production is done, the carry becomes the remainder. A loop over the city's few routes once a turn: no measurable cost.
+int CvCity::getWW2TradeHammerCarry() const
+{
+	return m_iWW2TradeHammerCarry;
+}
+
+int CvCity::getWW2TradeHammersTimes100() const
+{
+	int iPercent = GET_PLAYER(getOwnerINLINE()).getTradeYieldModifier(YIELD_PRODUCTION);
+	if (iPercent <= 0)
+	{
+		return 0;
+	}
+	int iProfit = 0;
+	for (int iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+	{
+		CvCity* pTradeCity = getTradeCity(iI);
+		if (pTradeCity != NULL)
+		{
+			iProfit += calculateTradeProfit(pTradeCity);
+		}
+	}
+	return iProfit * iPercent;
+}
+
+void CvCity::doWW2TradeHammerCarry()
+{
+	int iExact = getWW2TradeHammersTimes100();
+	if (iExact <= 0)
+	{
+		return; // no State Capitalism or no routes this turn: the carry waits
+	}
+	m_iWW2TradeHammerCarry = (iExact + m_iWW2TradeHammerCarry) % 100;
+	setTradeYield(YIELD_PRODUCTION, (iExact + m_iWW2TradeHammerCarry) / 100);
+}
+
 int CvCity::calculateTradeYield(YieldTypes eIndex, int iTradeProfit) const
 {
 	if ((iTradeProfit > 0) && (GET_PLAYER(getOwnerINLINE()).getTradeYieldModifier(eIndex) > 0))
@@ -11265,6 +11308,12 @@ void CvCity::updateTradeRoutes()
 
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
+		// build 37 patches: State Capitalism's trade route hammers keep their fraction from turn to turn (doWW2TradeHammerCarry)
+		if ((YieldTypes)iI == YIELD_PRODUCTION && iTradeProfit > 0 && GET_PLAYER(getOwnerINLINE()).getTradeYieldModifier(YIELD_PRODUCTION) > 0)
+		{
+			setTradeYield(YIELD_PRODUCTION, (iTradeProfit * GET_PLAYER(getOwnerINLINE()).getTradeYieldModifier(YIELD_PRODUCTION) + m_iWW2TradeHammerCarry) / 100);
+			continue;
+		}
 		setTradeYield(((YieldTypes)iI), calculateTradeYield(((YieldTypes)iI), iTradeProfit)); // XXX could take this out if handled when CvPlotGroup changes...
 	}
 
@@ -12874,13 +12923,17 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(&m_bWW2ConquestResistance);
 		pStream->Read(&m_bWW2FreeBuildingOwed);
 	}
+	if (uiFlag >= 5)
+	{
+		pStream->Read(&m_iWW2TradeHammerCarry);
+	}
 }
 
 void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=4;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30); 3: Oil kept on this landmass (build 35); 4: resisting since conquest (build 36)
+	uint uiFlag=5;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30); 3: Oil kept on this landmass (build 35); 4: resisting since conquest (build 36); 5: trade hammer carry (build 37 patches)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -13101,6 +13154,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iWW2LandmassFreeBonus);
 	pStream->Write(m_bWW2ConquestResistance);
 	pStream->Write(m_bWW2FreeBuildingOwed);
+	pStream->Write(m_iWW2TradeHammerCarry);
 }
 
 

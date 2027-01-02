@@ -35,11 +35,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_HELP_TRADE_YIELD_EXACT</Tag>
-		<English> (%s1%F2 before the fraction is dropped)</English>
-		<French> (%s1%F2 before the fraction is dropped)</French>
-		<German> (%s1%F2 before the fraction is dropped)</German>
-		<Italian> (%s1%F2 before the fraction is dropped)</Italian>
-		<Spanish> (%s1%F2 before the fraction is dropped)</Spanish>
+		<English> (%s1%F2 a turn from routes; the fraction carries over to the next turn)</English>
+		<French> (%s1%F2 a turn from routes; the fraction carries over to the next turn)</French>
+		<German> (%s1%F2 a turn from routes; the fraction carries over to the next turn)</German>
+		<Italian> (%s1%F2 a turn from routes; the fraction carries over to the next turn)</Italian>
+		<Spanish> (%s1%F2 a turn from routes; the fraction carries over to the next turn)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_TRADE_ROUTE_HAMMERS</Tag>
@@ -59,11 +59,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_TRADE_ROUTE_HAMMERS_WHOLE</Tag>
-		<English>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</English>
-		<French>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</French>
-		<German>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</German>
-		<Italian>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</Italian>
-		<Spanish>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</Spanish>
+		<English>With %s1[ICON_PRODUCTION] carried over from earlier turns the city gets +%d2[ICON_PRODUCTION] this turn and carries %s3[ICON_PRODUCTION] to the next</English>
+		<French>With %s1[ICON_PRODUCTION] carried over from earlier turns the city gets +%d2[ICON_PRODUCTION] this turn and carries %s3[ICON_PRODUCTION] to the next</French>
+		<German>With %s1[ICON_PRODUCTION] carried over from earlier turns the city gets +%d2[ICON_PRODUCTION] this turn and carries %s3[ICON_PRODUCTION] to the next</German>
+		<Italian>With %s1[ICON_PRODUCTION] carried over from earlier turns the city gets +%d2[ICON_PRODUCTION] this turn and carries %s3[ICON_PRODUCTION] to the next</Italian>
+		<Spanish>With %s1[ICON_PRODUCTION] carried over from earlier turns the city gets +%d2[ICON_PRODUCTION] this turn and carries %s3[ICON_PRODUCTION] to the next</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_CAPITALISM_PEDIA</Tag>
