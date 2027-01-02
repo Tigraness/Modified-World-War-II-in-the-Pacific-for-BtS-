@@ -73,4 +73,12 @@
 		<Italian>[TAB]In the Second World War every great power ran its war industry through a partnership of the state and big business. In Japan the National General Mobilization Law of 1938 let the government direct capital, labor and raw materials, while the zaibatsu, Mitsubishi, Mitsui, Sumitomo and Yasuda among them, built the ships, planes and guns. In the United States the Defense Plant Corporation, set up in 1940, paid for new factories that private firms ran for the government, and in China the Nationalist National Resources Commission ran state mines, steel works and power plants. Profits, prices and orders were set in the capital; the factories stayed in private hands.[PARAGRAPH:2]In the game State Capitalism has medium upkeep. Corporations cost half as much, and trade routes give 1 [ICON_PRODUCTION] for every 4 [ICON_COMMERCE] they bring, on top of the commerce itself. It is the only civic under which cities can build Culture and Research; under every other Labor civic they can build only Wealth. The extra trade route it once gave now comes with Democracy.</Italian>
 		<Spanish>[TAB]In the Second World War every great power ran its war industry through a partnership of the state and big business. In Japan the National General Mobilization Law of 1938 let the government direct capital, labor and raw materials, while the zaibatsu, Mitsubishi, Mitsui, Sumitomo and Yasuda among them, built the ships, planes and guns. In the United States the Defense Plant Corporation, set up in 1940, paid for new factories that private firms ran for the government, and in China the Nationalist National Resources Commission ran state mines, steel works and power plants. Profits, prices and orders were set in the capital; the factories stayed in private hands.[PARAGRAPH:2]In the game State Capitalism has medium upkeep. Corporations cost half as much, and trade routes give 1 [ICON_PRODUCTION] for every 4 [ICON_COMMERCE] they bring, on top of the commerce itself. It is the only civic under which cities can build Culture and Research; under every other Labor civic they can build only Wealth. The extra trade route it once gave now comes with Democracy.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FORT_AT</Tag>
+		<English>the Fort at %d1,%d2</English>
+		<French>the Fort at %d1,%d2</French>
+		<German>the Fort at %d1,%d2</German>
+		<Italian>the Fort at %d1,%d2</Italian>
+		<Spanish>the Fort at %d1,%d2</Spanish>
+	</TEXT>
 </Civ4GameText>

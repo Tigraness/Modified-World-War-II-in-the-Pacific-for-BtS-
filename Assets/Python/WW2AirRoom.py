@@ -17,7 +17,11 @@
 ##   extra planes of Phnom-Penh, Formosa and three other bases moved to bases with room), and a city that loses its
 ##   Airbase keeps its planes, as before.
 ## - A game saved before this rule is tidied once (tidyOldSave).
-## Cost: a list that is nearly always empty, looked at once per player turn.
+## - Build 37 patches (Tigran, 2 Jan 2027: "Japan should treat Vichy and Thai cities and Forts as her own when placing planes or
+##   units"): Japan's planes may go to the cities of her vassals (Vichy France while it is one, Siam) and to the Forts of all three,
+##   nearest first, as if they were her own. A Fort holds 2 planes of each team (CITY_AIR_UNIT_CAPACITY). Other nations: own cities only.
+## Cost: a list that is nearly always empty, looked at once per player turn. Finding a base for a Japanese plane also looks at the
+## Forts: the map is scanned for them once a turn at most, and only when a Japanese plane needs a base.
 
 from CvPythonExtensions import *
 import CvUtil
@@ -28,8 +32,10 @@ localText = CyTranslator()
 TAG_WAIT = "<WW2_AIR_WAIT="	# planes over the limit with no city to go to: owner:id,owner:id
 TAG_TIDY = "<WW2_AIR_TIDY>"	# this game needs no tidying (again)
 FIRST_TURN = 22			# the scenario's first turn
+JAPAN = 0
 
 lNew = []	# (owner, unit id) of planes not looked at yet
+tForts = (-1, [])	# build 37 patches: (game turn, [(x, y)] of the tiles with a Fort), made when first needed in a turn
 iDepth = 0	# how many event functions are running inside each other
 
 def reset():
@@ -52,26 +58,81 @@ def room(pPlot, iTeam):
 	pCity = pPlot.getPlotCity()
 	return pCity.getAirUnitCapacity(pCity.getTeam()) - pPlot.countNumAirUnits(iTeam)
 
-def findBase(iPlayer, iX, iY):
-	'''The city of this player nearest to the tile that has room for one more plane, or None. The city on the tile itself comes first;
-	one on another landmass counts as three times as far, as in CvUnit::jumpToNearestValidPlot.'''
-	pPlayer = gc.getPlayer(iPlayer)
-	iTeam = pPlayer.getTeam()
+def basePlayers(iPlayer, lSkip=()):
+	'''Build 37 patches: the players whose cities take this player's planes as her own. For Japan: Japan and her vassals (Vichy France
+	while it is one, Siam), minus the players in lSkip. For anyone else: that player.'''
+	lPlayers = [iPlayer]
+	if iPlayer == JAPAN:
+		iTeam = gc.getPlayer(JAPAN).getTeam()
+		for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+			pLoop = gc.getPlayer(iLoop)
+			if iLoop != JAPAN and pLoop.isAlive() and gc.getTeam(pLoop.getTeam()).isVassal(iTeam):
+				lPlayers.append(iLoop)
+	return [i for i in lPlayers if i not in lSkip]
+
+def fortTiles():
+	'Build 37 patches: the tiles with a Fort (an improvement that acts as a city), found once a turn'
+	global tForts
+	iTurn = gc.getGame().getGameTurn()
+	if tForts[0] != iTurn:
+		lTiles = []
+		pMap = gc.getMap()
+		for i in range(pMap.numPlots()):
+			pPlot = pMap.plotByIndex(i)
+			iImprovement = pPlot.getImprovementType()
+			if iImprovement >= 0 and not pPlot.isCity() and gc.getImprovementInfo(iImprovement).isActsAsCity():
+				lTiles.append((pPlot.getX(), pPlot.getY()))
+		tForts = (iTurn, lTiles)
+	return tForts[1]
+
+def fortRoom(pPlot, iTeam):
+	'Free places for planes of this team in the Fort on this tile'
+	return gc.getDefineINT("CITY_AIR_UNIT_CAPACITY") - pPlot.countNumAirUnits(iTeam)
+
+def findBasePlot(iPlayer, iX, iY, bForts, lSkip=()):
+	'''The tile of the base nearest to (iX, iY) with room for one more plane of this player, or None: the player's cities (Japan's: also
+	her vassals', build 37 patches) and, with bForts, for Japan also the Forts of all of them. The tile itself comes first; a base on
+	another landmass counts as three times as far, as in CvUnit::jumpToNearestValidPlot. On equal distance Japan's own city wins.'''
+	iTeam = gc.getPlayer(iPlayer).getTeam()
 	iArea = gc.getMap().plot(iX, iY).getArea()
+	lPlayers = basePlayers(iPlayer, lSkip)
+	lBases = [] # (distance, rank, x, y): rank 0 own city, 1 a vassal's city, 2 a Fort
+	for iOwner in lPlayers:
+		(pCity, iter) = gc.getPlayer(iOwner).firstCity(False)
+		while pCity:
+			pPlot = pCity.plot()
+			if room(pPlot, iTeam) > 0:
+				lBases.append((plotDistance(iX, iY, pCity.getX(), pCity.getY()), int(iOwner != iPlayer), pCity.getX(), pCity.getY()))
+			(pCity, iter) = gc.getPlayer(iOwner).nextCity(iter, False)
+	if bForts and iPlayer == JAPAN:
+		for (iFX, iFY) in fortTiles():
+			pPlot = gc.getMap().plot(iFX, iFY)
+			if pPlot.getOwner() in lPlayers and fortRoom(pPlot, iTeam) > 0 and not pPlot.isVisibleEnemyUnit(iPlayer):
+				lBases.append((plotDistance(iX, iY, iFX, iFY), 2, iFX, iFY))
 	pBest = None
-	iBest = -1
-	(pCity, iter) = pPlayer.firstCity(False)
-	while pCity:
-		pPlot = pCity.plot()
-		if room(pPlot, iTeam) > 0:
-			iDistance = plotDistance(iX, iY, pCity.getX(), pCity.getY())
-			if pPlot.getArea() != iArea:
-				iDistance = iDistance * 3
-			if iBest < 0 or iDistance < iBest:
-				iBest = iDistance
-				pBest = pCity
-		(pCity, iter) = pPlayer.nextCity(iter, False)
+	tBest = None
+	for (iDistance, iRank, iBX, iBY) in lBases:
+		pPlot = gc.getMap().plot(iBX, iBY)
+		if pPlot.getArea() != iArea:
+			iDistance = iDistance * 3
+		if tBest is None or (iDistance, iRank) < tBest:
+			tBest = (iDistance, iRank)
+			pBest = pPlot
 	return pBest
+
+def findBase(iPlayer, iX, iY, lSkip=()):
+	'''The city nearest to the tile that has room for one more plane of this player, or None (cities only: Lend-Lease and the like
+	need a city). Japan's planes may use her vassals' cities too (build 37 patches).'''
+	pPlot = findBasePlot(iPlayer, iX, iY, False, lSkip)
+	if pPlot is None:
+		return None
+	return pPlot.getPlotCity()
+
+def baseName(pPlot):
+	'Build 37 patches: the name of a city, or "the Fort at x,y", for messages'
+	if pPlot.isCity():
+		return pPlot.getPlotCity().getName()
+	return localText.getText("TXT_KEY_WW2_FORT_AT", (pPlot.getX(), pPlot.getY()))
 
 def overLimit(pUnit):
 	if pUnit is None or pUnit.isNone() or pUnit.isDead() or pUnit.isCargo() or not takesRoom(pUnit.getUnitType()):
@@ -85,14 +146,14 @@ def fitIn(pUnit):
 		return True
 	iOwner = pUnit.getOwner()
 	pFrom = pUnit.plot().getPlotCity()
-	pTo = findBase(iOwner, pUnit.getX(), pUnit.getY())
+	pTo = findBasePlot(iOwner, pUnit.getX(), pUnit.getY(), True) # build 37 patches: a tile; Japan's may be a vassal's city or a Fort
 	if pTo is None:
 		return False
 	szUnit = gc.getUnitInfo(pUnit.getUnitType()).getType()
 	pUnit.setXY(pTo.getX(), pTo.getY(), False, True, False)
-	CvUtil.pyPrint("WW2 turn %d: plane limit: %s of player %d goes from %d,%d to %d,%d" % (gc.getGame().getGameTurn(), szUnit, iOwner, pFrom.getX(), pFrom.getY(), pTo.getX(), pTo.getY()))
+	CvUtil.pyPrint("WW2 turn %d: plane limit: %s of player %d goes from %d,%d to %d,%d (owner %d)" % (gc.getGame().getGameTurn(), szUnit, iOwner, pFrom.getX(), pFrom.getY(), pTo.getX(), pTo.getY(), pTo.getOwner()))
 	if gc.getPlayer(iOwner).isHuman():
-		szText = localText.getText("TXT_KEY_WW2_AIR_NO_ROOM", (pUnit.getNameKey(), pFrom.getNameKey(), pTo.getNameKey()))
+		szText = localText.getText("TXT_KEY_WW2_AIR_NO_ROOM", (pUnit.getNameKey(), pFrom.getNameKey(), baseName(pTo)))
 		CyInterface().addMessage(iOwner, False, gc.getEVENT_MESSAGE_TIME(), szText, None, InterfaceMessageTypes.MESSAGE_TYPE_INFO, pUnit.getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), pTo.getX(), pTo.getY(), True, True)
 	return True
 
