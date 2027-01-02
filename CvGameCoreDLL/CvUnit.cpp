@@ -6440,6 +6440,27 @@ static void ww2LogRouteHit(const CvUnit* pUnit, const CvPlot* pPlot, bool bBomb,
 	gDLL->logMsg("WW2_Routes.log", szLine);
 }
 
+// WWII in the Pacific+ (Tigranes, build 37 patches; Tigran, 2 Jan 2027, yes to "Pillage log: one line for each improvement
+// destroyed, saying who did it, where and whose tile it was"): one line in WW2_Pillage.log for every improvement a unit
+// destroys (pillage, air bomb, bombing of a Fort or Radar Station, spy sabotage). Logging only, and only with logging on.
+// Call before the improvement changes.
+static void ww2LogImprovementLoss(const CvUnit* pUnit, const CvPlot* pPlot, const char* szHow)
+{
+	if (pPlot->getImprovementType() == NO_IMPROVEMENT)
+	{
+		return;
+	}
+	CvWString szUnit = pUnit->getName();
+	CvWString szNation = GET_PLAYER(pUnit->getOwnerINLINE()).getCivilizationShortDescription();
+	CvWString szImprovement = GC.getImprovementInfo(pPlot->getImprovementType()).getDescription();
+	CvString szLine;
+	szLine.Format("turn %d | %s | %S at (%d,%d), tile of player %d | by player %d %S%s, %S from (%d,%d)",
+		GC.getGameINLINE().getGameTurn(), szHow, szImprovement.GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE(),
+		(int)pPlot->getOwnerINLINE(), (int)pUnit->getOwnerINLINE(), szNation.GetCString(), pUnit->isHuman() ? " (human)" : "",
+		szUnit.GetCString(), pUnit->getX_INLINE(), pUnit->getY_INLINE());
+	gDLL->logMsg("WW2_Pillage.log", szLine);
+}
+
 bool CvUnit::pillage()
 {
 	CvWString szBuffer;
@@ -6535,6 +6556,7 @@ bool CvUnit::pillage()
 			CvWString szImprovement = GC.getImprovementInfo(pPlot->getImprovementType()).getDescription();
 			logWW2Raider(this, CvString::format("pillaged %S of player %d, gold %d", szImprovement.GetCString(), (int)pPlot->getOwnerINLINE(), iWW2RaiderGold).GetCString());
 		}
+		ww2LogImprovementLoss(this, pPlot, "pillage"); // build 37 patches
 		pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
 	}
 	else if (pPlot->isRoute())
@@ -6779,6 +6801,7 @@ bool CvUnit::sabotage()
 
 	if (!bCaught)
 	{
+		ww2LogImprovementLoss(this, pPlot, "sabotage"); // build 37 patches
 		pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
 
 		finishMoves();
@@ -15968,6 +15991,7 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 		if (bWW2Hit && iWW2Chance >= 0)
 		{
 			reportWW2ClaimImprovementBombed(pPlot, iWW2Chance);
+			ww2LogImprovementLoss(this, pPlot, "air bomb"); // build 37 patches
 			pPlot->setImprovementType((ImprovementTypes)(kImprovement.getImprovementPillage()));
 		}
 		else if (bWW2Hit)
@@ -15980,6 +16004,7 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", kImprovement.getTextKeyWide(), getWW2LogName().GetCString(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
 				gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			}
+			ww2LogImprovementLoss(this, pPlot, "air bomb"); // build 37 patches
 			pPlot->setImprovementType((ImprovementTypes)(kImprovement.getImprovementPillage()));
 		}
 		else
@@ -18162,6 +18187,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getWW2LogName().GetCString(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
 						gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 					}
+					ww2LogImprovementLoss(this, pPlot, "bomb"); // build 37 patches
 					pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
 				}
 				else
