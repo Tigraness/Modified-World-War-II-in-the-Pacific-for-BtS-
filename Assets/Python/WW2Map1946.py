@@ -42,8 +42,9 @@ SEOUL = (55, 80)
 TOKYO = (66, 78)
 OSAKA = (63, 76)
 LHASA = (18, 73)
-# settled by WW2Surrender.returnCalcutta and returnThailand; Lhasa stays with whoever holds it
-NOT_HERE = ((17, 63), (30, 56), (28, 50), (30, 61), LHASA)
+SHIGATSE = (14, 73) # build 37: Tibet's second city, under the same rule as Lhasa
+# settled by WW2Surrender.returnCalcutta and returnThailand; Lhasa and Shigatse stay with whoever holds them
+NOT_HERE = ((17, 63), (30, 56), (28, 50), (30, 61), LHASA, SHIGATSE)
 
 # 1946 owners that differ from December 1941
 OWNER_1946 = {

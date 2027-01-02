@@ -12790,9 +12790,104 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=14,y=73
-	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_FLAK, UnitOwner=18
+		Damage=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_FLAK, UnitOwner=18
+		Damage=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=18
+		CityName=Shigatse
+		CityPopulation=2
+		BuildingType=BUILDING_FORTIFICATIONS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_LIBRARY
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
@@ -13550,6 +13645,7 @@ EndPlot
 BeginPlot
 	x=15,y=73
 	ImprovementType=IMPROVEMENT_TOWN
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,
