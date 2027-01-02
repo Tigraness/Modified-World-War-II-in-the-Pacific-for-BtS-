@@ -108,6 +108,7 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2CarrierTryTurn = -1; // build 30, not saved
 	m_iWW2BurmaFlightTurn = -1;
 	m_iWW2KMTFlightTurn = -1;
+	m_iWW2StackHelpTurn = -1; // build 37
 	m_iWW2CarrierTries = 0;
 	for (int iI = 0; iI < 6; iI++)
 	{
@@ -559,6 +560,19 @@ bool CvUnitAI::AI_update()
 					return false;
 				}
 			}
+		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 37): guns leave a city only with troops; big stacks take a medic along
+	{
+		int iGunEscort = AI_ww2GunEscort();
+		if (iGunEscort == 2)
+		{
+			return true;
+		}
+		if (iGunEscort == 1)
+		{
+			return false;
 		}
 	}
 
@@ -12470,6 +12484,357 @@ bool CvUnitAI::AI_ww2PatrolFallingCity()
 	}
 	getGroup()->pushMission(MISSION_AIRPATROL);
 	return (getGroup()->getActivityType() == ACTIVITY_INTERCEPT); // else the usual orders follow
+}
+
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "Teach AI to walk Artillery and Infantry together. I see a
+// lot of large artillery stacks unprotected. If they venture out of the city -- At least one division with every artillery
+// in stack. Encourage to keep a medic in stacks more than 10, and an occasional Garrison or anti tank.")
+// A gun is a land unit that can bombard (Artillery, Self-Propelled Artillery, Flying Thunder); an escort is any other land
+// unit that can defend its tile (infantry, marines, tanks, Garrisons, anti-tank troops), helicopters aside.
+static bool isWW2FieldGun(const CvUnit* pUnit)
+{
+	return pUnit->getDomainType() == DOMAIN_LAND && pUnit->canFight() && pUnit->getUnitInfo().getBombardRate() > 0;
+}
+
+static bool isWW2GunEscort(const CvUnit* pUnit)
+{
+	return pUnit->getDomainType() == DOMAIN_LAND && pUnit->canDefend() && !isWW2FieldGun(pUnit) && !isWW2Helicopter(pUnit->getUnitType());
+}
+
+// guns and escorts in one group
+static void countWW2GunsAndEscorts(const CvSelectionGroup* pGroup, int& iGuns, int& iEscorts)
+{
+	iGuns = 0;
+	iEscorts = 0;
+	CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pGroup->nextUnitNode(pNode);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+		if (isWW2FieldGun(pLoopUnit))
+		{
+			iGuns++;
+		}
+		else if (isWW2GunEscort(pLoopUnit))
+		{
+			iEscorts++;
+		}
+	}
+}
+
+// A computer group with guns, in a city or Fort that is not an enemy's:
+// - has fewer escorts than WW2_AI_GUN_ESCORTS (1) per gun: the guns beyond that leave the group and stay behind, so what
+//   marches out has at least one division with every gun;
+// - is made of guns only: they join a stack of attack troops here that has an escort to spare for each of them, or board
+//   a transport waiting here, or fly (airlift); else they fire from where they are (ranged bombard, attacks on the next
+//   tile, which guns never follow up) and wait. With WW2_AI_GUN_SAFE_RANGE above 0 they may still walk alone while no enemy
+//   is within that many tiles of the city (0, the default: never).
+// Guns alone in the field with no escort on their tile and an enemy within 2 tiles go back to a city within 3 turns.
+// Computer players only. Cost: a count over the group each update; a pass over the units on the tile only for guns with
+// no escort; no map-wide search. No loop: guns that left a group join only a stack with room for them, a stack whose
+// head has not moved yet, and the count is redone each time.
+int CvUnitAI::AI_ww2GunEscort()
+{
+	if (isHuman() || getDomainType() != DOMAIN_LAND || isCargo() || plot()->isWater())
+	{
+		return 0;
+	}
+	int iPerGun = GC.getDefineINT("WW2_AI_GUN_ESCORTS");
+	if (iPerGun < 0)
+	{
+		return 0;
+	}
+	iPerGun = std::max(1, iPerGun);
+
+	CvSelectionGroup* pGroup = getGroup();
+	bool bBase = plot()->isCity(true, getTeam()) && (plot()->getTeam() == NO_TEAM || !isEnemy(plot()->getTeam(), plot()));
+	if (bBase)
+	{
+		AI_ww2StackHelpers();
+	}
+
+	int iGuns = 0;
+	int iEscorts = 0;
+	countWW2GunsAndEscorts(pGroup, iGuns, iEscorts);
+	if (iGuns == 0 || iEscorts >= iGuns * iPerGun)
+	{
+		return 0;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	if (!bBase)
+	{
+		// in the field: nobody of ours stands before the guns on this tile
+		if (iEscorts == 0 && kOwner.AI_getPlotDanger(plot(), 2, false) > 0)
+		{
+			CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = plot()->nextUnitNode(pNode);
+				if (pLoopUnit != NULL && pLoopUnit->getTeam() == getTeam() && isWW2GunEscort(pLoopUnit))
+				{
+					return 0;
+				}
+			}
+			if (AI_retreatToCity(false, false, 3))
+			{
+				return 1;
+			}
+		}
+		return 0;
+	}
+
+	if (iEscorts > 0)
+	{
+		// the guns beyond one per escort stay behind; this unit leads the group, so it goes last
+		int iSurplus = iGuns - (iEscorts / iPerGun);
+		std::vector<CvUnit*> aSurplus;
+		CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+		while (pNode != NULL && (int)aSurplus.size() < iSurplus)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pGroup->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit != this && isWW2FieldGun(pLoopUnit))
+			{
+				aSurplus.push_back(pLoopUnit);
+			}
+		}
+		if ((int)aSurplus.size() < iSurplus && isWW2FieldGun(this))
+		{
+			aSurplus.push_back(this);
+		}
+		for (uint iI = 0; iI < aSurplus.size(); iI++)
+		{
+			aSurplus[iI]->joinGroup(NULL);
+		}
+		return aSurplus.empty() ? 0 : 2;
+	}
+
+	// guns only
+	int iSafeRange = GC.getDefineINT("WW2_AI_GUN_SAFE_RANGE");
+	if (iSafeRange > 0 && kOwner.AI_getPlotDanger(plot(), iSafeRange, false) == 0)
+	{
+		return 0;
+	}
+
+	// 1) a stack of attack troops here, whose head has not moved yet, with an escort to spare for each gun
+	CvSelectionGroup* pBestGroup = NULL;
+	int iBestSpare = 0;
+	std::vector<int> aiSeen;
+	CLLNode<IDInfo>* pPlotNode = plot()->headUnitNode();
+	while (pPlotNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pPlotNode->m_data);
+		pPlotNode = plot()->nextUnitNode(pPlotNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getGroup() == pGroup || !pLoopUnit->isGroupHead()
+			|| pLoopUnit->isCargo() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->hasMoved() || !pLoopUnit->canMove())
+		{
+			continue;
+		}
+		UnitAITypes eAI = pLoopUnit->AI_getUnitAIType();
+		if (eAI != UNITAI_ATTACK && eAI != UNITAI_ATTACK_CITY && eAI != UNITAI_COUNTER)
+		{
+			continue;
+		}
+		int iGroupID = pLoopUnit->getGroupID();
+		if (std::find(aiSeen.begin(), aiSeen.end(), iGroupID) != aiSeen.end())
+		{
+			continue;
+		}
+		aiSeen.push_back(iGroupID);
+		int iTheirGuns = 0;
+		int iTheirEscorts = 0;
+		countWW2GunsAndEscorts(pLoopUnit->getGroup(), iTheirGuns, iTheirEscorts);
+		int iSpare = iTheirEscorts - iTheirGuns * iPerGun;
+		if (iSpare >= iGuns * iPerGun && iSpare > iBestSpare)
+		{
+			iBestSpare = iSpare;
+			pBestGroup = pLoopUnit->getGroup();
+		}
+	}
+	if (pBestGroup != NULL)
+	{
+		std::vector<CvUnit*> aGuns;
+		CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pGroup->nextUnitNode(pNode);
+			if (pLoopUnit != NULL)
+			{
+				aGuns.push_back(pLoopUnit);
+			}
+		}
+		for (uint iI = 0; iI < aGuns.size(); iI++)
+		{
+			aGuns[iI]->joinGroup(pBestGroup);
+		}
+		return 2;
+	}
+
+	// 2) a transport waiting here, or a flight
+	if (AI_ww2BoardWaitingTransport() || AI_ww2Airlift())
+	{
+		return 1;
+	}
+
+	// 3) fire from the city; guns never follow up an attack
+	if (AI_getUnitAIType() == UNITAI_COLLATERAL)
+	{
+		if (AI_RbombardUnit(std::max(1, getDCMBombRange()), 40, 3, 0, 100) || AI_cityAttack(1, 35) || AI_anyAttack(1, 45, 3)
+			|| AI_RbombardPlot(std::max(1, getDCMBombRange()), 20))
+		{
+			return 1;
+		}
+	}
+
+	// 4) wait for troops
+	pGroup->pushMission(MISSION_SKIP);
+	return 1;
+}
+
+// A computer stack of more than WW2_AI_STACK_MEDIC_SIZE (10) units led by attack troops, in a city or Fort: once a turn,
+// if nobody in it heals the others, it takes one unit with a Medic promotion from the tile; if it has neither a Garrison
+// ('41 or '44) nor anti-tank troops, then with WW2_AI_STACK_HELPER_CHANCE (33) percent it takes one of them. Only units
+// that can move and have not moved, alone in their group, never the last WW2_AI_STACK_HELPER_KEEP (2) other defenders of
+// the tile, never from SYDNEY's garrison or Nationalist China's capital while they must hold. -1 turns a part off.
+// Cost: at most two passes over the units on the tile, once a turn per big stack.
+void CvUnitAI::AI_ww2StackHelpers()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2StackHelpTurn == iTurn)
+	{
+		return;
+	}
+	int iSize = GC.getDefineINT("WW2_AI_STACK_MEDIC_SIZE");
+	if (iSize < 0)
+	{
+		return;
+	}
+	if (iSize == 0)
+	{
+		iSize = 10;
+	}
+	CvSelectionGroup* pGroup = getGroup();
+	if (pGroup->getNumUnits() <= iSize)
+	{
+		return;
+	}
+	UnitAITypes eLeadAI = AI_getUnitAIType();
+	if (eLeadAI != UNITAI_ATTACK && eLeadAI != UNITAI_ATTACK_CITY && eLeadAI != UNITAI_COUNTER)
+	{
+		return;
+	}
+	m_iWW2StackHelpTurn = iTurn;
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pCity = plot()->getPlotCity();
+	if (pCity != NULL && (pCity == kOwner.AI_ww2HomeFortress() || pCity == kOwner.AI_ww2KMTCapital()))
+	{
+		return;
+	}
+	static int s_iGarrison = -2, s_iGarrison44 = -2, s_iAntiTank = -2;
+	if (s_iGarrison == -2)
+	{
+		s_iGarrison = GC.getInfoTypeForString("UNITCLASS_MACHINE_GUN", true);
+		s_iGarrison44 = GC.getInfoTypeForString("UNITCLASS_MACHINE_GUN_44", true);
+		s_iAntiTank = GC.getInfoTypeForString("UNITCLASS_AT_INFANTRY", true);
+	}
+
+	bool bMedic = false;
+	bool bHelper = false;
+	CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pGroup->nextUnitNode(pNode);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+		if (pLoopUnit->getSameTileHeal() > 0 || pLoopUnit->getAdjacentTileHeal() > 0)
+		{
+			bMedic = true;
+		}
+		int iClass = (int)pLoopUnit->getUnitClassType();
+		if (iClass >= 0 && (iClass == s_iGarrison || iClass == s_iGarrison44 || iClass == s_iAntiTank))
+		{
+			bHelper = true;
+		}
+	}
+	bool bWantHelper = false;
+	if (!bHelper)
+	{
+		int iChance = GC.getDefineINT("WW2_AI_STACK_HELPER_CHANCE");
+		if (iChance == 0)
+		{
+			iChance = 33;
+		}
+		bWantHelper = (iChance > 0 && GC.getGameINLINE().getSorenRandNum(100, "WW2 stack helper") < iChance);
+	}
+	if (bMedic && !bWantHelper)
+	{
+		return;
+	}
+	int iKeep = GC.getDefineINT("WW2_AI_STACK_HELPER_KEEP");
+	if (iKeep <= 0)
+	{
+		iKeep = 2;
+	}
+
+	for (int iPass = 0; iPass < 2; iPass++)
+	{
+		if ((iPass == 0 && bMedic) || (iPass == 1 && !bWantHelper))
+		{
+			continue;
+		}
+		int iOtherDefenders = 0;
+		CvUnit* pPick = NULL;
+		pNode = plot()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = plot()->nextUnitNode(pNode);
+			if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getGroup() == pGroup || pLoopUnit->isCargo()
+				|| pLoopUnit->getDomainType() != DOMAIN_LAND)
+			{
+				continue;
+			}
+			if (pLoopUnit->canDefend())
+			{
+				iOtherDefenders++;
+			}
+			if (pPick != NULL || pLoopUnit->getGroup()->getNumUnits() != 1 || pLoopUnit->maxMoves() <= 0 || pLoopUnit->getImmobileTimer() > 0
+				|| pLoopUnit->hasMoved() || !pLoopUnit->canMove() || isWW2Helicopter(pLoopUnit->getUnitType()))
+			{
+				continue;
+			}
+			if (iPass == 0)
+			{
+				if (pLoopUnit->getSameTileHeal() > 0 && pLoopUnit->canDefend())
+				{
+					pPick = pLoopUnit;
+				}
+			}
+			else
+			{
+				int iClass = (int)pLoopUnit->getUnitClassType();
+				if (iClass >= 0 && (iClass == s_iGarrison || iClass == s_iGarrison44 || iClass == s_iAntiTank))
+				{
+					pPick = pLoopUnit;
+				}
+			}
+		}
+		if (pPick != NULL && iOtherDefenders - 1 >= iKeep)
+		{
+			pPick->joinGroup(pGroup);
+		}
+	}
 }
 
 bool CvUnitAI::AI_ww2GrabEmptyCity()
