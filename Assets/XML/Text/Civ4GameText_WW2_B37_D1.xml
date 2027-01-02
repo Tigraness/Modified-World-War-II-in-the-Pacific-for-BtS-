@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): build 37 text, worker D1 (absorbed units, air raids on workers) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WW2_B37_AIRBOMB_WORKER_YOU</Tag>
+		<English>%s1 caught the enemy %s2 at work on the %s3 and killed them. The %s3 still stands.</English>
+		<French>%s1 caught the enemy %s2 at work on the %s3 and killed them. The %s3 still stands.</French>
+		<German>%s1 caught the enemy %s2 at work on the %s3 and killed them. The %s3 still stands.</German>
+		<Italian>%s1 caught the enemy %s2 at work on the %s3 and killed them. The %s3 still stands.</Italian>
+		<Spanish>%s1 caught the enemy %s2 at work on the %s3 and killed them. The %s3 still stands.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_B37_AIRBOMB_WORKER_THEM</Tag>
+		<English>Our %s1 at work on the %s2 were killed in a raid by the %s4 %s3. The %s2 still stands.</English>
+		<French>Our %s1 at work on the %s2 were killed in a raid by the %s4 %s3. The %s2 still stands.</French>
+		<German>Our %s1 at work on the %s2 were killed in a raid by the %s4 %s3. The %s2 still stands.</German>
+		<Italian>Our %s1 at work on the %s2 were killed in a raid by the %s4 %s3. The %s2 still stands.</Italian>
+		<Spanish>Our %s1 at work on the %s2 were killed in a raid by the %s4 %s3. The %s2 still stands.</Spanish>
+	</TEXT>
+</Civ4GameText>

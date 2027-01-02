@@ -15715,6 +15715,47 @@ bool CvUnit::airBomb1(int iX, int iY)
 	}
 	return true;
 }
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "If a plane is conducting Airbomb defense mission
+// against improvements with wokers present and strike rolled to be successful, it can instead kill worker with 20%."):
+// called by airBombWW2Tile when its roll has hit an improvement. If an enemy worker (any land unit that can work:
+// Laborer, Seabees, Korean Laborers, Indian Fast Worker, Allied POW) stands on the tile, then WW2_AIRBOMB_WORKER_KILL_CHANCE
+// (20) times out of 100 the bomb kills that worker instead and the improvement stays; both sides get a message. Returns
+// true when a worker was killed. Cost: one pass over the units of one tile, only after a hit; the roll is made only
+// when a worker is there, so a tile without workers uses the random numbers as before.
+static bool killWW2WorkerByAirBomb(CvUnit* pBomber, CvPlot* pPlot, const CvImprovementInfo& kImprovement)
+{
+	CvUnit* pWorker = NULL;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL && pWorker == NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && !pLoopUnit->isDead() && !pLoopUnit->isCargo() && isWW2WorkerUnit(pLoopUnit)
+			&& pBomber->isEnemy(pLoopUnit->getTeam(), pPlot))
+		{
+			pWorker = pLoopUnit;
+		}
+	}
+	if (pWorker == NULL || !rollWW2Chance(getWW2Define("WW2_AIRBOMB_WORKER_KILL_CHANCE", 20), "Air Bomb - worker killed"))
+	{
+		return false;
+	}
+
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_B37_AIRBOMB_WORKER_YOU", pBomber->getWW2LogName().GetCString(), pWorker->getWW2LogName().GetCString(), kImprovement.getTextKeyWide());
+	gDLL->getInterfaceIFace()->addMessage(pBomber->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pBomber->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	szBuffer = gDLL->getText("TXT_KEY_WW2_B37_AIRBOMB_WORKER_THEM", pWorker->getWW2LogName().GetCString(), kImprovement.getTextKeyWide(), pBomber->getWW2LogName().GetCString(), pBomber->getVisualCivAdjective(pWorker->getTeam()));
+	gDLL->getInterfaceIFace()->addMessage(pWorker->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pBomber->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
+	CvString szLine;
+	szLine.Format("turn %d: air bomb by player %d from (%d,%d) killed a worker of player %d at (%d,%d) instead of hitting the improvement\n",
+		GC.getGameINLINE().getGameTurn(), (int)pBomber->getOwnerINLINE(), pBomber->getX_INLINE(), pBomber->getY_INLINE(),
+		(int)pWorker->getOwnerINLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	gDLL->logMsg("WW2_BombardKills.log", szLine);
+
+	pWorker->kill(true, pBomber->getOwnerINLINE());	// counted in WW2_Workers.log as killed
+	return true;
+}
+
 // WWII in the Pacific+ (Tigranes, build 16): one air strike on a tile without a city. An improvement is
 // always hit first; a hit steps it down once (town > village > hamlet > cottage > nothing; any other
 // improvement is destroyed) and leaves the road alone. Only a tile with no improvement left has its route
@@ -15749,6 +15790,11 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 		{
 			bWW2Hit = (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >=
 				GC.getGameINLINE().getSorenRandNum(kImprovement.getAirBombDefense(), "Air Bomb - Defense"));
+		}
+		// build 37: a hit may kill a worker on the tile instead (20%); the improvement then stays
+		if (bWW2Hit && killWW2WorkerByAirBomb(this, pPlot, kImprovement))
+		{
+			return;
 		}
 		if (bWW2Hit && iWW2Chance >= 0)
 		{
