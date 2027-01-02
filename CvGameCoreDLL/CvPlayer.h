@@ -266,6 +266,7 @@ public:
 
 	bool isWW2FreeCivicTurn() const;	// build 31: a human on the first turn of the game
 	bool isWW2VichyVassal() const;	// build 32: French Indochina, while it is somebody's vassal
+	bool doWW2PlaneFromCapturedCity(CvUnit* pPlane, CvPlot* pCityPlot, PlayerTypes eCapturer);	// build 37: a plane of ours in a city the enemy is taking
 	DllExport int getCivicAnarchyLength(CivicTypes* paeNewCivics) const;																	// Exposed to Python
 	DllExport int getReligionAnarchyLength() const;																												// Exposed to Python
 

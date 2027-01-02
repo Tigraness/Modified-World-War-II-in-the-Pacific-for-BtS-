@@ -270,6 +270,7 @@ protected:
 	bool AI_ww2MidwayBuffalos(); // build 35
 	bool AI_ww2BurmaAirMove(); // build 36: Allied bombers and fighters for Myitkyina
 	bool AI_ww2KMTCapitalFighters(); // build 36: Allied fighters guard Nationalist China's capital
+	bool AI_ww2PatrolFallingCity(); // build 37: a fighter in a city that may fall goes on air patrol, so it can escape
 	bool AI_ww2HoldIndochina(); // build 32: AI Japan's garrisons stay in Vichy France's cities
 	bool AI_improveCity(CvCity* pCity);
 	bool AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity);

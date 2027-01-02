@@ -371,6 +371,13 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 37): a fighter in a city that may fall this turn goes on air patrol, so it can
+	// escape when the city falls (CvPlayer::doWW2PlaneFromCapturedCity); parked planes are lost with the city
+	if (AI_ww2PatrolFallingCity())
+	{
+		return false;
+	}
+
 	// build 31: the British starting fleet withdraws to Addu
 	if (AI_ww2FleetWithdraw())
 	{
@@ -12442,6 +12449,29 @@ bool CvUnitAI::AI_construct(int iMaxCount, int iMaxSingleBuildingCount, int iThr
 // unit that can capture (not barbarian, not defensive-only, not in a boat) looks for a visible enemy city with no
 // visible defender within 6 tiles on its own landmass, reachable in 3 turns, and goes to take it, unless it is the
 // last defender of its own city. Cost: a look at the 13x13 tiles around each such unit, a path only to cities.
+// WWII in the Pacific+ (Tigranes, build 37): when an enemy takes a city, only planes on air patrol escape; parked planes are
+// destroyed (CvPlayer::doWW2PlaneFromCapturedCity). So a computer fighter that can patrol goes on patrol in its city when
+// enemy troops stand next to the city and it has no more defenders than there are such enemies. Other planes keep their
+// orders (bombers strike the attackers). Cost: one danger count of the 9 tiles around the city per fighter in a city.
+bool CvUnitAI::AI_ww2PatrolFallingCity()
+{
+	if (isHuman() || getDomainType() != DOMAIN_AIR || isCargo() || !plot()->isCity() || !canAirPatrol(plot()))
+	{
+		return false;
+	}
+	if (getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+	{
+		return false;
+	}
+	int iDanger = GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 1, false);
+	if (iDanger <= 0 || plot()->getNumDefenders(getOwnerINLINE()) > iDanger)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_AIRPATROL);
+	return (getGroup()->getActivityType() == ACTIVITY_INTERCEPT); // else the usual orders follow
+}
+
 bool CvUnitAI::AI_ww2GrabEmptyCity()
 {
 	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || isCargo() || !canMove() || !canAttack() || isOnlyDefensive())

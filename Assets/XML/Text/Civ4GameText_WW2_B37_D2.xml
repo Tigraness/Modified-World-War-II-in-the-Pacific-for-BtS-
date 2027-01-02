@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): build 37 text, planes in a fallen city, war weariness, vassals, inflation -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PLANE_ESCAPED_CITY</Tag>
+		<English>%s1_Plane was on air patrol when %s2_City fell and flew to %s3_Base.</English>
+		<French>%s1_Plane was on air patrol when %s2_City fell and flew to %s3_Base.</French>
+		<German>%s1_Plane was on air patrol when %s2_City fell and flew to %s3_Base.</German>
+		<Italian>%s1_Plane was on air patrol when %s2_City fell and flew to %s3_Base.</Italian>
+		<Spanish>%s1_Plane was on air patrol when %s2_City fell and flew to %s3_Base.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PLANE_ESCAPED_FORT</Tag>
+		<English>%s1_Plane was on air patrol when %s2_City fell and flew to a Fort nearby.</English>
+		<French>%s1_Plane was on air patrol when %s2_City fell and flew to a Fort nearby.</French>
+		<German>%s1_Plane was on air patrol when %s2_City fell and flew to a Fort nearby.</German>
+		<Italian>%s1_Plane was on air patrol when %s2_City fell and flew to a Fort nearby.</Italian>
+		<Spanish>%s1_Plane was on air patrol when %s2_City fell and flew to a Fort nearby.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PLANE_LOST_CITY</Tag>
+		<English>%s1_Plane was destroyed on the ground when %s2_City fell.</English>
+		<French>%s1_Plane was destroyed on the ground when %s2_City fell.</French>
+		<German>%s1_Plane was destroyed on the ground when %s2_City fell.</German>
+		<Italian>%s1_Plane was destroyed on the ground when %s2_City fell.</Italian>
+		<Spanish>%s1_Plane was destroyed on the ground when %s2_City fell.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PLANE_LOST_CITY_PATROL</Tag>
+		<English>%s1_Plane was on air patrol when %s2_City fell, but no friendly city or Fort in range had room for it: it was lost.</English>
+		<French>%s1_Plane was on air patrol when %s2_City fell, but no friendly city or Fort in range had room for it: it was lost.</French>
+		<German>%s1_Plane was on air patrol when %s2_City fell, but no friendly city or Fort in range had room for it: it was lost.</German>
+		<Italian>%s1_Plane was on air patrol when %s2_City fell, but no friendly city or Fort in range had room for it: it was lost.</Italian>
+		<Spanish>%s1_Plane was on air patrol when %s2_City fell, but no friendly city or Fort in range had room for it: it was lost.</Spanish>
+	</TEXT>
+</Civ4GameText>

@@ -7776,6 +7776,102 @@ bool CvPlayer::isWW2VichyVassal() const
 	return s_iVichy >= 0 && isAlive() && getCivilizationType() == (CivilizationTypes)s_iVichy && GET_TEAM(getTeam()).isAVassal();
 }
 
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "Only airborne (on intercept) planes in the city can escape
+// to nearest friendly city or fort if enemy captured the city. Other parked planes get destroyed in captured city."):
+// CvUnit::setXY calls this for each of our planes in a city that an enemy unit is entering. A plane on air patrol (intercept)
+// flies to the nearest city or Fort of ours or of a friend, within its range, that has room for it under the plane limit,
+// and keeps patrolling there. A plane not on patrol aboard a ship in the harbour shares the ship's fate (the ship may slip
+// out, or sink with it). Every other plane is destroyed on the ground: the caller then kills it as before. True: the caller
+// must leave this plane alone. Cost: one square of (2 x range + 1)^2 tiles per patrolling plane, only when a city falls.
+bool CvPlayer::doWW2PlaneFromCapturedCity(CvUnit* pPlane, CvPlot* pCityPlot, PlayerTypes eCapturer)
+{
+	if (pPlane == NULL || pCityPlot == NULL || pPlane->getDomainType() != DOMAIN_AIR || pPlane->isDead() || !pCityPlot->isCity())
+	{
+		return false;
+	}
+	if (!pPlane->atPlot(pCityPlot))
+	{
+		return true; // already gone, aboard a ship that slipped out this same move
+	}
+	CvCity* pCity = pCityPlot->getPlotCity();
+	CvUnit* pTransport = pPlane->getTransportUnit();
+	bool bPatrol = (pPlane->getGroup() != NULL && pPlane->getGroup()->getActivityType() == ACTIVITY_INTERCEPT);
+
+	if (bPatrol)
+	{
+		int iRange = std::max(1, pPlane->airRange());
+		int iCap = pPlane->getUnitInfo().getAirUnitCap();
+		CvPlot* pBest = NULL;
+		int iBestValue = MAX_INT;
+		for (int iDX = -iRange; iDX <= iRange; iDX++)
+		{
+			for (int iDY = -iRange; iDY <= iRange; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot == NULL || pLoopPlot == pCityPlot)
+				{
+					continue;
+				}
+				int iDistance = plotDistance(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+				if (iDistance > iRange || iDistance * 8 >= iBestValue)
+				{
+					continue;
+				}
+				if (!pLoopPlot->isFriendlyCity(*pPlane, true))
+				{
+					continue;
+				}
+				if (iCap > 0 && pLoopPlot->airUnitSpaceAvailable(getTeam()) < iCap)
+				{
+					continue;
+				}
+				if (!pPlane->canMoveInto(pLoopPlot))
+				{
+					continue;
+				}
+				// nearest first; at the same distance an own city, then an own Fort, then a friend's base
+				int iValue = iDistance * 8 + (pLoopPlot->isCity() ? 0 : 1) + ((pLoopPlot->getTeam() == getTeam()) ? 0 : 2);
+				if (iValue < iBestValue)
+				{
+					iBestValue = iValue;
+					pBest = pLoopPlot;
+				}
+			}
+		}
+		if (pBest != NULL)
+		{
+			CvWString szBuffer;
+			if (pBest->isCity())
+			{
+				szBuffer = gDLL->getText("TXT_KEY_WW2_PLANE_ESCAPED_CITY", pPlane->getWW2LogName().GetCString(), pCity->getNameKey(), pBest->getPlotCity()->getNameKey());
+			}
+			else
+			{
+				szBuffer = gDLL->getText("TXT_KEY_WW2_PLANE_ESCAPED_FORT", pPlane->getWW2LogName().GetCString(), pCity->getNameKey());
+			}
+			gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, pPlane->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), pBest->getX_INLINE(), pBest->getY_INLINE());
+
+			pPlane->joinGroup(NULL);
+			pPlane->setXY(pBest->getX_INLINE(), pBest->getY_INLINE());
+			if (!pPlane->isDead() && pPlane->atPlot(pBest) && pPlane->getGroup() != NULL && pPlane->canAirPatrol(pBest))
+			{
+				pPlane->getGroup()->setActivityType(ACTIVITY_INTERCEPT);
+			}
+			return true;
+		}
+	}
+
+	if (pTransport != NULL && !pTransport->isDead() && pTransport->atPlot(pCityPlot) && pTransport->getDomainType() == DOMAIN_SEA
+		&& eCapturer != NO_PLAYER && !pTransport->canCoexistWithEnemyUnit(GET_PLAYER(eCapturer).getTeam()))
+	{
+		return true; // the ship decides: it slips out with its planes, or sinks with them
+	}
+
+	CvWString szLost = gDLL->getText(bPatrol ? "TXT_KEY_WW2_PLANE_LOST_CITY_PATROL" : "TXT_KEY_WW2_PLANE_LOST_CITY", pPlane->getWW2LogName().GetCString(), pCity->getNameKey());
+	gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLost, NULL, MESSAGE_TYPE_INFO, pPlane->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+	return false;
+}
+
 int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
 {
 	bool bChange;
