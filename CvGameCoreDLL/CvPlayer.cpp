@@ -16502,6 +16502,13 @@ void CvPlayer::processCivics(CivicTypes eCivic, int iChange)
 			changeImprovementYieldChange(((ImprovementTypes)iI), ((YieldTypes)iJ), (GC.getCivicInfo(eCivic).getImprovementYieldChanges(iI, iJ) * iChange));
 		}
 	}
+
+	// build 37: Free Labor's +1 commerce on city tiles (CvPlot::calculateYield) is no improvement yield, so the tiles are
+	// recounted here, once per civic change
+	if (isWW2FreeLaborCivic(eCivic))
+	{
+		updateYield();
+	}
 }
 
 void CvPlayer::showMissedMessages()

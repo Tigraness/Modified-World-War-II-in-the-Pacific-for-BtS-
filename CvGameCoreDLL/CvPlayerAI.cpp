@@ -10224,6 +10224,16 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	{
 		iValue += 5 + std::max(getNumCities() * 4, (iConnectedForeignCities - getNumCities() * 3) * 6);
 	}
+	// build 37: State Capitalism is the only civic that opens Culture and Research (CvCity::canMaintain); Free Labor's +1
+	// commerce on every city tile. Its trade route hammers, upkeep and the rest are valued by the stock code above
+	if (isWW2StateCapitalismCivic(eCivic))
+	{
+		iValue += (getNumCities() * (bWarPlan ? 1 : 3)) / 2;
+	}
+	if (isWW2FreeLaborCivic(eCivic))
+	{
+		iValue += (getNumCities() * getWW2FreeLaborCityCommerceDefine() * AI_averageYieldMultiplier(YIELD_COMMERCE) * (AI_avoidScience() ? 1 : 2)) / 100;
+	}
 	iValue += -((kCivic.isNoForeignTrade()) ? (iConnectedForeignCities * 3) : 0);
 	if (kCivic.isNoCorporations())
 	{
