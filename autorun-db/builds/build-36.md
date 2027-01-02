@@ -44,3 +44,30 @@ The two games side by side: https://claude.ai/artifact/7Qh42s1EugwjXF9mA6wgK5
 - Myitkyina quest lost again T86. The game ran before the Myitkyina changes (f23919e to 8c6340e), which are not played yet.
 - Worked for the first time: postwar civics, MacArthur as Japan's leader, technologies to both Chinas (12 and 16).
 - Not reached: map of 1946, CALCUTTA to India, Thai cities. They need one more turn after the victory. No empty fort changed hands.
+
+## Games 4 to 14 (29 to 31 Dec 2026)
+Eleven more full games, all started as new games. Versions changed between them, so they are not one clean series.
+
+| Run | Version | Rules | End |
+|---|---|---|---|
+| 29 Dec 1733 | 9a9cfb9 | normal | Japan surrendered T134 |
+| 29 Dec 1941 | 4b97e58 | normal, one bomb enough | Japan surrendered T114 |
+| 29 Dec 2134 | 84b1d25 | normal | surrender T125, stopped T176 |
+| 30 Dec 0102 | 3f92159 | normal | surrender T124, Nationalist China won the civil war T173 |
+| 30 Dec 1224 | 2e3f478 | normal | surrender T114, stopped T155 |
+| 30 Dec 1529 | 42e546b | normal | Japan surrendered T119 |
+| 30 Dec 1714 | 42e546b | Japan refuses | stopped by hand T110 |
+| 30 Dec 1845 | 42e546b | Japan refuses | refused T116, conquest T140 |
+| 30 Dec 1948 | 42e546b | normal | surrender T128, stopped T156 |
+| 30 Dec 2109 | 42e546b | Japan refuses | refused T127, conquest T165 |
+| 31 Dec 1040 | 42e546b | normal | Japan surrendered T121 |
+
+- Versions are read from the branch history by start time. A game may also have held changes not yet committed.
+- Stability: no Python errors, no crash and no hang in all eleven. 21 to 41 seconds a turn.
+- Not entered: two one-turn tests (30 Dec 1747 and 2330), and a game of 30 Dec morning whose run folder was not found.
+- The games have no human player: "Japan" in every row is the AI.
+- After the surrender Chiang gained cities in all four games that were played on and Mao gained none. Communist China was
+  wiped out in two of them.
+- The Myitkyina quest went to the Allies for the first time in game 30 Dec 1845.
+- CALCUTTA went to India on T159 in both games that got that far.
+- Not in any game: the last nine features (f82bb12f and the nine commits before it), installed 1 Jan 2027.
