@@ -93,7 +93,7 @@ NAMES={'Bombay':'Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea
 'Balikpapan':'Borneo','Medan':'Sumatra','Auckland':'New Zealand (North Island only)','Makassar':'Celebes (Sulawesi)',
 'Toyohara':'Sakhalin','BATAVIA':'Java','MANILA':'Luzon','Davao':'Mindanao','Trincomalee':'Ceylon','Formosa':'Formosa (Taiwan)',
 'Leyte':'Leyte / Visayas','Rabaul':'New Britain','Hainan':'Hainan','Amboina':'Ceram / Amboina','Noumea':'New Caledonia','Fiji':'Fiji (Viti Levu)',
-'Hilo':'Hawaii (Big Island)','Port Blair':'Andaman Islands','Koepang':'Timor','Ternate':'Halmahera','GUADALCANAL':'Guadalcanal','KWAJALEIN':'Kwajalein (Marshalls)',
+'Launceston':'Tasmania (north)','Papeete':'Tahiti','Hilo':'Hawaii (Big Island)','Port Blair':'Andaman Islands','Koepang':'Timor','Ternate':'Halmahera','GUADALCANAL':'Guadalcanal','KWAJALEIN':'Kwajalein (Marshalls)',
 'Waingapoe':'Sumba','OKINAWA':'Okinawa','Palau':'Palau','Guam':'Guam','SAIPAN':'Saipan','Matsuwa':'Matsuwa (Kurils)','Espiritu Santo':'Espiritu Santo (New Hebrides)',
 'Wake':'Wake','Attu':'Attu','Tarawa':'Tarawa','Kiska':'Kiska','MIDWAY':'Midway','Samoa':'Samoa','PEARL HARBOR':'Oahu','Bora Bora':'Bora Bora'}
 out=[]
