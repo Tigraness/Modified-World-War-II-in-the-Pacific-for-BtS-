@@ -7296,6 +7296,20 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		return GC.getGameINLINE().isForceCivic(eCivic);
 	}
 
+	// build 37 (Tigran: "Block somehow draft army civic from KMT on VJ"): Nationalist China cannot take Drafted Army once
+	// Japan is defeated, whatever the Python callbacks are set to (WW2Map1946.py also moves Chiang off it at V-J Day)
+	static int s_iWW2DraftCivic = -2;
+	static int s_iWW2KMTCiv = -2;
+	if (s_iWW2DraftCivic == -2)
+	{
+		s_iWW2DraftCivic = GC.getInfoTypeForString("CIVIC_BARBARISM", true);
+		s_iWW2KMTCiv = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+	}
+	if ((int)eCivic == s_iWW2DraftCivic && s_iWW2KMTCiv >= 0 && (int)getCivilizationType() == s_iWW2KMTCiv && isWW2JapanDefeated())
+	{
+		return false;
+	}
+
 	if(GC.getUSE_CAN_DO_CIVIC_CALLBACK())
 	{
 		CyArgsList argsList;
