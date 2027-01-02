@@ -5256,7 +5256,7 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 	// WWII in the Pacific+ (Tigranes, build 37 patches): no computer atomic bomb on the Independents' land. In the build 37 civil
 	// war autorun (T153) America and the Commonwealth, at peace with everyone else after V-J Day, both bombed Lhasa: the barbarian
 	// player is always an enemy, so Tibet was the only target left. Now a target whose blast would reach a tile owned by the
-	// Independents (Tibet, or any city of theirs) is refused to the computer; their units in the open do not stop a bomb.
+	// Independents (Tibet, or any city of theirs) is refused to the computer; since the unrest of 1945-1949, so is one near their units.
 	// People keep the old rule. Cost: the blast's few tiles, only for computer bombs.
 	if (!isHuman())
 	{
@@ -5268,6 +5268,21 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 				if (pLoopPlot != NULL && pLoopPlot->isOwned() && GET_PLAYER(pLoopPlot->getOwnerINLINE()).isBarbarian())
 				{
 					return false;
+				}
+				// build 37 (Tigran, 2 Jan 2027: "Ban AI from nuking Independents"): their units in the open count too, wherever they
+				// stand (the bands of 1945-1949 rise on other nations' land). A few units per tile at most.
+				if (pLoopPlot != NULL)
+				{
+					CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+					while (pUnitNode != NULL)
+					{
+						CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+						pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+						if (pLoopUnit != NULL && pLoopUnit->isBarbarian())
+						{
+							return false;
+						}
+					}
 				}
 			}
 		}
@@ -9611,18 +9626,8 @@ bool CvUnit::isOnlyDefensive() const
 
 bool CvUnit::isNoCapture() const
 {
-	// WWII in the Pacific+ (Tigranes, build 37): a Viet Minh band (PROMOTION_VIET_MINH, given only by WW2VietMinh.py) may beat a
-	// garrison but never walks into a city: the First Indochina War is flavor only (Tigran, 2 Jan 2027: "No major events").
-	// The promotion's number is looked up once; afterwards this is one array read.
-	static int iWW2VietMinh = -2;
-	if (iWW2VietMinh == -2)
-	{
-		iWW2VietMinh = GC.getInfoTypeForString("PROMOTION_VIET_MINH", true);
-	}
-	if (iWW2VietMinh >= 0 && isHasPromotion((PromotionTypes)iWW2VietMinh))
-	{
-		return true;
-	}
+	// WWII in the Pacific+ (Tigranes, build 37): the Viet Minh band's ban on taking cities (PROMOTION_VIET_MINH) is gone again. Tigran,
+	// 2 Jan 2027, on all the Independents of 1945-1949: "allow them capturing cities".
 	return m_pUnitInfo->isNoCapture();
 }
 
