@@ -2611,6 +2611,13 @@ void CvPlayer::doTurn()
 	FAssertMsg(isAlive(), "isAlive is expected to be true");
 	FAssertMsg(!hasBusyUnit() || GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS)  || GC.getGameINLINE().isSimultaneousTeamTurns(), "End of turn with busy units in a sequential-turn game");
 
+	// WWII in the Pacific+ (Tigranes, build 36): the threshold for extra yield is kept in saves. Imperialistic lost its extra food,
+	// so a running game compares it with the traits once a turn; plots are only worked out again when it differs
+	for (int iWW2Yield = 0; iWW2Yield < NUM_YIELD_TYPES; iWW2Yield++)
+	{
+		updateExtraYieldThreshold((YieldTypes)iWW2Yield);
+	}
+
 	// build 30: WW2_Fukkaku.log, this player's Fukkaku Garrison count when it changed (the unit class count is kept by
 	// the game, so this is one lookup; the last count is not saved, so the first turn after a load logs it again)
 	{

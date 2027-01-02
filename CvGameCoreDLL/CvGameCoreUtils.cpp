@@ -508,6 +508,43 @@ bool isWW2ParanoidPlayer(PlayerTypes ePlayer)
 	return GET_PLAYER(ePlayer).hasTrait((TraitTypes)iTrait);
 }
 
+
+// WWII in the Pacific+ (Tigranes, build 36): "make each copy of Rice add 1 health for Imperialistic trait". The health one copy of
+// eBonus gives to every city of ePlayer connected to it, beside the ordinary health of the first copy; 0 for every other resource
+// and every other leader. Nothing is stored: CvCity::goodHealth counts the copies each time, so saves and new leaders are right
+int getWW2RiceHealthPerCopy(PlayerTypes ePlayer, BonusTypes eBonus)
+{
+	static int iRice = -2;
+	static int iTrait = -2;
+	if (iRice == -2)
+	{
+		iRice = GC.getInfoTypeForString("BONUS_RICE", true);
+		iTrait = GC.getInfoTypeForString("TRAIT_IMPERIALIST", true);
+	}
+	if (iRice < 0 || iTrait < 0 || (int)eBonus != iRice || ePlayer == NO_PLAYER || !GET_PLAYER(ePlayer).hasTrait((TraitTypes)iTrait))
+	{
+		return 0;
+	}
+	return std::max(0, GC.getDefineINT("WW2_IMPERIALIST_RICE_HEALTH"));
+}
+
+
+// The health this city has from copies of Rice under an Imperialistic leader
+int getWW2RiceHealth(const CvCity* pCity)
+{
+	static int iRice = -2;
+	if (iRice == -2)
+	{
+		iRice = GC.getInfoTypeForString("BONUS_RICE", true);
+	}
+	if (iRice < 0)
+	{
+		return 0;
+	}
+	const int iPerCopy = getWW2RiceHealthPerCopy(pCity->getOwnerINLINE(), (BonusTypes)iRice);
+	return (iPerCopy > 0) ? iPerCopy * pCity->getNumBonuses((BonusTypes)iRice) : 0;
+}
+
 // WWII in the Pacific+ (build 36; Tigran, 29 Dec 2026: "rework interventionalist civic ... Make it 50% more loot instead and
 // something else"): a player running Interventionism (CIVIC_ORGANIZED_RELIGION) takes more gold from pillaging and captured
 // cities, and gets one free building when a city it conquered stops resisting (CvCity::doWW2ResistanceOver). The percent is a

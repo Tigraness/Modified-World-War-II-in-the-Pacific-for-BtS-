@@ -33,6 +33,9 @@
 #include "CvInitCore.h"
 #include "CvWW2Plague.h"	// WWII in the Pacific+ (build 30)
 
+int getWW2RiceHealthPerCopy(PlayerTypes ePlayer, BonusTypes eBonus);	// build 36: Rice for Imperialistic leaders, CvGameCoreUtils.cpp
+int getWW2RiceHealth(const CvCity* pCity);
+
 int shortenID(int iId)
 {
 	return iId;
@@ -3479,6 +3482,12 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 					szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_NATIONAL_WONDER_PRODUCTION_MODIFIER", GC.getTraitInfo(eTrait).getMaxPlayerBuildingProductionModifier()));
 				}
 			}
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 36): Imperialistic leaders get health from every copy of Rice
+		if (eTrait == (TraitTypes)GC.getInfoTypeForString("TRAIT_IMPERIALIST", true) && GC.getDefineINT("WW2_IMPERIALIST_RICE_HEALTH") > 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_WW2_TRAIT_RICE_HEALTH", GC.getDefineINT("WW2_IMPERIALIST_RICE_HEALTH")));
 		}
 
 		// ExtraYieldThresholds
@@ -8852,6 +8861,14 @@ void CvGameTextMgr::setGoodHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			szBuffer.append(NEWLINE);
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 36): every copy of Rice under an Imperialistic leader
+		iHealth = getWW2RiceHealth(&city);
+		if (iHealth > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_WW2_GOOD_HEALTH_FROM_RICE", iHealth));
+			szBuffer.append(NEWLINE);
+		}
+
 		iHealth = city.totalGoodBuildingHealth();
 		if (iHealth > 0)
 		{
@@ -9457,6 +9474,16 @@ void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, b
 		if (eImprovement != NO_IMPROVEMENT)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_BONUS_WITH_IMPROVEMENT", GC.getImprovementInfo(eImprovement).getTextKeyWide()));
+		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): every copy of Rice under an Imperialistic leader
+	{
+		const int iRiceHealth = getWW2RiceHealthPerCopy(GC.getGameINLINE().getActivePlayer(), eBonus);
+		if (iRiceHealth > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_WW2_BONUS_RICE_HEALTH", iRiceHealth));
 		}
 	}
 

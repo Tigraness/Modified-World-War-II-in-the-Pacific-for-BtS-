@@ -6,6 +6,8 @@
 
 extern bool g_bWW2GreatWallDraw;	// WW2 Great Wall, defined in CvPlot.cpp
 extern PlayerTypes g_eWW2GreatWallOwner;
+int getWW2RiceHealthPerCopy(PlayerTypes ePlayer, BonusTypes eBonus);	// build 36: Rice for Imperialistic leaders, CvGameCoreUtils.cpp
+int getWW2RiceHealth(const CvCity* pCity);
 #include "CvArea.h"
 #include "CvGameAI.h"
 #include "CvMap.h"
@@ -4727,6 +4729,9 @@ int CvCity::goodHealth() const
 	{
 		iTotalHealth += iHealth;
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): every copy of Rice under an Imperialistic leader
+	iTotalHealth += getWW2RiceHealth(this);
 
 	iHealth = totalGoodBuildingHealth();
 	if (iHealth > 0)
@@ -9671,6 +9676,16 @@ void CvCity::changeNumBonuses(BonusTypes eIndex, int iChange)
 			else
 			{
 				processBonus(eIndex, -1);
+			}
+		}
+
+		// WWII in the Pacific+ (build 36): for an Imperialistic leader every copy of Rice counts, not only the first
+		if (getWW2RiceHealthPerCopy(getOwnerINLINE(), eIndex) != 0)
+		{
+			AI_setAssignWorkDirty(true);
+			if (getTeam() == GC.getGameINLINE().getActiveTeam())
+			{
+				setInfoDirty(true);
 			}
 		}
 

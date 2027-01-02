@@ -193,7 +193,7 @@ TRAIT_FINANCIAL "~TRAIT_FINANCIAL" ExtraYieldThresholds=[2]
 TRAIT_ORGANIZED "~TRAIT_ORGANIZED" iUpkeepModifier=-50
 TRAIT_CHARISMATIC "~TRAIT_CHARISMATIC" iHappiness=1 iLevelExperienceModifier=-25
 TRAIT_PROTECTIVE "~TRAIT_PROTECTIVE" FreePromotions=[PROMOTION_CITY_GARRISON1 1; PROMOTION_DRILL1 1] FreePromotionUnitCombats=[UNITCOMBAT_GUN 1]
-TRAIT_IMPERIALIST "~TRAIT_IMPERIALIST" iGreatGeneralRateModifier=100 ExtraYieldThresholds=[3]
+TRAIT_IMPERIALIST "~TRAIT_IMPERIALIST" iGreatGeneralRateModifier=100
 === speed
 GAMESPEED_MARATHON "~GAMESPEED_MARATHON" iGrowthPercent=300 iTrainPercent=200 iConstructPercent=300 iCreatePercent=300 iResearchPercent=300 iBuildPercent=300 iImprovementPercent=300 iGreatPeoplePercent=300 iAnarchyPercent=200 iBarbPercent=400 iFeatureProductionPercent=300 iUnitDiscoverPercent=300 iUnitHurryPercent=300 iUnitTradePercent=300 iUnitGreatWorkPercent=300 iGoldenAgePercent=200 iHurryPercent=33 iHurryConscriptAngerPercent=300 iInflationOffset=-270 iInflationPercent=10 iVictoryDelayPercent=300 GameTurnInfos=[180 100; 120 300; 60 170; 24 201; 12 129; 6 180; 3 264; 1 156]
 GAMESPEED_EPIC "~GAMESPEED_EPIC" iGrowthPercent=300 iTrainPercent=300 iConstructPercent=300 iCreatePercent=100 iResearchPercent=2500 iBuildPercent=200 iImprovementPercent=200 iGreatPeoplePercent=400 iAnarchyPercent=100 iBarbPercent=100 iFeatureProductionPercent=150 iUnitDiscoverPercent=100 iUnitHurryPercent=100 iUnitTradePercent=100 iUnitGreatWorkPercent=100 iGoldenAgePercent=200 iHurryPercent=100 iHurryConscriptAngerPercent=100 iInflationOffset=-90 iInflationPercent=30 iVictoryDelayPercent=100 GameTurnInfos=[1 195]

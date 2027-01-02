@@ -25,6 +25,8 @@
 #include "FAStarNode.h"
 #include "CvEventReporter.h"
 
+int getWW2RiceHealthPerCopy(PlayerTypes ePlayer, BonusTypes eBonus);	// build 36: Rice for Imperialistic leaders, CvGameCoreUtils.cpp
+
 // build 30: true when one of the two is Stalin (the Paranoid player) and the other is America, the
 // Commonwealth or the Netherlands.
 static bool ww2IsStalinAlliedPair(PlayerTypes eA, PlayerTypes eB)
@@ -7103,6 +7105,31 @@ int CvPlayerAI::AI_goldPerTurnTradeVal(int iGoldPerTurn) const
 	return iValue;
 }
 
+// WWII in the Pacific+ (Tigranes, build 36): what one copy of Rice is worth to an Imperialistic computer nation, first or tenth:
+// 10 for each health, as in AI_baseBonusVal, by the share of its cities that are sick or about to be, and never less than 2
+static int getWW2RiceCopyValue(const CvPlayerAI& kPlayer, BonusTypes eBonus)
+{
+	const int iPerCopy = getWW2RiceHealthPerCopy(kPlayer.getID(), eBonus);
+	if (iPerCopy <= 0)
+	{
+		return 0;
+	}
+
+	int iCities = 0;
+	int iSick = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		iCities++;
+		if (pLoopCity->goodHealth() <= pLoopCity->badHealth() + 1)
+		{
+			iSick++;
+		}
+	}
+	return std::max(2, (10 * iPerCopy * iSick) / std::max(1, iCities));
+}
+
+
 int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange) const
 {
 	int iValue = 0;
@@ -7119,6 +7146,7 @@ int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange) const
 		iValue += AI_baseBonusVal(eBonus) / 5;
 		iValue += AI_corporationBonusVal(eBonus);		
 	}
+	iValue += getWW2RiceCopyValue(*this, eBonus);	// build 36
 	return iValue;
 }
 
@@ -7625,7 +7653,9 @@ DenialTypes CvPlayerAI::AI_ww2BonusTrade(BonusTypes eBonus, PlayerTypes ePlayer,
 		return NO_DENIAL;
 	}
 
-	if (!bIgnoreCorporations && GET_PLAYER(ePlayer).getNumAvailableBonuses(eBonus) > 0 && GET_PLAYER(ePlayer).AI_corporationBonusVal(eBonus) <= 0)
+	// build 36: an Imperialistic leader has a use for every copy of Rice
+	if (!bIgnoreCorporations && GET_PLAYER(ePlayer).getNumAvailableBonuses(eBonus) > 0 && GET_PLAYER(ePlayer).AI_corporationBonusVal(eBonus) <= 0
+		&& getWW2RiceHealthPerCopy(ePlayer, eBonus) <= 0)
 	{
 		return (GET_PLAYER(ePlayer).isHuman() ? DENIAL_JOKING : DENIAL_NO_GAIN);
 	}
@@ -12306,7 +12336,9 @@ void CvPlayerAI::AI_doDiplo()
 
 									for (iJ = 0; iJ < GC.getNumBonusInfos(); iJ++)
 									{
-										if (GET_PLAYER((PlayerTypes)iI).getNumTradeableBonuses((BonusTypes)iJ) > 0 && getNumAvailableBonuses((BonusTypes)iJ) == 0)
+										// build 36: an Imperialistic master also asks for more Rice than it has, but leaves the vassal its last one
+										if (GET_PLAYER((PlayerTypes)iI).getNumTradeableBonuses((BonusTypes)iJ) > 0 && (getNumAvailableBonuses((BonusTypes)iJ) == 0
+											|| (GET_PLAYER((PlayerTypes)iI).getNumTradeableBonuses((BonusTypes)iJ) > 1 && getWW2RiceHealthPerCopy(getID(), (BonusTypes)iJ) > 0)))
 										{
 											iValue = AI_bonusTradeVal((BonusTypes)iJ, (PlayerTypes)iI, 1);
 
@@ -13238,7 +13270,8 @@ void CvPlayerAI::AI_doDiplo()
 												{
 													if (iJ != eBestReceiveBonus)
 													{
-														if (getNumTradeableBonuses((BonusTypes)iJ) > 1 && !AI_ww2IsCorporatePrice((BonusTypes)iJ, (PlayerTypes)iI)) // build 36: no even swap of what its corporations use
+														if (getNumTradeableBonuses((BonusTypes)iJ) > 1 && !AI_ww2IsCorporatePrice((BonusTypes)iJ, (PlayerTypes)iI) // build 36: no even swap of what its corporations use
+															&& getWW2RiceHealthPerCopy(getID(), (BonusTypes)iJ) == 0) // nor of Rice under an Imperialistic leader
 														{
 															if (GET_PLAYER((PlayerTypes)iI).AI_bonusTradeVal(((BonusTypes)iJ), getID(), 1) > 0)
 															{

@@ -1044,3 +1044,6 @@ WW2_INTERVENTION_LOOT_PERCENT = 50
 
 # Build 36 (Tigran, 30 Dec 2026): under Communism a draft gives this percent of the normal anger, both in unhappy citizens (CONSCRIPT_POP_ANGER 2, so 1) and in turns (10, so 5). Halves round up. 100 = no effect
 WW2_COMMUNISM_DRAFT_ANGER_PERCENT = 50
+
+# Build 36 (Tigran, 2 Jan 2027): under an Imperialistic leader every copy of Rice a city is connected to gives the city this much health, on top of the ordinary health of Rice. 0 = off
+WW2_IMPERIALIST_RICE_HEALTH = 1

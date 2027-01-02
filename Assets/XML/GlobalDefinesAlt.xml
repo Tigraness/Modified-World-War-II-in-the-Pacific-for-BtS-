@@ -2356,4 +2356,10 @@
 		<DefineName>WW2_COMMUNISM_DRAFT_ANGER_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<!-- Build 36 (Tigran, 2 Jan 2027): under an Imperialistic leader every copy of Rice a city is connected to gives the city
+	     this much health, on top of the ordinary health of Rice. 0 = off -->
+	<Define>
+		<DefineName>WW2_IMPERIALIST_RICE_HEALTH</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>
