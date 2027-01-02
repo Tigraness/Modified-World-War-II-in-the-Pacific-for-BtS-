@@ -9,7 +9,7 @@
 ## WW2_YAMAMOTO_MUSASHI_TURN (50, Feb 11 1943). Each move happens once, on its turn, wherever the ships are. If the next
 ## ship is not afloat he stays where he is; if his flagship was sunk he is dead and nothing moves any more.
 ## His leader promotion and every promotion only a led unit can take (Leadership, Tactics, Combat VI, Morale, Medic III)
-## go with him. Level, experience and all other promotions stay with the ship.
+## go with him. Level, experience and all other promotions stay with the ship; the new flagship gets his 20 experience (build 37).
 ## Flagship sunk by an enemy: every human player gets EVENTTRIGGER_YAMAMOTO_DEAD (photograph and penalty), everyone a
 ## message, and Japan WW2_YAMAMOTO_ANARCHY turns of anarchy and WW2_YAMAMOTO_UNHAPPY unhappiness in every city for good.
 ## Saves from before this have no flagship: nothing here does anything in them.
@@ -86,6 +86,12 @@ def tellAll(szText, szSound, szButton, szColor = "COLOR_WHITE"):
 		if gc.getPlayer(iPlayer).isAlive():
 			CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), szText, szSound, InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, szButton, gc.getInfoTypeForString(szColor), -1, -1, False, False)
 
+def joinExperience(pShip):
+	'The experience a Great General brings to the unit he joins (20), as when he first joins one as warlord.'
+	iExperience = gc.getUnitInfo(gc.getInfoTypeForString("UNIT_GREAT_GENERAL")).getLeaderExperience()
+	pShip.setExperience(pShip.getExperience() + iExperience, -1)
+	pShip.setPromotionReady(pShip.getExperience() >= pShip.experienceNeeded())
+
 def start():
 	'New game: he is aboard IJN Nagato, and everyone reads his order for Pearl Harbor.'
 	pShip = findShip("IJN Nagato")
@@ -93,10 +99,7 @@ def start():
 		CvUtil.pyPrint("WW2 Yamamoto: no IJN Nagato at the start, he does not appear")
 		return
 	board(pShip, [])
-	# the experience a Great General brings to the unit he joins (20)
-	iExperience = gc.getUnitInfo(gc.getInfoTypeForString("UNIT_GREAT_GENERAL")).getLeaderExperience()
-	pShip.setExperience(pShip.getExperience() + iExperience, -1)
-	pShip.setPromotionReady(pShip.getExperience() >= pShip.experienceNeeded())
+	joinExperience(pShip)
 	tellAll(localText.getText("TXT_KEY_WW2_YAMAMOTO_NIITAKA", ()), "", pShip.getButton(), "COLOR_YELLOW")
 	CvUtil.pyPrint("WW2 Yamamoto: aboard IJN Nagato at %d,%d, unit id %d" % (pShip.getX(), pShip.getY(), pShip.getID()))
 
@@ -117,6 +120,10 @@ def moveFlag(szName):
 		CvUtil.pyPrint("WW2 turn %d: Yamamoto stays aboard %s, there is no %s" % (iTurn, pOld.getNameKey(), szName))
 		return
 	board(pNew, leave(pOld))
+	# build 37 (Tigran, 2 Jan 2027: "when he gets new ship via event he brings with him free 20 exp as if it was his first time
+	# attached as warlord. old exp stay with old ship just unchanged"): the new flagship gets the 20 too; only the move of
+	# build 32 forgot it. The old ship's experience was and is left as it is.
+	joinExperience(pNew)
 	if gc.getPlayer(JAPAN).isHuman():
 		szText = localText.getText("TXT_KEY_WW2_YAMAMOTO_MOVES", (szName, pOld.getNameKey()))
 		CyInterface().addMessage(JAPAN, False, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, pNew.getButton(), gc.getInfoTypeForString("COLOR_YELLOW"), pNew.getX(), pNew.getY(), True, True)
