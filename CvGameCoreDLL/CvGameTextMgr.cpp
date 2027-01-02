@@ -9877,28 +9877,9 @@ void CvGameTextMgr::setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTyp
 	{
 		if (iCorporation != eCorporation)
 		{
-			bool bCompeting = false;
-
-			CvCorporationInfo& kLoopCorporation = GC.getCorporationInfo((CorporationTypes)iCorporation);	
-			for (int i = 0; i < GC.getNUM_CORPORATION_PREREQ_BONUSES(); ++i)
-			{
-				if (kCorporation.getPrereqBonus(i) != NO_BONUS)
-				{
-					for (int j = 0; j < GC.getNUM_CORPORATION_PREREQ_BONUSES(); ++j)
-					{
-						if (kLoopCorporation.getPrereqBonus(j) == kCorporation.getPrereqBonus(i))
-						{
-							bCompeting = true;
-							break;
-						}
-					}
-				}
-
-				if (bCompeting)
-				{
-					break;
-				}
-			}
+			CvCorporationInfo& kLoopCorporation = GC.getCorporationInfo((CorporationTypes)iCorporation);
+			// WWII in the Pacific+ (Tigranes, build 36): ask the rule itself, which also knows pairs without a shared resource
+			bool bCompeting = GC.getGameINLINE().isCompetingCorporation(eCorporation, (CorporationTypes)iCorporation);
 
 			if (bCompeting)
 			{

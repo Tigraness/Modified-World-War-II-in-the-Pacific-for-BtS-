@@ -26319,6 +26319,7 @@ BeginPlot
 		BuildingType=BUILDING_INTELLIGENCE_AGENCY
 		BuildingType=BUILDING_NATIONAL_SECURITY
 		BuildingType=BUILDING_HEROIC_EPIC
+		CorporationType=CORPORATION_8
 		Player8Culture=1000
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -29386,6 +29387,7 @@ BeginPlot
 		BuildingType=BUILDING_GROCER
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_ANGKOR_WAT
+		CorporationType=CORPORATION_8
 		Player9Culture=100
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -32204,6 +32206,7 @@ BeginPlot
 		BuildingType=BUILDING_BANK
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
+		CorporationType=CORPORATION_8
 		Player9Culture=200
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -33069,6 +33072,14 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK_SEA
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_8, UnitOwner=9
+		UnitName=Edouard Hentsch
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
 	BeginCity
 		CityOwner=9
 		CityName=Saigon
@@ -33093,6 +33104,9 @@ BeginPlot
 		BuildingType=BUILDING_GROCER
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_LEVEE
+		BuildingType=BUILDING_CORPORATION_8
+		CorporationType=CORPORATION_8
+		HeadquarterCorporationType=CORPORATION_8
 		Player9Culture=100
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -34036,6 +34050,7 @@ BeginPlot
 		BuildingType=BUILDING_GROCER
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
+		CorporationType=CORPORATION_8
 		Player9Culture=100
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -41129,6 +41144,7 @@ BeginPlot
 		BuildingType=BUILDING_INTELLIGENCE_AGENCY
 		ReligionType=RELIGION_ISLAM
 		ReligionType=RELIGION_HINDUISM
+		CorporationType=CORPORATION_8
 		Player2Culture=25
 		Player3Culture=100
 	EndCity
@@ -83729,6 +83745,7 @@ BeginPlot
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_COURTHOUSE
+		CorporationType=CORPORATION_8
 		Player2Culture=10
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -118899,6 +118916,7 @@ BeginPlot
 		BuildingType=BUILDING_BROADCAST_TOWER
 		BuildingType=BUILDING_MARKET
 		BuildingType=BUILDING_COURTHOUSE
+		CorporationType=CORPORATION_8
 		Player2Culture=100
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,

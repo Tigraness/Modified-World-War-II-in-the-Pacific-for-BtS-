@@ -9483,17 +9483,34 @@ int CvPlayerAI::AI_executiveValue(CvArea* pArea, CorporationTypes eCorporation, 
 		iOurCitiesCount = pArea->getCitiesPerPlayer(getID());
 	}
 	
+	// WWII in the Pacific+ (Tigranes, build 36): this loop has always added this corporation's own cities once more for every
+	// rival instead of the rival's cities. Left as it is for the older corporations, whose spread is balanced on it; but the new
+	// Banque de l'Indochine (a rival of three of them) counts the right way, or the AI US would stop spreading General Mills earlier
+	static int s_iWW2BanqueExec = -2;
+	if (s_iWW2BanqueExec == -2)
+	{
+		s_iWW2BanqueExec = GC.getInfoTypeForString("CORPORATION_8", true);
+	}
 	for (int iCorp = 0; iCorp < GC.getNumCorporationInfos(); iCorp++)
 	{
 		if (kGame.isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))
 		{
+			CorporationTypes eCounted = eCorporation;
+			if (s_iWW2BanqueExec >= 0 && (eCorporation == s_iWW2BanqueExec || iCorp == s_iWW2BanqueExec))
+			{
+				if (iCorp == eCorporation)
+				{
+					continue; // its own cities are counted above
+				}
+				eCounted = (CorporationTypes)iCorp;
+			}
 			if (NULL == pArea)
 			{
-				iOurCitiesHave += kTeam.getHasCorporationCount(eCorporation);
+				iOurCitiesHave += kTeam.getHasCorporationCount(eCounted);
 			}
 			else
 			{
-				iOurCitiesHave += pArea->countHasCorporation(eCorporation, getID());
+				iOurCitiesHave += pArea->countHasCorporation(eCounted, getID());
 			}
 		}
 	}

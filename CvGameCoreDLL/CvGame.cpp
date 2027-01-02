@@ -8970,6 +8970,21 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 bool CvGame::isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const
 {
+	// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine competes with Minsheng Co. although they share no
+	// resource. With General Mills (rice) and Mitsubishi (rubber) it competes by the normal rule below
+	static int s_iWW2Banque = -2;
+	static int s_iWW2Minsheng = -2;
+	if (s_iWW2Banque == -2)
+	{
+		s_iWW2Banque = GC.getInfoTypeForString("CORPORATION_8", true);
+		s_iWW2Minsheng = GC.getInfoTypeForString("CORPORATION_7", true);
+	}
+	if (s_iWW2Banque >= 0 && s_iWW2Minsheng >= 0
+		&& ((eCorporation1 == s_iWW2Banque && eCorporation2 == s_iWW2Minsheng) || (eCorporation1 == s_iWW2Minsheng && eCorporation2 == s_iWW2Banque)))
+	{
+		return true;
+	}
+
 	bool bShareResources = false;
 
 	for (int i = 0; i < GC.getNUM_CORPORATION_PREREQ_BONUSES() && !bShareResources; ++i)

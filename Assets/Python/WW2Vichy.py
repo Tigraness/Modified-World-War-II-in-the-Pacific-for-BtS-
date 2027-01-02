@@ -156,13 +156,15 @@ def annoyJapanWithVassals():
 		CvUtil.pyPrint("WW2: Japan's attitude toward player %d set at the start: %d -> %d (extra attitude %d)" % (iVassal, iBefore, int(pJapan.AI_getAttitude(iVassal)), pJapan.AI_getAttitudeExtra(iVassal)))
 
 def nameSubmarine():
-	'At the start of the game: the map file has only plain letters, so the submarine Pegase in Saigon gets its accent here.'
+	'At the start of the game: the map file has only plain letters, so the submarine Pegase and the banker Edouard Hentsch in Saigon get their accents here.'
 	if not isHere():
 		return
 	(pUnit, iter) = gc.getPlayer(VICHY).firstUnit(False)
 	while pUnit:
 		if pUnit.getNameKey() == "Pegase":
 			pUnit.setName(u"P\xe9gase")
+		elif pUnit.getNameKey() == "Edouard Hentsch": # build 36
+			pUnit.setName(u"\xc9douard Hentsch")
 		(pUnit, iter) = gc.getPlayer(VICHY).nextUnit(iter, False)
 
 def beginTurn(iGameTurn):

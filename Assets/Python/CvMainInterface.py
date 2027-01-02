@@ -566,8 +566,9 @@ class CvMainInterface:
 			screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HOLYCITY_OVERLAY").getPath(), xCoord, yCoord, 24, 24, WidgetTypes.WIDGET_HELP_RELIGION_CITY, i, -1 )
 			screen.hide( szName )
 
+		# build 36: eight companies with the Banque de l'Indochine; the step shrinks so that the row still fits beside the map
 		for i in range( gc.getNumCorporationInfos() ):
-			xCoord = xResolution - 242 + (i * 34)
+			xCoord = xResolution - 242 + (i * min(34, 238 // gc.getNumCorporationInfos()))
 			yCoord = 66
 			szName = "CorporationHeadquarterDDS" + str(i)
 			screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HOLYCITY_OVERLAY").getPath(), xCoord, yCoord, 24, 24, WidgetTypes.WIDGET_HELP_CORPORATION_CITY, i, -1 )
@@ -2427,7 +2428,7 @@ class CvMainInterface:
 					screen.show( szName )
 
 				for i in range(gc.getNumCorporationInfos()):
-					xCoord = xResolution - 242 + (i * 34)
+					xCoord = xResolution - 242 + (i * min(34, 238 // gc.getNumCorporationInfos()))
 					yCoord = 66
 					
 					bEnable = True
