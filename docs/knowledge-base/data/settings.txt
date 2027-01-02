@@ -345,6 +345,9 @@ WW2_AI_HANGAR_FIRST_PLANES = 3
 # build 21: the AI United States always puts these enemy-held cities (x,y;x,y) first among its invasion targets, in this order. Guadalcanal (87,34): Tigran's test goal is the AI liberating it before January 1944.
 WW2_AI_US_FIRST_TARGETS = 87,34
 
+# build 37 patches (Tigran, 2 Jan 2027: "after Guadalcanal [...] USA must be laser focused on MIdway if it was lost"): 1 = while an enemy holds Midway (WW2_AI_KIDO_BUTAI_MIDWAY) and Guadalcanal (first of WW2_AI_US_FIRST_TARGETS) is in friendly hands, every AI US task force that can reach Midway goes there first, changing its goal if needed; 0 = off.
+WW2_AI_US_MIDWAY_FIRST = 1
+
 # build 21: the AI US airlifts landing troops (attack, city attack, counter, artillery) to its front port, where its transports gather, until that port holds this many of them.
 WW2_AI_AIRLIFT_FRONT_CAP = 16
 

@@ -1,7 +1,7 @@
 # Build 37 note (2 Jan 2027), cloud thread "Build 37 cloud build"
 
 Build 37 is open: everything Tigran asked for on 2 Jan is in, compiled and pushed, and none of it has been played.
-Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 e9f09b6f791ddac7eb7cd3888e40b3ec5f79a831, 5709824 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
+Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 07fe361b3aeae9e90d1c7504695914d997e0884b, 5709824 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
 **Older saves do not load: a new game is needed** (map: 200 cities, Yantai moved; player save version 4, team save version 1).
 Rules of every change: `Complete List of New Features.txt` (entries marked build 37, all [needs test]). Database: branch
 `autorun-db` has the build 37 map tables (no games yet).
@@ -50,7 +50,7 @@ Rules of every change: `Complete List of New Features.txt` (entries marked build
   its School; computer guns may walk alone while no enemy within 4 tiles (WW2_AI_GUN_SAFE_RANGE 4).
 
 ## Build 37 patches (2 Jan, 11:40-12:10 UTC, thread "Build 37 patches: decimal hammers")
-DLL now sha1 e9f09b6f791ddac7eb7cd3888e40b3ec5f79a831, 5709824 bytes (cloud, 0 errors, 0 warnings). City save flag 5 (trade hammer carry):
+DLL now sha1 07fe361b3aeae9e90d1c7504695914d997e0884b, 5709824 bytes (cloud, 0 errors, 0 warnings). City save flag 5 (trade hammer carry):
 build 37 saves made before still load (map changes need a new game).
 - Decimal route hammers: trade route hover shows State Capitalism hammers in hundredths (this route, all routes) and the whole
   hammers the city gets; production hover adds the exact value. His pick 12:08Z "Carry fractions over": m_iWW2TradeHammerCarry. Leoreth's way
@@ -66,6 +66,8 @@ build 37 saves made before still load (map changes need a new game).
   West Point level 6 kept (his answer).
 - Pondicherry: Indian Manpower (Taoism) and a Banque de l'Indochine branch; bank Rice only from French-owned branches
   (his pick "1"; BANGKOK and Hong Kong now ship no Rice).
+- Midway first (CvWW2TaskForce: ww2MidwayFirstOn/ww2IsMidwayFirst, WW2_AI_US_MIDWAY_FIRST 1): after Guadalcanal is friendly and while
+  an enemy holds Midway, every AI US task force that reaches it goes there; held defenses -> back to port (loop guard).
 - getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
   owner is a living vassal of Japan -> that vassal.
 
