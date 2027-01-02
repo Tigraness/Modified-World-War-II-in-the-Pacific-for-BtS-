@@ -106,8 +106,8 @@ build 37 saves made before still load (map changes need a new game).
 
 ## V-J China setup for a human Mao (2 Jan, 18:05-18:40 UTC, thread "Build 37 patches: V-J China setup for a human Mao")
 His "Yes to all" (18:03Z) to the five proposals, and "Capturing enemy units will become generic ability to any Chinese Infantry".
-- Chinese Infantry '41 and '43 absorb like the '45 (CvUnit.cpp doWW2AbsorbDefeated, three unit types; Help text on all three).
-  Also in the war with Japan. DLL sha1 0319ced4c4c031e368ce961b4ce22122e694ac4f, 5718016 bytes (cloud, 0 errors, 0 warnings).
+- Capture for '41/'43 Chinese Infantry was added and taken back (his words 18:15Z: "No , only 45 Chinese infantry all game").
+  Only the '45 absorbs, all game. DLL is again sha1 3ea14316ad247c777b100fc823b268027396e008.
 - KMT demobilization: a fifth group, planes (DOMAIN_AIR, not isSuicide), half disbanded (WW2Surrender.kmtDemobilizes, text %d5).
 - chinas1946 (WW2Map1946.py), once, person or computer Mao: a Flak in each Mao city; Yantai gets Fortifications if it has none
   (Japan's map Yantai has none; trade handovers keep walls anyway) and its Jingbei garrison gets MAX_FORTIFY_TURNS; Yantai's 21
