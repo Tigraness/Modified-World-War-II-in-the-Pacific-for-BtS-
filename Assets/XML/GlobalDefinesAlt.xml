@@ -2404,7 +2404,7 @@
 	<!-- build 37: a lone computer gun may leave while no enemy is within this many tiles; 0 = never -->
 	<Define>
 		<DefineName>WW2_AI_GUN_SAFE_RANGE</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
+		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
 	<!-- build 37: computer stacks above this size take a medic; -1 = off -->
 	<Define>
