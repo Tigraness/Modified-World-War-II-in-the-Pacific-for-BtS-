@@ -10735,7 +10735,7 @@ def ww2TestCaveFire(iX=68, iY=67):
 #    once (MAX_FORTIFY_TURNS, 5 x 5% = 25%), which they keep while they stay. Artillery, flak and everything else stay in MANILA. No
 #    Immobile Garrison and no scripted surrender: the player decides what Bataan does.
 # 2. Fight for MANILA: nothing moves, MANILA is in disorder for WW2_PH_PANIC_TURNS turns (3), and America's team flies nothing
-#    into MANILA, Aparri, Leyte or Davao for WW2_PH_FIGHT_NO_AIRLIFT_TURNS turns (20; the DLL reads the tag, CvUnit::canAirliftAt).
+#    into MANILA, Aparri, Leyte or Davao for WW2_PH_FIGHT_NO_AIRLIFT_TURNS turns (10, his "10 turns"; the DLL reads the tag, CvUnit::canAirliftAt).
 # Cost: one look at MANILA's units once.
 
 tWW2PhManila = (49, 55)
@@ -10809,7 +10809,7 @@ def applyPhFight(argsList):
 	if ww2EventDone("WW2_PH_DECISION"):
 		return
 	iPanic = ww2PhDefine("WW2_PH_PANIC_TURNS", 3)
-	iNoAirlift = ww2PhDefine("WW2_PH_FIGHT_NO_AIRLIFT_TURNS", 20)
+	iNoAirlift = ww2PhDefine("WW2_PH_FIGHT_NO_AIRLIFT_TURNS", 10)
 	iTurn = gc.getGame().getGameTurn()
 	pPlot = gc.getMap().plot(tWW2PhManila[0], tWW2PhManila[1])
 	if pPlot.isCity():
@@ -10819,7 +10819,7 @@ def applyPhFight(argsList):
 	ww2PhMessage("TXT_KEY_WW2_PH_FIGHT_DONE", tWW2PhManila[0], tWW2PhManila[1])
 
 def getHelpPhFight(argsList):
-	return localText.getText("TXT_KEY_WW2_PH_FIGHT_HELP", (ww2PhDefine("WW2_PH_PANIC_TURNS", 3), ww2PhDefine("WW2_PH_FIGHT_NO_AIRLIFT_TURNS", 20)))
+	return localText.getText("TXT_KEY_WW2_PH_FIGHT_HELP", (ww2PhDefine("WW2_PH_PANIC_TURNS", 3), ww2PhDefine("WW2_PH_FIGHT_NO_AIRLIFT_TURNS", 10)))
 
 # build 36: the planes an event gave find a city with room as soon as the event is over. Keep this at the end of the file.
 WW2AirRoom.wrapEvents(globals())

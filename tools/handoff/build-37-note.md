@@ -76,7 +76,7 @@ build 37 saves made before still load (map changes need a new game).
 - Philippine decision (his design 15:09Z; EVENTTRIGGER_PH_DECISION, EVENT_PH_OPEN_CITY / EVENT_PH_FIGHT, CvRandomEventInterface.PY):
   human America only, T23-24 when Japan holds Aparri and America Manila. Open city: the 8 named divisions -> 48,56 (else 48,57/58),
   setFortifyTurns(MAX_FORTIFY_TURNS) (new CyUnit.setFortifyTurns), no Immobile Garrison, no surrender. Fight: Manila occupation
-  timer +3 (WW2_PH_PANIC_TURNS), tag <WW2_PH_NO_AIRLIFT_UNTIL n> (WW2_PH_FIGHT_NO_AIRLIFT_TURNS 20, his length not given yet) read in
+  timer +3 (WW2_PH_PANIC_TURNS), tag <WW2_PH_NO_AIRLIFT_UNTIL n> (WW2_PH_FIGHT_NO_AIRLIFT_TURNS 10, his "10 turns" 15:19Z) read in
   CvUnit::canAirliftAt for America's team into Manila, Aparri, Leyte, Davao. ww2ManilaOpenCity skips a human America.
 - Map: Jungle on 48,56 (Bataan fort). Jungle iTurnDamage 10 -> 15 (his "Make it 15%"); hard ground Pedia text; new
   TXT_KEY_FEATURE_JUNGLE_PEDIA with the saying "Java is heaven, Burma is hell, and from New Guinea no one comes back alive".

@@ -354,8 +354,8 @@ WW2_HUMAN_TEAM_AIRLIFTS = 1
 # build 37 patches (Tigran, 2 Jan 2027: "Or choice two, but Manila residents panic for 3 turns and no airlifts coming"): the Philippine decision of a human America. Fight for MANILA puts MANILA in disorder for this many turns
 WW2_PH_PANIC_TURNS = 3
 
-# ... and for this many turns America's team flies nothing into MANILA, Aparri, Leyte or Davao (his length not given yet; 20 proposed)
-WW2_PH_FIGHT_NO_AIRLIFT_TURNS = 20
+# ... and for this many turns America's team flies nothing into MANILA, Aparri, Leyte or Davao (Tigran, 2 Jan 2027: "10 turns")
+WW2_PH_FIGHT_NO_AIRLIFT_TURNS = 10
 
 # build 21: the AI US airlifts landing troops (attack, city attack, counter, artillery) to its front port, where its transports gather, until that port holds this many of them.
 WW2_AI_AIRLIFT_FRONT_CAP = 16
