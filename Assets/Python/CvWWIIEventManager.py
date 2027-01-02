@@ -3937,19 +3937,19 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 
 	def ww2RuijinStart(self):
-		'Build 32 (Tigran, 22 Dec 2026): Ruijin (45,69), KMT-held, starts half KMT and half CPP and remembers that it was the capital of the Chinese Soviet Republic (1931-34) before the Long March. The map gives the city 100 culture of each, but the nationality bar reads the culture of the TILE, where the map leaves only about one turn of growth, so the CPP half would fade in a few turns: both get WW2_RUIJIN_START_CULTURE there (0 = off). The tag on the tile lasts through saves and captures.'
+		'Build 32 (Tigran, 22 Dec 2026): Ruijin (45,69), KMT-held, starts half KMT and half CCP and remembers that it was the capital of the Chinese Soviet Republic (1931-34) before the Long March. The map gives the city 100 culture of each, but the nationality bar reads the culture of the TILE, where the map leaves only about one turn of growth, so the CPP half would fade in a few turns: both get WW2_RUIJIN_START_CULTURE there (0 = off). The tag on the tile lasts through saves and captures.'
 		iCulture = gc.getDefineINT("WW2_RUIJIN_START_CULTURE")
 		pPlot = gc.getMap().plot(45, 69)
 		if iCulture <= 0 or not pPlot.isCity() or pPlot.getOwner() != 3:
 			return
 		pPlot.setCulture(3, iCulture, True) # the KMT first, so it never trails in its own city
 		pPlot.setCulture(7, iCulture, True)
-		pPlot.getPlotCity().setEverOwned(7, True) # the DLL then rates it 3 points higher when a computer CPP picks cities to attack
-		# Foochow (47,69), two tiles away, is no part of this: without this line it starts with some CPP culture and unhappiness
+		pPlot.getPlotCity().setEverOwned(7, True) # the DLL then rates it 3 points higher when a computer CCP picks cities to attack
+		# Foochow (47,69), two tiles away, is no part of this: without this line it starts with some CCP culture and unhappiness
 		gc.getMap().plot(47, 69).setCulture(7, 0, True)
 		if pPlot.getScriptData().find("<WW2_ONCE_CPP>") == -1:
 			pPlot.setScriptData(pPlot.getScriptData() + "<WW2_ONCE_CPP>")
-		CvUtil.pyPrint("WW2: Ruijin starts with KMT culture %d percent, CPP %d percent" % (pPlot.calculateCulturePercent(3), pPlot.calculateCulturePercent(7)))
+		CvUtil.pyPrint("WW2: Ruijin starts with KMT culture %d percent, CCP %d percent" % (pPlot.calculateCulturePercent(3), pPlot.calculateCulturePercent(7)))
 
 	def ww2KengtungStart(self):
 		'Build 32 (Tigran, 23 Dec 2026: "Thai were supposed to capture it on Turn one"): Kengtung (30,64) starts empty with the Thai Phayap Army next to it, but Britain rushed a Garrison there before Thailand moved, even with 200 gold, because a computer nation gets its income before its cities buy. The city now starts with 1 turn of resistance: a city in resistance can neither rush, draft nor produce, whatever the gold. The game counts it down at the end of the British turn, so it is over before Thailand moves. Only for a DLL without the rule "no gold rush in a city that is cut off" (it has isWW2Supplied): that rule does the job by itself.'

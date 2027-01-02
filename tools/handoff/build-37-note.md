@@ -82,7 +82,7 @@ build 37 saves made before still load (map changes need a new game).
   TXT_KEY_FEATURE_JUNGLE_PEDIA with the saying "Java is heaven, Burma is hell, and from New Guinea no one comes back alive".
   Side effects: Manus garrison and Bataan troops in a jungle Fort now lose 3% a turn (12% heal - 15%).
 - Chinese civil war bar (his ask 16:01Z): WW2ScoreBar.py, ChineseCivilWarBar in the Axis/Allies bar's place once TAG_MAP1946 is
-  set; PRC (7) left, KMT (3) right, player colors at 0.6 alpha, "CPP (n)" / "KMT (n)" = getNumCities; WIDGET_GENERAL, no hover, no click.
+  set; PRC (7) left, KMT (3) right, player colors at 0.6 alpha, "CCP (n)" / "KMT (n)" = getNumCities; WIDGET_GENERAL, no hover, no click.
 - getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
   owner is a living vassal of Japan -> that vassal.
 
@@ -94,7 +94,7 @@ build 37 saves made before still load (map changes need a new game).
 - PROMOTION_VIET_MINH (unearnable, gold star button): CvUnit::isNoCapture true for it, so bands never take a city. DLL f953d885.
 - Bugs from the civil war autorun (run 0934, T210): CvUnit::canNukeAt refuses computer bombs whose blast reaches barbarian-owned
   land (Lhasa nuked T153). CvTeamAI::AI_doWar drops war plans vs teams it cannot declare war on (permanent war/peace) after
-  isWW2JapanDefeated (USSR 140 units in Pyongyang for PEKING). Loop guard stops (HMS Ramilles/Anson, SBDs, KMT infantry) left: cheap.
+  isWW2JapanDefeated (USSR 140 units in Pyongyang for PEKING). Loop guard stops (HMS Ramillies/Anson, SBDs, KMT infantry) left: cheap.
   DLL 3ea14316ad247c777b100fc823b268027396e008 (with the Viet Minh change).
 - His go on 3 of 4 ideas (17:31Z): Binh Xuyen band near Saigon (until T177), messages Haiphong T141 / Battle of Hanoi T143 / Elysee T196
   (only if V-J came first), Lu Han: the turn after TAG_CHINAS and TAG_EXPEL, KMT's largest land stack (a city keeps 2) -> free tile by Hue,

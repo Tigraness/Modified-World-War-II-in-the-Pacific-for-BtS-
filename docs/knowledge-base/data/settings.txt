@@ -1018,7 +1018,7 @@ WW2_DOOLITTLE_OSAKA = 63,76
 WW2_DOOLITTLE_LAUNCH = 86,76
 WW2_DOOLITTLE_LANDING_FIELDS = 47,72
 
-# build 32 (Tigran, 22 Dec 2026): Ruijin, capital of the Chinese Soviet Republic until the Long March of 1934, starts half KMT and half CPP. This much culture of each is put on the city's tile at the start of a new game; the higher it is, the slower the CPP half fades as KMT culture grows. 0 = off.
+# build 32 (Tigran, 22 Dec 2026): Ruijin, capital of the Chinese Soviet Republic until the Long March of 1934, starts half KMT and half CCP. This much culture of each is put on the city's tile at the start of a new game; the higher it is, the slower the CPP half fades as KMT culture grows. 0 = off.
 WW2_RUIJIN_START_CULTURE = 2000
 
 # WWII in the Pacific+ (Tigranes, build 32): time worker jobs take on jungle, desert and tundra, in percent of the normal time (100 = the stock rule). It replaces the stock +25% on desert and tundra. The biggest job (a Well on jungle after Future Tech, 1400) must stay below 32767 after game speed.

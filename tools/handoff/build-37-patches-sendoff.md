@@ -18,5 +18,5 @@ Done in this thread, newest first:
 - Earlier: decimal hammers + carry, half culture, vassal bases and handback, Bangalore/Pondicherry moves, bank Rice French only,
   Midway first, GG 60 (see build-37-note.md).
 
-Standing rules: see build-37-note.md and the main chat memory. Loop guard stops (HMS Ramilles/Anson, SBDs, KMT infantry) seen
+Standing rules: see build-37-note.md and the main chat memory. Loop guard stops (HMS Ramillies/Anson, SBDs, KMT infantry) seen
 in the civil war run are cheap (4 tries each) and were left alone.
