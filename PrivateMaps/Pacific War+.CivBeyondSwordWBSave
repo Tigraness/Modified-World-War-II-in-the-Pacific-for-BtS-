@@ -37317,7 +37317,9 @@ BeginPlot
 		UnitType=UNIT_GERMAN_TRANSPORT, UnitOwner=0
 		UnitName=KMS Kormoran
 		Damage=0
-		Level=1, Experience=5
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_DRILL1
 		FacingDirection=4
 		UnitAIType=UNITAI_PIRATE_SEA
 	EndUnit
@@ -38281,7 +38283,9 @@ BeginPlot
 		UnitType=UNIT_CRUISER, UnitOwner=2
 		UnitName=HMAS Sydney
 		Damage=0
-		Level=1, Experience=5
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_DRILL1
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK_SEA
 	EndUnit
