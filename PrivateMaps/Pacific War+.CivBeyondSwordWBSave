@@ -45961,6 +45961,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=48,y=56
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	ImprovementType=IMPROVEMENT_FORT
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
