@@ -83,6 +83,7 @@ def ww2AfterVJ():
 	'The war with Japan is over (WW2Surrender.hasSurrendered, read here without importing it)'
 	return gc.getGame().getScriptData().find("<WW2_JAPAN_SURRENDERED=") != -1
 
+ARMY_REACH = 12 # build 37: a field army this close (tiles) gives the guard before a city does
 lGarrisonClasses = None # filled once
 
 def ww2IsGarrison(pUnit):
@@ -111,12 +112,39 @@ def ww2Guards(pPlot, iPlayer):
 def ww2RelocateGuard(pPlot, iNew):
 	'''Build 37 (Tigran, 2 Jan 2027: "DO NOT give each city KMT gets or holds after VJ those 2 free Infantries, Don't do it for anyone,
 	relocated existing garrisons"): a city handed over after the war gets no new units. If the new owner has no defender in it, one of
-	its own moves in from its nearest city on the same landmass that keeps another defender, a Garrison before infantry. Nothing moves
-	if there is none. Returns a few words for the log. Cost: one pass over the new owner's cities, once per handover.'''
+	its own moves in: from the nearest field army (see below), else from its nearest city on the same landmass that keeps another
+	defender, a Garrison before infantry. Nothing moves if there is none. Returns a few words for the log. Cost: one pass over the new owner's cities, once per handover.'''
 	if len(ww2Guards(pPlot, iNew)) > 0:
 		return "held already"
 	pNew = gc.getPlayer(iNew)
 	iArea = pPlot.getArea()
+	# Build 37 (Tigran, 2 Jan 2027, "#1 is good": guards from front-line armies): first from the nearest field army, a stack of 2 or
+	# more of the owner's guards outside any city on the same landmass within ARMY_REACH tiles; the stack keeps at least one.
+	# Infantry before Garrisons here. Cost: one pass over the owner's units per handover.
+	dArmies = {}
+	(pUnit, iIter) = pNew.firstUnit(False)
+	while pUnit:
+		if not pUnit.isDead() and not pUnit.isCargo() and ww2IsGuard(pUnit):
+			pAt = pUnit.plot()
+			if not pAt.isCity() and pAt.getArea() == iArea and plotDistance(pPlot.getX(), pPlot.getY(), pAt.getX(), pAt.getY()) <= ARMY_REACH:
+				dArmies.setdefault((pAt.getX(), pAt.getY()), []).append(pUnit)
+		(pUnit, iIter) = pNew.nextUnit(iIter, False)
+	tBest = None
+	pBest = None
+	for (t, lUnits) in dArmies.items():
+		if len(lUnits) < 2:
+			continue
+		iDist = plotDistance(pPlot.getX(), pPlot.getY(), t[0], t[1])
+		for pUnit in lUnits:
+			tValue = (-iDist, not ww2IsGarrison(pUnit), -pUnit.baseCombatStr(), pUnit.getID())
+			if tBest is None or tValue > tBest:
+				tBest = tValue
+				pBest = pUnit
+	if pBest is not None:
+		szFrom = "%d,%d" % (pBest.getX(), pBest.getY())
+		pBest.setXY(pPlot.getX(), pPlot.getY(), False, True, False)
+		return "%s came from the army at %s" % (pBest.getName().encode("ascii", "replace"), szFrom)
+	# else from the nearest city that keeps another defender, as before
 	tBest = None
 	pBest = None
 	(pCity, iIter) = pNew.firstCity(False)
