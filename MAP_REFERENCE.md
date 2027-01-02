@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit cd77c919 (2027-01-02).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 2e8dc6c8 (2027-01-02).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -192,10 +192,10 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  57 ..,#n#####,,,..........,##,##nnnn####*,,.......,##,,...................,n,.......................................,,,......................................................
  56 ..,,#n#n##,..........,,,,,,,#n*n#####nn,.......,###,,.................,,,,................................................................................................
  55 ...,#nn##*,..........,#,...,#n,n######n,........,*,#,,,..............,,*,................,,,..............................................................................
- 54 ...,#n####,..........,#,...,#n,#n######,.......,,,,,,n,..............,#,,................,#,,,............................................................................
- 53 ...,,#*##,,..........,*,...,nn,,,*##*##,......,,#,n#,*,...........,,,,,,.................,#,#,............................................................................
- 52 ....,,n##,...........,,,...,n,,.,####,,,.....,,#,,,n#,,,........,,,#,......,,,...........,,,,,,...........................................................................
- 51 .....,##*,,,,..............,n#,.,,##,,.......,##,.,,,,#,.....,,,,#,,,....,,,#,....,,,.....,#,#,,,,........................................................................
+ 54 ...,#n*###,..........,#,...,#n,#n######,.......,,,,,,n,..............,#,,................,#,,,............................................................................
+ 53 ...,,#n##,,..........,*,...,nn,,,*##*##,......,,#,n#,*,...........,,,,,,.................,#,#,............................................................................
+ 52 ....,,n#*,...........,,,...,n,,.,####,,,.....,,#,,,n#,,,........,,,#,......,,,...........,,,,,,...........................................................................
+ 51 .....,###,,,,..............,n#,.,,##,,.......,##,.,,,,#,.....,,,,#,,,....,,,#,....,,,.....,#,#,,,,........................................................................
  50 .....,n#,,##,........,,,...,*n,,.,#,,........,,,,,,#nn#,....,,*,,,,..,,,,,#,#,,,..,#,,....,,,*#,#,........................................................................
  49 .....,,,,,#*,........,#,,..,,n#,,,,,........,,,,.,#,#*n,....,#,,.....,*,,#,,,,*,..,,#,......,,,,,,,.....................,,,...............................................
  48 .,,,.....,##,........,,#,,,,,,n#,,.........,,*n,,,,,nn,,....,,,......,,,,,,..,,,...,,,.......,,#,#,.....................,*,...............................................
@@ -343,7 +343,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Akyab | 22,62 | 5 |
 | Alice Springs | 59,20 | 1 |
 | Auckland | 99,5 | 10 |
-| Bangalore | 6,53 | 8 |
+| Bangalore | 6,54 | 8 |
 | Bombay | 3,59 | 14 |
 | Brisbane | 79,16 | 8 |
 | Broken Hill | 70,12 | 2 |
@@ -379,7 +379,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Onslow | 45,22 | 1 |
 | Papeete | 139,27 | 2 |
 | Perth | 45,11 | 7 |
-| Pondicherry | 8,51 | 4 |
+| Pondicherry | 8,52 | 4 |
 | Port Blair | 22,53 | 1 |
 | PORT MORESBY | 74,33 | 4 |
 | Prince Rupert | 151,103 | 2 |
@@ -503,7 +503,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Lhasa | 18,73 | 7 |
 | Shigatse | 14,73 | 2 |
 
-## Resources (560)
+## Resources (559)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -635,9 +635,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (62,74) Osaka [sea] [whaling_boats]; (73,54) Guam [sea] [whaling_boats]; (73,87) Kushiro [sea] [whaling_boats]; (75,1) Launceston [sea] [whaling_boats]; (82,95) Paramushiro [sea]; (86,102) Petropavlovsk [sea]; (97,4) Auckland [sea] [whaling_boats]; (130,63) Hilo [sea] [whaling_boats]; (132,58) Hilo [sea] [whaling_boats]; (143,109) Juneau [sea]
 
-### Wheat (47)
+### Wheat (46)
 
-(3,58) Bombay [farm]; (3,60) Bombay [farm]; (4,58) Bombay [farm]; (4,63) Indore [farm]; (5,62) Indore [farm]; (5,68) Delhi [farm]; (6,54) Bangalore [farm]; (6,63) Indore [farm]; (6,72) Delhi [farm]; (7,52) Bangalore [farm]; (7,54) Bangalore [farm]; (7,65) Indore [farm]; (7,70) Delhi [farm]; (8,55) Madras [farm]; (8,56) Madras [farm]; (8,57) Madras [farm]; (10,68) Kanpur [farm]; (10,100) Omsk [farm]; (11,58) Visakhapatnam [farm]; (11,60) Visakhapatnam [farm]; (11,102) Omsk [farm]; (12,66) Kanpur [farm]; (13,61) Visakhapatnam [farm]; (15,62) CALCUTTA [farm]; (16,62) CALCUTTA [farm]; (17,65) CALCUTTA [farm]; (17,96) Barnaul [farm]; (17,102) Novosibirsk [farm]; (24,101) Krasnoyarsk [farm]; (33,101) Irkutsk [farm]; (36,99) Ulan Ude [farm]; (38,68) Kweilin [farm]; (39,76) Sian [farm]; (42,82) Taiyuan [farm]; (43,100) Chita [farm]; (47,73) NANKING [farm]; (50,87) Mukden [farm]; (51,88) Hsinking [farm]; (52,98) Blagoveshchensk [farm]; (57,28) Darwin; (59,88) Vladivostok [farm]; (60,77) Hiroshima [farm]; (62,96) Khabarovsk [farm]; (157,92) Seattle [farm]; (159,81) SAN FRANCISCO [farm]; (159,86) Sacramento [farm]; (161,78) Los Angeles [farm]
+(3,58) Bombay [farm]; (3,60) Bombay [farm]; (4,58) Bombay [farm]; (4,63) Indore [farm]; (5,62) Indore [farm]; (5,68) Delhi [farm]; (6,63) Indore [farm]; (6,72) Delhi [farm]; (7,52) Pondicherry [farm]; (7,54) Bangalore [farm]; (7,65) Indore [farm]; (7,70) Delhi [farm]; (8,55) Madras [farm]; (8,56) Madras [farm]; (8,57) Madras [farm]; (10,68) Kanpur [farm]; (10,100) Omsk [farm]; (11,58) Visakhapatnam [farm]; (11,60) Visakhapatnam [farm]; (11,102) Omsk [farm]; (12,66) Kanpur [farm]; (13,61) Visakhapatnam [farm]; (15,62) CALCUTTA [farm]; (16,62) CALCUTTA [farm]; (17,65) CALCUTTA [farm]; (17,96) Barnaul [farm]; (17,102) Novosibirsk [farm]; (24,101) Krasnoyarsk [farm]; (33,101) Irkutsk [farm]; (36,99) Ulan Ude [farm]; (38,68) Kweilin [farm]; (39,76) Sian [farm]; (42,82) Taiyuan [farm]; (43,100) Chita [farm]; (47,73) NANKING [farm]; (50,87) Mukden [farm]; (51,88) Hsinking [farm]; (52,98) Blagoveshchensk [farm]; (57,28) Darwin; (59,88) Vladivostok [farm]; (60,77) Hiroshima [farm]; (62,96) Khabarovsk [farm]; (157,92) Seattle [farm]; (159,81) SAN FRANCISCO [farm]; (159,86) Sacramento [farm]; (161,78) Los Angeles [farm]
 
 ### Wine (3)
 

@@ -21,7 +21,7 @@ Rules of every change: `Complete List of New Features.txt` (entries marked build
   copies became Military Academies. Mount Rushmore: world wonder of 2, in Helena and Yantai (Mount Tai).
 - Map: Tsingtao -> Yantai (48,79), Tianjin Fort (45,81), forests, workshop; Harbin and Nagasaki Detention Camps;
   plane audit (5 bases over the limit fixed); flags of Vichy, Free France, Netherlands turned; Shigatse (14,73, Tibet,
-  3 Garrison '44 + 1 Flak, 2 Windmills); Pondicherry (8,51, Commonwealth, size 4, Commonwealth/India/France culture,
+  3 Garrison '44 + 1 Flak, 2 Windmills); Pondicherry (8,51, since the patches 8,52; Commonwealth, size 4, Commonwealth/India/France culture,
   to France at Bright Moon, never to India); Schools in every Soviet city outside Mongolia; Kormoran and Sydney with
   Combat I and Drill I.
 - V-J Day and the civil war: free civics for a China taken over (Python mark + DLL), no more tech gifts after the
@@ -61,11 +61,13 @@ build 37 saves still load (map changes need a new game).
   (skipping Vichy). Map: Jake -> Fort 34,50 (7 tiles from Singapore, range 8); Nates 77th/1st/11th -> Phuket (range 4: no Axis
   base within 4 of Singapore at start).
 - History of WWII iLevelPrereq 4 -> 0. West Point stays level 6.
+- Bangalore 6,53 -> 6,54 (Wheat/Farm removed, Lighthouse/Harbor/Custom House removed, Mine on 6,53); Pondicherry 8,51 -> 8,52.
+  All coordinate lists updated (Quit India, fading, Ledo unrest, INDIA_CITIES, 1946 map, PONDICHERRY, WW2_GIFT_INDIA_CITIES).
+  West Point level 6 kept (his answer).
 - getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
   owner is a living vassal of Japan -> that vassal.
 
 ## Open questions for Tigran
-- West Point asks for a level 6 unit; he thought 5. Change?
 - The scripted handovers to KMT (Allied conquests with Chinese Manpower) and the Soviet handover to the PRC still turn Japan's
   culture there into theirs. Keep as their own rule, or follow the new "other cultures stay" rule?
 - Carry State Capitalism's hammer fractions over to the next turn (needs a saved field per city)?
