@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit f49fdb99 (2027-01-02).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit cd77c919 (2027-01-02).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -621,7 +621,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Spices (12)
 
-(29,58) Bangkok [plantation]; (31,56) Bangkok [plantation]; (34,53) Phnom-Penh [plantation]; (39,35) Soerabaja [plantation]; (45,41) Balikpapan [plantation]; (46,34) Waingapoe [plantation]; (47,40) Makassar [plantation]; (48,76) Yantai; (49,43) Balikpapan; (51,35) Koepang [plantation]; (56,43) Ternate; (57,39) Amboina [plantation]
+(29,58) Bangkok [plantation]; (31,56) Bangkok [plantation]; (34,53) Phnom-Penh [plantation]; (39,35) Soerabaja [plantation]; (45,41) Balikpapan [plantation]; (46,34) Waingapoe [plantation]; (47,40) Makassar [plantation]; (48,75) SHANGHAI [plantation]; (49,43) Balikpapan; (51,35) Koepang [plantation]; (56,43) Ternate; (57,39) Amboina [plantation]
 
 ### Stone (10)
 

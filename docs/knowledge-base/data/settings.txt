@@ -1070,7 +1070,7 @@ WW2_AIRBOMB_WORKER_KILL_CHANCE = 20
 WW2_AI_GUN_ESCORTS = 1
 
 # build 37: a lone computer gun may leave while no enemy is within this many tiles; 0 = never
-WW2_AI_GUN_SAFE_RANGE = 0
+WW2_AI_GUN_SAFE_RANGE = 4
 
 # build 37: computer stacks above this size take a medic; -1 = off
 WW2_AI_STACK_MEDIC_SIZE = 10
