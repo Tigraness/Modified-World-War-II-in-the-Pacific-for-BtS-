@@ -3637,11 +3637,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_SOVIET_OIL</Tag>
-		<English>Soviet engineers strike Oil in %s1: Communist China has its own supply.</English>
-		<French>Soviet engineers strike Oil in %s1: Communist China has its own supply.</French>
-		<German>Soviet engineers strike Oil in %s1: Communist China has its own supply.</German>
-		<Italian>Soviet engineers strike Oil in %s1: Communist China has its own supply.</Italian>
-		<Spanish>Soviet engineers strike Oil in %s1: Communist China has its own supply.</Spanish>
+		<English>Soviet barter trade: to keep its treaty with the Nationalists, Moscow sends fuel to %s1 as plain commerce, Manchurian soybeans, grain and food for Soviet oil and industrial goods. Communist China has its own supply.</English>
+		<French>Soviet barter trade: to keep its treaty with the Nationalists, Moscow sends fuel to %s1 as plain commerce, Manchurian soybeans, grain and food for Soviet oil and industrial goods. Communist China has its own supply.</French>
+		<German>Soviet barter trade: to keep its treaty with the Nationalists, Moscow sends fuel to %s1 as plain commerce, Manchurian soybeans, grain and food for Soviet oil and industrial goods. Communist China has its own supply.</German>
+		<Italian>Soviet barter trade: to keep its treaty with the Nationalists, Moscow sends fuel to %s1 as plain commerce, Manchurian soybeans, grain and food for Soviet oil and industrial goods. Communist China has its own supply.</Italian>
+		<Spanish>Soviet barter trade: to keep its treaty with the Nationalists, Moscow sends fuel to %s1 as plain commerce, Manchurian soybeans, grain and food for Soviet oil and industrial goods. Communist China has its own supply.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_CORPORATION_CAMP</Tag>

@@ -527,7 +527,9 @@ def sovietGift():
 	WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_SOVIET_GIFT", ()), "AS2D_POSITIVE_DINK")
 
 def sovietOil():
-	'''Tigran (29 Dec 2026): "Just place one Oil inside Soviet borderd PRC city indicating support". An Oil on the city's own tile
+	'''Tigran (29 Dec 2026): "Just place one Oil inside Soviet borderd PRC city indicating support". Build 37 (Tigran, 2 Jan 2027): the
+	message tells of the Soviet barter trade (fuel for Manchurian soybeans and grain, as commerce so as not to break the treaty with
+	the Nationalists) instead of Soviet engineers striking oil; the Oil itself is the same. An Oil on the city's own tile
 	needs no well and no trade route. Not on the map before the victory, or Japan would have it. Once, with its own tag, so that a
 	game that already had the gift of arms gets it too.
 	Later the same day: "For AI only. Human player has to strike a deal with big brother." So nothing for a person who plays
